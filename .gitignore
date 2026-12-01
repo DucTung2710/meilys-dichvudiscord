@@ -1,0 +1,25 @@
+# Runtime and dependencies
+node_modules/
+dist/
+.worktrees/
+# Local secrets and backups
+.env
+.env.*.local
+*.bak.*
+
+# Logs and process files
+*.log
+*.pid
+
+# Local design backups
+backups/
+
+# Live runtime data stays on VPS
+/accounts/
+/accounts-disabled/
+/stream-users/
+/.cache/
+/*.sqlite
+/*.sqlite-*
+/media/
+/superutils-deploy-setup/

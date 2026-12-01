@@ -1,0 +1,131 @@
+/* Meilys Unified Studio Design Tokens — Obsidian Dark + Warm Stone Light */
+:root {
+  color-scheme: dark;
+
+  /* 4-step elevation hierarchy */
+  --bg: #0a0a0a;
+  --bg-stage: #0a0a0a;
+  --surface: #171717;
+  --raised: #262626;
+  --inset: #0f0f0f;
+  --hover: rgba(255, 255, 255, 0.048);
+  --active: rgba(255, 255, 255, 0.088);
+
+  /* Hairline borders */
+  --line: rgba(255, 255, 255, 0.1);
+  --line-strong: rgba(255, 255, 255, 0.18);
+  --dash-line: var(--line);
+
+  /* Ink contrast hierarchy */
+  --ink: #fafafa;
+  --ink-2: #a1a1a1;
+  --ink-3: #737373;
+  --ink-4: rgba(255, 255, 255, 0.34);
+
+  /* Studio monochrome primary + warm champagne accent (~15% bespoke Meilys signature) */
+  --accent: #f4f4f6;
+  --accent-hover: #ffffff;
+  --accent-soft: rgba(244, 244, 246, 0.1);
+  --accent-text: #ffffff;
+  --on-accent: #08080a;
+  --champagne: #e4d4b7;
+  --champagne-soft: rgba(228, 212, 183, 0.13);
+  --champagne-line: rgba(228, 212, 183, 0.3);
+
+  /* Semantic telemetry */
+  --ok: #34d399;
+  --ok-soft: rgba(52, 211, 153, 0.14);
+  --warn: #fbbf24;
+  --warn-soft: rgba(251, 191, 36, 0.14);
+  --err: #f87171;
+  --err-soft: rgba(248, 113, 113, 0.14);
+  --err-line: rgba(248, 113, 113, 0.28);
+  --color-danger: var(--err);
+  --off: #585866;
+
+  /* Typography */
+  --font: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --fs-11: 0.6875rem;
+  --fs-12: 0.75rem;
+  --fs-13: 0.8125rem;
+  --fs-14: 0.875rem;
+  --fs-16: 1rem;
+  --fs-20: 1.25rem;
+  --fs-24: 1.5rem;
+
+  /* 4px / 8px spatial scale */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-10: 40px;
+  --s-12: 48px;
+
+  /* Radii */
+  --r-xs: 6px;
+  --r-sm: 9px;
+  --r-md: 14px;
+  --r-lg: 18px;
+  --r-pill: 999px;
+
+  /* Shadows & Motion */
+  --shadow-pop: 0 22px 52px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --t: 150ms;
+  --t-fast: 150ms;
+
+  /* Shell geometry */
+  --sidebar-w: 248px;
+  --topbar-h: 56px;
+  --dock-h: 64px;
+  --content-max: 1140px;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #f1f1f4;
+  --bg-stage: #f8f8fb;
+  --surface: #ffffff;
+  --raised: #f0f0f5;
+  --inset: #f6f6f9;
+  --hover: rgba(9, 9, 11, 0.042);
+  --active: rgba(9, 9, 11, 0.075);
+
+  --line: rgba(9, 9, 11, 0.11);
+  --line-strong: rgba(9, 9, 11, 0.22);
+  --dash-line: var(--line);
+
+  --ink: #111116;
+  --ink-2: #4a4a57;
+  --ink-3: #686876;
+  --ink-4: rgba(9, 9, 11, 0.36);
+
+  --accent: #141419;
+  --accent-hover: #272730;
+  --accent-soft: rgba(20, 20, 25, 0.08);
+  --accent-text: #111116;
+  --on-accent: #ffffff;
+  --champagne: #8a692b;
+  --champagne-soft: rgba(138, 105, 43, 0.1);
+  --champagne-line: rgba(138, 105, 43, 0.3);
+
+  --ok: #15803d;
+  --ok-soft: rgba(21, 128, 61, 0.1);
+  --warn: #b45309;
+  --warn-soft: rgba(180, 83, 9, 0.1);
+  --err: #dc2626;
+  --err-soft: rgba(220, 38, 38, 0.1);
+  --err-line: rgba(220, 38, 38, 0.26);
+  --color-danger: var(--err);
+  --off: #8e8e9a;
+
+  --shadow-pop: 0 18px 42px rgba(15, 15, 22, 0.12), 0 0 0 1px rgba(9, 9, 11, 0.06);
+  --shadow-card: 0 1px 2px rgba(15, 15, 22, 0.03);
+}

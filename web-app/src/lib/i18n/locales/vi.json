@@ -1,0 +1,1698 @@
+﻿{
+  "common": {
+    "backHome": "← Về trang chính",
+    "legal": "Pháp lý",
+    "brand": "Meilys",
+    "rateLimited": "Rate limited. Slow down & try again in {{seconds}}s.",
+    "requestRejected": {
+      "title": "Request blocked",
+      "body": "Request của bạn đã bị chặn.",
+      "request": "Request",
+      "status": "Status",
+      "cause": "Cause",
+      "hintsTitle": "Một số giải pháp:",
+      "hints": [
+        "Tắt VPN (IP ≠ sex toy nên không có giá trị)",
+        "Cập nhật browser. Các browser cũ không còn thích hợp cho web",
+        "Reload lại web (Shift + F5) để được cập nhật lên bản mới nhất, nếu có",
+        "Hoặc, kiếm 1 cái gaming chair tốt hơn"
+      ],
+      "supportPrompt": "Cần trợ giúp? Tham gia Server Discord ở phía dưới để được hỗ trợ và giải đáp thắc mắc.",
+      "discord": "Discord",
+      "dismiss": "Tôi đã hiểu"
+    }
+  },
+  "login": {
+    "welcomeTitle": "Welcome to Meilys",
+    "welcomeSubtitle": "Đăng nhập bằng tài khoản Discord của bạn để tiếp tục.",
+    "redirecting": "Đang đăng nhập…",
+    "continueDiscord": "Tiếp tục với Discord",
+    "agree": {
+      "prefix": "Bằng việc tiếp tục, bạn đồng ý với",
+      "terms": "Điều khoản Dịch vụ",
+      "and": "và",
+      "privacy": "Chính sách Bảo mật"
+    },
+    "version": "dichvudiscord.xyz @ phiên bản {{sha}}",
+    "errors": {
+      "generic": "Không thể đăng nhập",
+      "withMessage": "Không thể đăng nhập: {{message}}"
+    },
+    "captcha": {
+      "verifying": "Đang xác minh captcha…",
+      "expired": "Captcha đã hết hạn. Vui lòng xác minh lại.",
+      "errors": {
+        "verifyFailed": "Xác minh captcha thất bại. Vui lòng thử lại.",
+        "upstream": "Dịch vụ captcha tạm thời không khả dụng. Vui lòng thử lại sau ít phút.",
+        "required": "Vui lòng hoàn tất captcha trước khi tiếp tục."
+      }
+    }
+  },
+  "power": {
+    "captcha": {
+      "title": "Xác minh Captcha",
+      "desc": "Hoàn tất captcha bên dưới để khởi động selfbot.",
+      "descGroup": "Hoàn tất captcha bên dưới để khởi động group."
+    }
+  },
+  "registerCallback": {
+    "loadingTitle": "Đang hoàn tất login…",
+    "loadingBody": "Đang liên hệ backend. Đừng đóng tab này.",
+    "successTitle": "Login thành công",
+    "successBody": "Đăng nhập hoàn tất. Bạn có thể đóng tab.",
+    "errorTitle": "Login thất bại",
+    "errorBadParams": "Callback URL thiếu state hoặc token."
+  },
+  "oauthCallback": {
+    "loginFailedTitle": "Login thất bại",
+    "backToLogin": "Về trang đăng nhập",
+    "scopeMissingTitle": "Thiếu quyền",
+    "scopeMissing": "Bạn cần cấp đủ quyền để tiếp tục. Vui lòng authorize lại.",
+    "reauthorize": "Authorize lại"
+  },
+  "sidebar": {
+    "groups": {
+      "presence": "Presence",
+      "voice": "Voice",
+      "responsive": "Responsive",
+      "miscellaneous": "Miscellaneous",
+      "admin": "Admin"
+    },
+    "items": {
+      "overview": "Overview",
+      "richPresence": "Service Profile",
+      "templates": "Template",
+      "assets": "Assets",
+      "voiceCamping": "Treo Voice",
+      "autoresponder": "Autoresponder",
+      "customCommands": "Custom Commands",
+      "autoQuest": "Auto Quest",
+      "manageAccount": "Quản lí tài khoản",
+      "adminPanel": "Quản trị Admin",
+      "exitAdmin": "Thoát admin",
+      "adminUsers": "Người dùng",
+      "adminTemplates": "Template",
+      "adminSystem": "Hệ thống",
+      "adminFingerprints": "Tracing"
+    },
+    "user": {
+      "logout": "Đăng xuất"
+    }
+  },
+  "privacy": {
+    "title": "Chính sách bảo mật",
+    "lastUpdated": "Cập nhật lần cuối: 28/06/2026",
+    "s1": {
+      "title": "1. Thông tin chúng tôi thu thập",
+      "intro": "Để vận hành Meilys, chúng tôi thu thập và lưu trữ những dữ liệu sau:",
+      "items": [
+        "Dữ liệu hồ sơ Discord thông qua OAuth: Discord ID, tên người dùng và URL ảnh đại diện của bạn.",
+        "Một bản sao đã được mã hoá của token xác thực Discord mà bạn kết connect, cần thiết để thực hiện các tính năng mà dichvudiscord.xyz cung cấp.",
+        "Các config presence và voice do bạn tạo (tên, nội dung status, URL hình ảnh).",
+        "Refresh token đã được băm để quản lý phiên đăng nhập, cùng bản ghi lần đăng nhập gần nhất của bạn.",
+        "Status plan nếu bạn mua plan Premium (tình trạng, plan, ngày hết hạn)."
+      ]
+    },
+    "s2": {
+      "title": "2. Cách chúng tôi sử dụng",
+      "intro": "Chúng tôi chỉ sử dụng thông tin của bạn để:",
+      "items": [
+        "Xác thực và duy trì phiên đăng nhập của bạn.",
+        "Thực thi các tính năng presence, voice và tài khoản mà bạn đã config.",
+        "Áp dụng các giới hạn của plan Free / Premium và xử lý các giao dịch đăng ký.",
+        "Điều tra hành vi lạm dụng hoặc vi phạm Điều khoản Dịch vụ của dichvudiscord.xyz."
+      ],
+      "outro": "Chúng tôi không bán dữ liệu của bạn và không sử dụng dữ liệu để quảng cáo hay profiling."
+    },
+    "s3": {
+      "title": "3. Cách chúng tôi lưu trữ",
+      "p1": "Token xác thực Discord được mã hoá khi lưu bằng thuật toán AES, với khoá không bao giờ rời khỏi máy chủ của chúng tôi. Refresh token chỉ được lưu dưới dạng băm SHA-256. Mật khẩu, nếu có, được chia ra bằng bcrypt hoặc argon2.",
+      "p2": "Hình ảnh do bạn tải lên (ví dụ large image của Rich Presence tuỳ chỉnh) được lưu trên Cloudflare R2; cơ sở dữ liệu của chúng tôi chỉ giữ URL công khai, không lưu dữ liệu nhị phân gốc."
+    },
+    "s4": {
+      "title": "4. Nhà cung cấp dịch vụ thứ ba",
+      "intro": "Chúng tôi sử dụng một số dịch vụ bên thứ ba giới hạn để cung cấp Meilys:",
+      "items": [
+        "Discord: Đăng nhập OAuth và truy cập Discord API.",
+        "Cloudflare R2: lưu trữ hình ảnh / tài nguyên.",
+        "Đơn vị cung cấp dịch vụ thanh toán của chúng tôi: để xử lý các plan Premium.",
+        "Đơn vị cung cấp dịch vụ hosting của chúng tôi: để vận hành máy chủ ứng dụng."
+      ],
+      "outro": "Mỗi nhà cung cấp dịch vụ thứ ba chỉ nhận được lượng dữ liệu tối thiểu cần thiết cho mục đích của họ."
+    },
+    "s5": {
+      "title": "5. Cookie & Token",
+      "p1": "Chúng tôi đặt một cookie refresh dạng HttpOnly và bảo mật để bạn duy trì đăng nhập. Access token chỉ tồn tại trong bộ nhớ của trình duyệt, không được lưu trong local storage. Chúng tôi không sử dụng cookie phân tích hay quảng cáo của bên thứ ba."
+    },
+    "s6": {
+      "title": "6. Thời gian lưu trữ dữ liệu",
+      "p1": "Chúng tôi lưu dữ liệu tài khoản của bạn trong suốt thời gian tài khoản còn hoạt động. Nếu bạn xoá tài khoản, chúng tôi sẽ xoá hồ sơ, token và config của bạn trong vòng 30 ngày, ngoại trừ các trường hợp bắt buộc phải lưu theo quy định pháp luật (ví dụ hồ sơ thanh toán)."
+    },
+    "s7": {
+      "title": "7. Quyền của bạn",
+      "p1": "Tuỳ theo pháp luật nơi bạn sinh sống, bạn có thể có quyền truy cập, xuất, chỉnh sửa hoặc xoá dữ liệu cá nhân mà chúng tôi đang lưu về bạn. Để thực hiện bất kỳ quyền nào trong số đó, hãy liên hệ với chúng tôi qua địa chỉ bên dưới."
+    },
+    "s8": {
+      "title": "8. Bảo mật",
+      "p1": "Chúng tôi bảo vệ dữ liệu của bạn bằng mã hoá khi lưu trữ, HTTPS khi truyền tải, giới hạn tần suất truy cập (rate limiting) và cưỡng chế mọi giới hạn của plan cùng mọi kiểm tra quyền ở phía máy chủ. Không hệ thống nào là hoàn toàn an toàn, nhưng chúng tôi đối xử với thông tin đăng nhập Discord của bạn với mức độ nghiêm túc mà nó xứng đáng."
+    },
+    "s9": {
+      "title": "9. Thay đổi",
+      "p1": "Chúng tôi có thể cập nhật chính sách này khi Dịch vụ phát triển. Ngày \"Cập nhật lần cuối\" ở trên sẽ luôn phản ánh phiên bản mới nhất. Những thay đổi trọng yếu sẽ được nêu bật trên trang chủ."
+    },
+    "s10": {
+      "title": "10. Liên hệ",
+      "prefix": "Có thắc mắc về điều gì đó? Liên hệ với chúng tôi tại ",
+      "suffix": "hoặc bạn có thể tham gia server discord của chúng tôi."
+    }
+  },
+  "terms": {
+    "title": "Điều khoản Dịch vụ",
+    "lastUpdated": "Cập nhật lần cuối: 28/06/2026",
+    "s1": {
+      "title": "1. Chấp thuận",
+      "p1": "Bằng việc truy cập hoặc sử dụng Meilys (\"Dịch vụ\"), bạn đồng ý bị ràng buộc bởi các Điều khoản Dịch vụ này. Nếu bạn không đồng ý, vui lòng không sử dụng Dịch vụ."
+    },
+    "s2": {
+      "title": "2. Về Dịch vụ",
+      "p1": "Meilys là một công cụ độc lập của bên thứ ba, giúp bạn quản lý rich presence, hoạt động voice trên Discord và các tính năng liên quan cho các tài khoản Discord mà bạn sở hữu.",
+      "p2": "Meilys không liên kết, không được xác nhận, không được tài trợ, cũng như không có bất kỳ mối liên hệ chính thức nào với Discord Inc. Mọi nhãn hiệu liên quan đến Discord thuộc về các chủ sở hữu tương ứng."
+    },
+    "s3": {
+      "title": "3. Xác nhận Rủi ro",
+      "p1_strong": "Meilys hoạt động bằng cách tự động hoá các hành động trên một tài khoản Discord thật, sử dụng token xác thực của tài khoản đó. Cách làm này thường được gọi là \"self-bot\", và nó vi phạm Điều khoản Dịch vụ của Discord.",
+      "p2": "Bạn xác nhận và chấp nhận rằng:",
+      "items": [
+        "Việc sử dụng Dịch vụ có thể khiến Discord cảnh cáo, giới hạn tần suất, tạm ngưng, khoá hoặc chấm dứt vĩnh viễn tài khoản Discord của bạn bất kỳ lúc nào, mà không cần báo trước.",
+        "Bạn có thể mất quyền truy cập vào server, bạn bè, tin nhắn, Nitro, các khoản mua, huy hiệu hoặc bất kỳ nội dung nào khác gắn liền với tài khoản đó, và Meilys không thể khôi phục lại cho bạn.",
+        "Bạn sử dụng Dịch vụ hoàn toàn theo rủi ro của chính mình. Meilys không chịu trách nhiệm về bất kỳ hành động nào mà Discord thực hiện đối với bạn do việc bạn sử dụng Dịch vụ.",
+        "Chúng tôi không cam kết rằng Dịch vụ hiện tại hay trong tương lai sẽ không bị phát hiện. Discord có thể phát hiện, chặn hoặc thay đổi hành vi bất kỳ lúc nào mà không cần cảnh báo."
+      ],
+      "outro": "Nếu bạn không thoải mái với bất kỳ điều nào ở trên, vui lòng không sử dụng Dịch vụ."
+    },
+    "s4": {
+      "title": "4. Tài khoản của bạn",
+      "p1": "Bạn chỉ được sử dụng tài khoản Discord mà bạn thực sự sở hữu hợp pháp. Việc chia sẻ, cho thuê, bán hoặc mượn quyền truy cập vào tài khoản thông qua Dịch vụ là bị cấm.",
+      "p2": "Bạn hoàn toàn chịu trách nhiệm cho mọi hành động được thực hiện dưới tài khoản của bạn khi kết nối với Meilys, bao gồm cả mọi hậu quả mà Discord hoặc bất kỳ bên nào khác áp dụng."
+    },
+    "s5": {
+      "title": "5. Đăng ký & Thanh toán",
+      "p1": "Meilys cung cấp plan Free và Premium.",
+      "p2": "Việc hoàn tiền được thực hiện theo quyết định của riêng chúng tôi và chỉ khi pháp luật hiện hành yêu cầu."
+    },
+    "s6": {
+      "title": "6. Hành vi bị cấm",
+      "intro": "Bản thân Dịch vụ đã đi ngược với Điều khoản Dịch vụ của Discord theo thiết kế. Bạn đã chấp nhận rủi ro đó ở Mục 3. Ngoài ra, bạn vẫn đồng ý không:",
+      "items": [
+        "Gửi thư rác, quấy rối, lừa đảo hoặc nội dung bất hợp pháp thông qua Dịch vụ.",
+        "Sử dụng Dịch vụ để nhắm mục tiêu, gửi DM hàng loạt, raID hoặc gây hại cho người dùng hay cộng đồng Discord khác.",
+        "Dịch ngược, decompile hoặc cố gắng trích xuất mã nguồn.",
+        "Bán lại, cấp phép lại hoặc phân phối lại Dịch vụ với mục đích thương mại.",
+        "Cố gắng phá vỡ, làm quá tải hoặc tấn công hạ tầng của chúng tôi."
+      ]
+    },
+    "s7": {
+      "title": "7. Nội dung của người dùng",
+      "p1": "Bạn giữ quyền sở hữu đối với mọi văn bản, hình ảnh hoặc tài nguyên mà bạn tải lên (ví dụ như Rich Presence tuỳ chỉnh). Bằng việc tải lên, bạn cấp cho chúng tôi một giấy phép giới hạn, không độc quyền để lưu trữ và hiển thị nội dung đó lại cho bạn và các thiết bị được bạn cấp quyền."
+    },
+    "s8": {
+      "title": "8. Chấm dứt",
+      "p1": "Chúng tôi có thể tạm ngưng hoặc chấm dứt quyền truy cập của bạn bất kỳ lúc nào nếu bạn vi phạm các điều khoản này, lạm dụng Dịch vụ hoặc đặt chúng tôi vào rủi ro pháp lý hay vận hành. Bạn có thể ngừng sử dụng Dịch vụ bất kỳ lúc nào."
+    },
+    "s9": {
+      "title": "9. Miễn trừ trách nhiệm",
+      "p1": "Dịch vụ được cung cấp \"nguyên trạng\" và \"theo tình trạng sẵn có\", với mọi lỗi và không có bất kỳ bảo đảm nào, dù rõ ràng hay ngụ ý, bao gồm nhưng không giới hạn ở khả năng thương mại, sự phù hợp cho một mục đích cụ thể, không vi phạm quyền, thời gian hoạt động, độ chính xác, hoặc việc Dịch vụ sẽ không bị Discord phát hiện. Chúng tôi không đảm bảo hoạt động không bị gián đoạn, không có lỗi, hay tương thích với những thay đổi trong tương lai của Discord.",
+      "p2_strong": "Bạn sử dụng Dịch vụ hoàn toàn theo rủi ro của chính mình."
+    },
+    "s10": {
+      "title": "10. Giới hạn Trách nhiệm",
+      "p1_prefix": "Trong phạm vi tối đa mà pháp luật cho phép, Meilys cùng những người vận hành, chủ sở hữu, người đóng góp và các bên liên kết",
+      "p1_strong": "không chịu trách nhiệm",
+      "p1_suffix": "cho bất kỳ thiệt hại trực tiếp, gián tiếp, ngẫu nhiên, đặc biệt, hệ quả hay có tính trừng phạt nào phát sinh từ hoặc liên quan đến việc bạn sử dụng Dịch vụ, bao gồm, nhưng không giới hạn ở:",
+      "items": [
+        "Việc tạm ngưng, khoá hoặc chấm dứt vĩnh viễn tài khoản Discord của bạn.",
+        "Mất server, bạn bè, tin nhắn, Nitro, huy hiệu, các khoản mua hoặc bất kỳ tài sản nào khác phía Discord.",
+        "Mất dữ liệu, config, tài nguyên presence hoặc doanh thu.",
+        "Bị Discord hoặc bất kỳ bên thứ ba nào phát hiện.",
+        "Thời gian Dịch vụ ngừng hoạt động, những thay đổi gây gián đoạn hoặc việc loại bỏ tính năng."
+      ],
+      "outro": "Tổng trách nhiệm cộng dồn của chúng tôi đối với bạn, cho bất kỳ khiếu nại nào dưới bất kỳ hình thức nào, sẽ không vượt quá số tiền bạn đã trả cho Meilys trong ba (3) tháng liền kề trước sự kiện dẫn đến khiếu nại, tuỳ theo giá trị nào cao hơn."
+    },
+    "s11": {
+      "title": "11. Thay đổi",
+      "p1": "Chúng tôi có thể cập nhật các điều khoản này theo thời gian. Ngày \"Cập nhật lần cuối\" sẽ phản ánh mọi thay đổi. Việc tiếp tục sử dụng Dịch vụ sau khi có thay đổi được coi là bạn chấp nhận."
+    },
+    "s12": {
+      "title": "12. Liên hệ",
+      "prefix": "Có thắc mắc về các điều khoản này? Liên hệ với chúng tôi tại",
+      "suffix": "."
+    }
+  },
+  "dashboard": {
+    "featuresTitle": "Quick Actions",
+    "metrics": {
+      "status": {
+        "title": "Trạng thái Selfbot",
+        "online": "Đang chạy",
+        "offline": "Ngoại tuyến",
+        "invalid": "Token không hợp lệ",
+        "uptime": "Hoạt động · {{duration}}",
+        "offlineDesc": "Bot hiện đang ngoại tuyến"
+      },
+      "servers": {
+        "title": "Dung lượng Máy chủ"
+      },
+      "features": {
+        "title": "Tính năng Hoạt động",
+        "activeCount": "tính năng bật",
+        "activeDesc": "Giám sát tác vụ thời gian thực"
+      },
+      "logs": {
+        "title": "Mức độ Hoạt động",
+        "recent": "sự kiện",
+        "recentDesc": "Sự kiện ghi nhận trong phiên này"
+      }
+    },
+    "features": {
+      "configure": "Cấu hình",
+      "presence": {
+        "title": "Rich Presence",
+        "desc": "Quản lý trạng thái chơi game tùy chỉnh, chế độ tĩnh, chi tiết sự hiện diện online và bộ chọn ngẫu nhiên.",
+        "active": {
+          "random": "Bật · Ngẫu nhiên",
+          "loop": "Bật · Vòng lặp",
+          "static": "Bật · Tĩnh"
+        },
+        "inactive": "Tắt",
+        "pickConfig": "Chọn cấu hình"
+      },
+      "voice": {
+        "title": "Treo Voice",
+        "desc": "Treo máy trong các kênh đàm thoại của máy chủ, mô phỏng chế độ tắt tiếng/điếc, camera hoặc livestream.",
+        "active": "Bật",
+        "activeGuild": "Đang treo tại: {{name}}",
+        "inactive": "Tắt",
+        "noRecent": "Chưa có server nào"
+      },
+      "autoresponder": {
+        "title": "Autoresponder",
+        "desc": "Tự động trả lời tin nhắn trực tiếp hoặc trên máy chủ khi phát hiện các từ khóa/cụm từ kích hoạt.",
+        "active": "Bật",
+        "inactive": "Tắt",
+        "comingSoon": "Sắp có"
+      },
+      "quest": {
+        "title": "Auto Quest",
+        "desc": "Tự động hoàn thành các Nhiệm vụ Discord (Quests) đang hoạt động để nhận phần thưởng miễn phí.",
+        "active": "Bật · {{count}} nhiệm vụ",
+        "inactive": "Tắt",
+        "none": "Không có nhiệm vụ"
+      }
+    },
+    "chart": {
+      "title": "Biểu đồ Hoạt động Selfbot",
+      "desc": "Số sự kiện tự động xử lý hàng ngày",
+      "actions": "Hoạt động",
+      "trendUp": "Hoạt động tăng {{percent}}% hôm nay",
+      "trendDown": "Hoạt động giảm {{percent}}% hôm nay",
+      "trendSteady": "Hoạt động ổn định hôm nay",
+      "timeRange": "7 ngày qua"
+    },
+    "hello": "Xin chào, {{name}}",
+    "noTokenLinked": "Chưa liên kết token tài khoản Discord",
+    "addTokenDescription": "Thêm token tài khoản để hiển thị thông tin tài khoản Discord và thống kê máy chủ lên trang quản trị.",
+    "addTokenBtn": "Thêm token tài khoản",
+    "failedLoadStats": "Không thể tải số liệu thống kê",
+    "selfbotStarted": "Đã bật Selfbot",
+    "selfbotStopped": "Đã tắt Selfbot",
+    "powerActionFailed": "Thao tác nguồn thất bại",
+    "userCard": {
+      "copyId": "Sao chép ID",
+      "copied": "Đã sao chép",
+      "servers": "Máy chủ",
+      "refreshing": "Đang làm mới...",
+      "refreshIn": "Làm mới sau {{count}}s",
+      "refresh": "Làm mới",
+      "joined": "Đã Join {{count}} / {{limit}}",
+      "accountCreated": "Tài khoản được tạo",
+      "plan": "Plan",
+      "upgrade": "Nâng cấp"
+    },
+    "settingsCard": {
+      "statusDot": {
+        "invalID": "Token không hợp lệ",
+        "running": "Đang chạy · {{duration}}",
+        "runningSimple": "Đang chạy",
+        "offline": "Ngoại tuyến"
+      },
+      "addedAt": "Đã thêm lúc",
+      "generalSettings": "Cài đặt chung",
+      "enableSelfbot": "Bật selfbot",
+      "enableSelfbotDesc": "Cho phép selfbot tương tác với Discord.",
+      "editToken": "Thay token",
+      "editTokenDesc": "Thay đổi token Discord được lưu trữ cho tài khoản này.",
+      "loadingMessages": [
+        "Waiting...",
+        "Helloing...",
+        "Discording...",
+        "Hackering...",
+        "Sonioning...",
+        "Selfbotting...",
+        "Afterlifing...",
+        "Crying...",
+        "đang đồng bộ Meilys…",
+        "Dying...",
+        "tudubucking..."
+      ]
+    },
+    "logTable": {
+      "title": "Nhật ký hoạt động",
+      "loading": "đang tải...",
+      "entries_one": "1 dòng",
+      "entries_other": "{{count}} dòng",
+      "noEntries": "Chưa có nhật ký hoạt động nào.",
+      "headers": {
+        "time": "Thời gian",
+        "source": "Nguồn",
+        "action": "Hành động",
+        "status": "Status",
+        "message": "Tin nhắn entry"
+      }
+    },
+    "sessionWarning": {
+      "title": "Quá nhiều phiên hoạt động",
+      "body": "Tài khoản này hiện đang có nhiều phiên hoạt động Discord khác nhau. Discord có thể coi đây là hoạt động bất thường và khóa tài khoản.",
+      "advice": "Hãy cân nhắc ngừng các dịch vụ selfbot khác, hoặc đăng xuất khỏi những thiết bị không dùng để giảm thiểu rủi ro.",
+      "acknowledge": "Tôi đã hiểu"
+    },
+    "dialog": {
+      "createSession": "Tạo phiên đăng nhập & Sao chép",
+      "creating": "Đang tạo...",
+      "copiedExpires": "Đã sao chép · Hết hạn sau {{time}}",
+      "createAgain": "Tạo lại",
+      "tokenUpdatedTitle": "Đã cập nhật Token",
+      "accountAddedTitle": "Đã thêm tài khoản",
+      "tokenUpdatedDesc": "Token Discord cho tài khoản này đã được thay đổi. Hãy khởi động lại bot để áp dụng.",
+      "accountAddedDesc": "Bạn đã thêm tài khoản thành công.",
+      "continue": "Tiếp tục",
+      "editTokenTitle": "Thay Token Discord",
+      "addAccountTitle": "Thêm Tài khoản Discord",
+      "editTokenDesc": "Dán một token mới cho tài khoản này, hoặc chạy đoạn mã bên dưới trong DevTools của Discord để lấy token.",
+      "addAccountDesc": "Thực hiện theo hai bước bên dưới để liên kết tài khoản Discord, hoặc dán trực tiếp token ở phía dưới.",
+      "step1Prefix": "Bước 1:",
+      "step1Body": "Mở DevTools",
+      "step1Suffix": "trên Discord.",
+      "step2Prefix": "Bước 2:",
+      "step2Body": "Click nút sao chép bên dưới, rồi dán vào Console.",
+      "sessionExpired": "Phiên đăng nhập đã hết hạn. Click \"Tạo lại\" để bắt đầu phiên mới.",
+      "waitingDiscord": "Đã sao chép mã. Đang chờ đăng nhập từ Discord…",
+      "mobileCopyLabel": "Click nút sao chép bên dưới, rồi dán vào Console.",
+      "watchTutorial": "Xem hướng dẫn",
+      "tutorialDesc": "Cách mở Console và dán mã đăng nhập.",
+      "back": "Quay lại",
+      "directPasteEdit": "Hoặc dán trực tiếp token mới tại đây",
+      "directPasteAdd": "Hoặc dán trực tiếp token của bạn tại đây",
+      "pastePlaceholder": "Dán token tài khoản Discord của bạn",
+      "sending": "Đang gửi...",
+      "send": "Gửi",
+      "cancelWarning": "Việc gửi token tại đây sẽ hủy bỏ mọi phiên đăng nhập đang chờ xử lý.",
+      "missingAccount": "Thiếu tài khoản cần chỉnh sửa",
+      "tokenUpdatedToast": "Đã cập nhật token",
+      "accountAddedToast": "Đã thêm tài khoản",
+      "failedCreateSession": "Tạo phiên đăng nhập thất bại",
+      "failedAutoCopy": "Không thể tự động sao chép.",
+      "failedCopyToast": "Không thể sao chép. Vui lòng thử lại",
+      "failedUpdateToken": "Cập nhật token thất bại",
+      "failedAddAccount": "Thêm tài khoản thất bại"
+    }
+  },
+  "landing": {
+    "nav": {
+      "dashboard": "Dashboard",
+      "pricing": "Pricing",
+      "signIn": "Đăng nhập",
+      "manageAccounts": "Quản lý tài khoản",
+      "logout": "Đăng xuất"
+    },
+    "hero": {
+      "titleLine1": "own your presence,",
+      "titleLine2": "command the night.",
+      "subtitle": "Nâng cấp trải nghiệm sử dụng Discord lên một tầm cao mới.",
+      "getStarted": "Bắt đầu",
+      "seeHow": "Demo tính năng"
+    },
+    "voice": {
+      "tag": "Voice",
+      "title": "luôn hiện diện, dù ở bất cứ đâu.",
+      "subtitle": "duy trì kết nối voice 24/7 ổn định ngay cả khi bạn tắt máy.",
+      "channelName": "Meilys",
+      "toggles": {
+        "speaker": "Speaker",
+        "microphone": "Microphone",
+        "camera": "Camera",
+        "screenShare": "Screen share"
+      },
+      "features": {
+        "header": "Tính năng",
+        "keepalive": "Treo Voice 24/7",
+        "media": "Phát Media Tùy Chỉnh",
+        "toggles": "Bật Tắt Trạng Thái Thông Minh",
+        "reconnect": "Tự Động Kết Nối Lại & Chống Kick"
+      }
+    },
+    "rpc": {
+      "tag": "Rich Presence",
+      "title": "tùy biến hồ sơ. thể hiện chất riêng.",
+      "subtitle": "thiết kế trạng thái Rich Presence cho Discord theo phong cách của bạn.",
+      "activityType": "Activity type",
+      "name": "Name",
+      "namePlaceholder": "Visual Studio Code",
+      "details": "Details",
+      "detailsPlaceholder": "Editing landing.tsx",
+      "state": "State",
+      "statePlaceholder": "Workspace: Meilys",
+      "more": "More",
+      "cta": "Tùy chỉnh ngay",
+      "defaults": {
+        "name": "Meilys",
+        "details": "24/7 Discord Presence",
+        "state": "Meilys"
+      },
+      "types": {
+        "playing": {
+          "header": "Đang chơi Game",
+          "cta": "Play"
+        },
+        "streaming": {
+          "header": "Đang Stream Twitch",
+          "cta": "Watch"
+        },
+        "listening": {
+          "header": "Đang nghe Spotify",
+          "cta": "Listen"
+        },
+        "watching": {
+          "header": "Đang xem",
+          "cta": "Watch"
+        },
+        "competing": {
+          "header": "Đang tham gia",
+          "cta": "Join"
+        }
+      },
+      "features": {
+        "header": "Tính năng",
+        "customApp": "Tùy Biến RPC",
+        "mediaButtons": "Hỗ Trợ Nhiều Nền Tảng",
+        "realtime": "Đồng Bộ Profile Thời Gian Thực",
+        "timestamp": "Hosting RPC 24/7"
+      }
+    },
+    "techStack": {
+      "tag": "hạ tầng",
+      "title": "kết nối ổn định, vận hành bền bỉ.",
+      "subtitle": "hệ thống tối ưu riêng cho Discord Gateway v10 với độ trễ thấp và tự động khôi phục.",
+      "client": "CLIENT",
+      "infrastructure": "INFRASTRUCTURE",
+      "service": "Meilys SERVICE"
+    },
+    "faq": {
+      "tag": "Q&A",
+      "title": "câu hỏi thường gặp.",
+      "subtitle": "những điều bạn cần biết trước khi bắt đầu.",
+      "q1": "Tôi có phải bật thiết bị 24/7 không?",
+      "a1": "Không. Meilys vận hành độc lập trên máy chủ. Presence, treo voice và auto quest vẫn chạy liên tục ngay cả khi bạn tắt máy.",
+      "q2": "Tài khoản Discord của tôi có an toàn không?",
+      "a2": "Token của bạn được bảo vệ và không bao giờ hiển thị công khai. Tuy nhiên, tự động hóa tài khoản cá nhân là trái với ToS của Discord — hãy cân nhắc trước khi sử dụng.",
+      "q3": "Meilys hỗ trợ những tính năng nào?",
+      "a3": "Rich Presence tùy chỉnh không giới hạn với font & placeholder động, treo voice 24/7 trên nhiều server, và tự động chạy Discord Quests."
+    },
+    "closing": {
+      "title": "bắt đầu thiết lập ngay.",
+      "subtitle": "trải nghiệm toàn bộ công cụ Discord của Meilys chỉ với một cú nhấp.",
+      "getStarted": "Dashboard",
+      "viewPlans": "Xem Plan"
+    },
+    "footer": {
+      "tagline": "kiểm soát toàn diện tài khoản Discord của bạn — presence, voice và quest.",
+      "product": "Sản phẩm",
+      "dashboard": "Dashboard",
+      "pricing": "Pricing",
+      "community": "Community",
+      "discord": "Discord",
+      "signIn": "Sign in",
+      "legal": "Legal",
+      "terms": "Điều khoản Sử dụng",
+      "privacy": "Chính sách Bảo mật",
+      "copyright": "© Meilys 2026-present. All rights reserved. Not affiliated with Discord.",
+      "motto": "own your presence, command the night."
+    }
+  },
+  "select": {
+    "accountMenu": "Menu tài khoản",
+    "loggedInAs": "Đã đăng nhập với:",
+    "logOut": "Đăng xuất",
+    "accounts": {
+      "title": "Tài khoản",
+      "subtitle": "Chọn một tài khoản Discord để vào Dashboard.",
+      "addAccount": "Thêm tài khoản",
+      "planLimit_one": "Đã đạt giới hạn plan. Bạn chỉ có thể thêm {{count}} tài khoản.",
+      "planLimit_other": "Đã đạt giới hạn plan. Bạn chỉ có thể thêm {{count}} tài khoản.",
+      "loading": "Đang tải…",
+      "enterAs": "Vào Dashboard với tài khoản {{name}}",
+      "remove": "Xóa",
+      "enter": "Vào",
+      "emptySlot": "Slot trống",
+      "noneLinked": "Chưa có tài khoản nào được liên kết.",
+      "clickTo": "Nhấn",
+      "addAccountBtn": "Thêm tài khoản",
+      "toAdd": "để thêm tài khoản mới.",
+      "removeConfirm": "Xóa tài khoản này? Selfbot sẽ bị dừng và toàn bộ cài đặt bị xóa."
+    },
+    "groups": {
+      "title": "Nhóm",
+      "subtitle": "Quản lý nhiều token dưới một cấu hình chung.",
+      "notSupported": "Plan của bạn không hỗ trợ sử dụng nhiều tài khoản cùng 1 lúc.",
+      "planGate": "Plan của bạn không hỗ trợ Nhóm. Nâng cấp lên Plus hoặc Scale.",
+      "addGroup": "Thêm nhóm",
+      "planLimit_one": "Đã vượt giới hạn plan. Bạn chỉ có thể tạo {{count}} nhóm.",
+      "planLimit_other": "Đã vượt giới hạn plan. Bạn chỉ có thể tạo {{count}} nhóm.",
+      "none": "Chưa có nhóm nào.",
+      "enter": "Vào nhóm {{name}}",
+      "memberCount_one": "{{count}} token",
+      "memberCount_other": "{{count}} token",
+      "removeConfirm": "Xóa nhóm này? Tất cả token sẽ bị dừng và gỡ bỏ."
+    }
+  },
+  "group": {
+    "create": {
+      "title": "Tạo nhóm",
+      "desc": "Một nhóm dùng chung một cấu hình presence và voice cho nhiều token.",
+      "namePlaceholder": "Tên nhóm",
+      "cta": "Tạo",
+      "creating": "Đang tạo…",
+      "failed": "Tạo nhóm thất bại."
+    },
+    "addTokens": {
+      "title": "Nhập token",
+      "desc": "Mọi token được xác thực lại và kiểm tra tình trạng trên máy chủ.",
+      "uploadLabel": "Tải lên (.bin / .txt)",
+      "tokensLabel": "Token",
+      "or": "hoặc",
+      "cancel": "Hủy",
+      "import": "Nhập",
+      "uploadCta": "Kéo file vào đây hoặc nhấn để chọn",
+      "laterBody": "Tạo nhóm ngay và thêm token bất cứ lúc nào.",
+      "laterCta": "Để sau",
+      "addN_one": "Thêm {{count}} token",
+      "addN_other": "Thêm {{count}} token",
+      "hintValid_one": "{{count}} token hợp lệ",
+      "hintValid_other": "{{count}} token hợp lệ",
+      "hintMalformed_one": "{{count}} lỗi định dạng",
+      "hintMalformed_other": "{{count}} lỗi định dạng",
+      "adding": "Đang thêm token…",
+      "allRejected": "Không có token nào được chấp nhận.",
+      "addFailed": "Thêm token thất bại.",
+      "wsError": "Kết nối kiểm tra tình trạng thất bại.",
+      "noAccepted": "Không có token để kiểm tra.",
+      "summary": "{{alive}} sống · {{dead}} chết. Bạn có thể thêm token sau.",
+      "rejectedNote_one": "{{count}} bị từ chối.",
+      "rejectedNote_other": "{{count}} bị từ chối.",
+      "rejectedTitle_one": "{{count}} token bị từ chối",
+      "rejectedTitle_other": "{{count}} token bị từ chối",
+      "rejectRowLine": "Dòng {{index}}",
+      "reject": {
+        "malformed": "Token sai định dạng",
+        "duplicate_in_batch": "Trùng trong lần thêm này",
+        "already_linked": "Đã được liên kết nơi khác",
+        "member_cap": "Nhóm đã đầy",
+        "unknown": "Bị từ chối"
+      },
+      "continue": "Tiếp tục",
+      "dead": "Chết",
+      "errored": "Lỗi"
+    },
+    "replace": {
+      "title": "Thay token",
+      "desc": "Đổi token cho {{name}}. Phải là cùng một tài khoản Discord.",
+      "placeholder": "Token mới",
+      "mismatch": "Token này thuộc về một tài khoản Discord khác.",
+      "cta": "Thay",
+      "replacing": "Đang thay…",
+      "success": "Đã thay token.",
+      "failed": "Thay token thất bại."
+    },
+    "overview": {
+      "back": "Quay lại",
+      "title": "Nhóm",
+      "notFound": "Không tìm thấy nhóm.",
+      "summary": "{{running}}/{{total}} token đang chạy",
+      "addTokens": "Thêm token",
+      "startAll": "Bật tất cả",
+      "stopAll": "Tắt tất cả",
+      "editPresence": "Sửa presence",
+      "editVoice": "Sửa voice",
+      "noMembers": "Chưa có token nào trong nhóm.",
+      "replaceToken": "Thay token",
+      "removeToken": "Xóa token",
+      "removeConfirm": "Gỡ {{name}} khỏi nhóm? Kết nối của nó sẽ bị dừng.",
+      "removeFailed": "Xóa token thất bại.",
+      "startedN_one": "Đã bật {{count}} token.",
+      "startedN_other": "Đã bật {{count}} token.",
+      "stoppedN_one": "Đã tắt {{count}} token.",
+      "stoppedN_other": "Đã tắt {{count}} token.",
+      "startedPartial": "Đã bật {{ok}}, {{failed}} lỗi.",
+      "stoppedPartial": "Đã tắt {{ok}}, {{failed}} lỗi.",
+      "powerFailed": "Thao tác thất bại.",
+      "stateRunning": "Running",
+      "statePending": "Starting",
+      "stateIdle": "Nghỉ",
+      "stateInvalid": "Token lỗi",
+      "stateError": "Lỗi"
+    },
+    "voice": {
+      "offlineTitle": "Chưa có token nào đang chạy",
+      "offlineBody": "Bật ít nhất một token trong nhóm để quản lý voice.",
+      "offlineCta": "Tới nhóm"
+    }
+  },
+  "presence": {
+    "title": "Service Profile",
+    "subtitle": "Quản lý RPC & Status cho client của bạn.",
+    "selfbotWarning": {
+      "title": "Selfbot chưa được bật",
+      "description": "Để hiển thị Rich Presence trên Discord, vui lòng bật selfbot của tài khoản này.",
+      "cta": "Dashboard"
+    },
+    "slots": {
+      "rich": "{{count}}/{{max}} slot RPC",
+      "status": "{{count}}/{{max}} slot Status"
+    },
+    "headers": {
+      "presences": "Rich Presence",
+      "statuses": "Status",
+      "preview": "Bản xem trước"
+    },
+    "loading": "Loading…",
+    "modes": {
+      "off": "Tắt",
+      "random": "Random",
+      "loop": "Lặp",
+      "static": "Tĩnh",
+      "schedule": "Lịch"
+    },
+    "schedule": {
+      "title": "Lịch",
+      "planHint": "Xoay theo lịch là tính năng của gói Plus — nâng cấp để dùng.",
+      "repeatLabel": "Lặp lại",
+      "repeatDaily": "Mọi ngày",
+      "repeatWeekly": "Theo thứ",
+      "explainerDaily": "Cùng một bộ mốc giờ chạy mỗi ngày. Đến mỗi mốc, presence chuyển sang profile đã chọn và giữ nguyên đến mốc kế tiếp — quay vòng qua nửa đêm.",
+      "explainerWeekly": "Mỗi thứ trong tuần có bộ mốc giờ riêng. Đến mỗi mốc, presence chuyển sang profile đã chọn và giữ nguyên đến mốc kế tiếp.",
+      "dayShort": ["CN", "T2", "T3", "T4", "T5", "T6", "T7"],
+      "tzNote": "Giờ theo múi giờ của bạn ({{tz}})",
+      "tzUnset": "Giờ theo múi giờ tài khoản của bạn",
+      "tzEdit": "đổi",
+      "tzSearch": "Tìm múi giờ…",
+      "tzNoMatch": "Không có kết quả",
+      "empty": "Chưa có mốc giờ nào. Thêm một mốc để dựng lịch trong ngày.",
+      "emptyDay": "Ngày này chưa có mốc nào.",
+      "needConfigRich": "Hãy tạo một profile presence trước, rồi lên lịch cho nó.",
+      "needConfigStatus": "Hãy tạo một status trước, rồi lên lịch cho nó.",
+      "addSlot": "Thêm mốc giờ",
+      "copyToAll": "Sao chép sang mọi ngày",
+      "removeSlot": "Xoá mốc",
+      "dupTime": "Hai mốc trùng giờ trong cùng một ngày.",
+      "save": "Lưu lịch"
+    },
+    "generalOptions": {
+      "title": "General Options",
+      "reload": "Presence reload",
+      "hint": "Thời gian reload chỉ có hiệu lực ở chế độ Random/Loop",
+      "onlineAsVr": "Hiển thị đang dùng VR",
+      "onlineAsVrHint": "Bật lại selfbot để áp dụng."
+    },
+    "grid": {
+      "mode": {
+        "rich": "Chế độ xoay RPC",
+        "status": "Chế độ xoay Status"
+      },
+      "dropJson": "Thả file JSON vào đây để import",
+      "import": "Nhập JSON",
+      "templates": "Template",
+      "reorder": "Reorder",
+      "doneReordering": "Done",
+      "showLess": "Thu gọn",
+      "showMoreCount": "Xem thêm {{count}}",
+      "showAll": "Xem tất cả {{count}} slot",
+      "moveLeft": "Move left",
+      "moveRight": "Move right",
+      "untitled": "untitled",
+      "staticBadge": "static",
+      "configActions": "Config actions",
+      "edit": "Edit",
+      "pinned": "Pinned",
+      "setStatic": "Set static",
+      "export": "Export",
+      "delete": "Delete",
+      "streamingPlatform": "Streaming {{platform}}",
+      "noDetails": "No details",
+      "buttonFallback": "Button",
+      "addConfig": "Add Config",
+      "addStatus": "Add Status",
+      "emptySlot": "Empty slot",
+      "toasts": {
+        "fileTooLarge": "File too large. Dung lượng tối đa là 50KB.",
+        "maliciousJson": "Security warning: Phát hiện key JSON không hợp lệ.",
+        "invalidFormat": "Định dạng config không hợp lệ.",
+        "invalidFile": "Định dạng file không hợp lệ. File phải chứa 'name' (string) và 'data' (object).",
+        "exportSuccess": "Export config thành công",
+        "exportFailed": "Failed to export",
+        "loadFailed": "Failed to load presence",
+        "updateSettingsFailed": "Failed to update settings",
+        "created": "Đã tạo config",
+        "saved": "Đã lưu config",
+        "saveFailed": "Failed to save",
+        "imported": "Import config thành công",
+        "importFailed": "Failed to import",
+        "deleteConfirm": "Xóa config này?",
+        "deleted": "Đã xóa config",
+        "deleteFailed": "Failed to delete",
+        "orderUpdated": "Đã cập nhật thứ tự",
+        "reorderFailed": "Failed to reorder",
+        "templateAdded": "Áp dụng Template thành công",
+        "templateFailed": "Không thể áp dụng Template"
+      }
+    },
+    "templates": {
+      "title": "Chọn Template có sẵn",
+      "subtitle": "Chọn một Template được cấu hình sẵn để nhanh chóng thiết lập trạng thái của bạn.",
+      "apply": "Áp dụng",
+      "active": "Hoạt động",
+      "rpc": {
+        "spotify": {
+          "title": "Spotify",
+          "desc": "Mô phỏng đang nghe nhạc trên Spotify với ảnh album và thời gian chạy."
+        },
+        "vscode": {
+          "title": "Visual Studio Code",
+          "desc": "Hiển thị bạn đang viết code, chỉnh sửa file và quản lý kho lưu trữ."
+        },
+        "lol": {
+          "title": "League of Legends",
+          "desc": "Mô phỏng đang trong trận đấu tại Summoner's Rift với tướng Yasuo."
+        },
+        "valorant": {
+          "title": "VALORANT",
+          "desc": "Hiển thị trận đấu VALORANT đang diễn ra với đặc vụ Jett."
+        },
+        "netflix": {
+          "title": "Netflix",
+          "desc": "Hiển thị bộ phim hoặc chương trình bạn đang xem."
+        },
+        "youtube": {
+          "title": "YouTube",
+          "desc": "Mô phỏng đang xem một video hoặc live stream."
+        }
+      },
+      "status": {
+        "working": {
+          "title": "Đang làm việc (DND)",
+          "desc": "Trạng thái DND với emoji laptop."
+        },
+        "afk": {
+          "title": "Tạm vắng (AFK)",
+          "desc": "Trạng thái Idle thông báo bạn đang tạm vắng."
+        },
+        "ghost": {
+          "title": "Tàng hình (Ẩn danh)",
+          "desc": "Trạng thái Ẩn để không ai làm phiền."
+        },
+        "gaming": {
+          "title": "Đang chơi game (DND)",
+          "desc": "Trạng thái DND hiển thị bạn đang tập trung chơi game."
+        }
+      },
+      "searchPlaceholder": "Tìm Template…",
+      "searchClear": "Xóa tìm kiếm",
+      "previewHeader": "Xem trước",
+      "applyCta": "Dùng Template",
+      "saving": "Đang lưu…",
+      "byUser": "bởi {{user}}",
+      "byYou": "bởi bạn",
+      "favourite": "Thêm vào yêu thích",
+      "unfavourite": "Bỏ khỏi yêu thích",
+      "favouriteFail": "Không thể cập nhật yêu thích.",
+      "usesCount": "{{formatted}} lượt dùng",
+      "delete": "Xóa",
+      "deleted": "Đã xóa Template.",
+      "deleteFail": "Không thể xóa Template.",
+      "deleteConfirm": {
+        "title": "Xóa Template này?",
+        "desc": "Thao tác này sẽ xóa Template khỏi thư viện cộng đồng cho tất cả mọi người và không thể hoàn tác."
+      },
+      "underReview": "Đang chờ duyệt",
+      "created": "Đã chia sẻ Template với cộng đồng.",
+      "noAccount": "Hãy chọn một tài khoản đang hoạt động trước.",
+      "prev": "Trước",
+      "next": "Sau",
+      "pageOf": "Trang {{page}} / {{total}}",
+      "noMatches": "Không có Template nào khớp \"{{query}}\".",
+      "emptyAll": "Chưa có Template nào trong thư viện.",
+      "emptyMine": "Bạn chưa tạo Template nào.",
+      "emptyFav": "Bạn chưa thích Template nào.",
+      "footerHint": "{{count}} Template · dùng một Template sẽ thêm một slot mới mà bạn có thể chỉnh trong Rich Presence.",
+      "sort": {
+        "most_used": "Dùng nhiều nhất",
+        "most_starred": "Nhiều sao nhất",
+        "newest": "Mới nhất",
+        "oldest": "Cũ nhất",
+        "name": "Tên (A–Z)"
+      },
+      "tabs": {
+        "all": "Tất cả Template",
+        "mine": "Template của tôi",
+        "favourites": "Yêu thích"
+      },
+      "share": {
+        "button": "Sao chép liên kết chia sẻ",
+        "copied": "Đã sao chép liên kết chia sẻ."
+      },
+      "shared": {
+        "missing": "Template được chia sẻ này không còn khả dụng."
+      },
+      "newTpl": {
+        "button": "Tạo Template",
+        "title": "Tạo Template mới",
+        "desc": "Chọn một slot Rich Presence, chia sẻ vào template cộng đồng để mọi người có thể sử dụng.",
+        "slotsLabel": "Slot của bạn",
+        "loading": "Đang tải slot…",
+        "loadFail": "Không thể tải slot của bạn.",
+        "empty": "Bạn chưa tạo slot Rich Presence nào.",
+        "emptyHint": "Hãy vào Rich Presence để tạo slot đầu tiên.",
+        "previewLabel": "Xem trước",
+        "previewEmpty": "Chọn một slot để xem trước ở đây.",
+        "save": "Lưu thành Template",
+        "saving": "Đang lưu…",
+        "noAccount": "Hãy chọn một tài khoản đang hoạt động trước.",
+        "errDuplicate": "Template đó đã tồn tại trong kho cộng đồng. Hãy chọn slot khác hoặc chỉnh sửa lại template này.",
+        "errLimit": "Bạn đã đạt tối đa 5 Template. Hãy xóa bớt một Template trước khi thêm.",
+        "errGeneric": "Không thể lưu Template."
+      }
+    },
+    "preview": {
+      "placeholder": "Chọn một config Rich Presence để preview tại đây",
+      "fallbackName": "Activity",
+      "livePreview": "Live preview",
+      "left": "Còn {{duration}}",
+      "elapsed": "Đã trôi qua {{duration}}",
+      "partyOf": "({{current}} trên {{max}})"
+    },
+    "editor": {
+      "placeholder": "Chọn một config để sửa, hoặc tạo config Presence/Status mới",
+      "richPresence": "Rich Presence",
+      "customStatus": "Status tùy chỉnh",
+      "editingTitle": "Đang sửa {{kind}}: {{name}}",
+      "newTitle": "Tạo {{kind}} mới",
+      "static": {
+        "current": {
+          "rich": "Đang là RPC tĩnh",
+          "status": "Đang là Status tĩnh"
+        },
+        "set": {
+          "rich": "Đặt làm RPC tĩnh",
+          "status": "Đặt làm Status tĩnh"
+        }
+      },
+      "delete": "Xóa",
+      "cancel": "Hủy",
+      "saving": "Đang lưu…",
+      "save": "Lưu"
+    },
+    "activityOptions": {
+      "0": {
+        "label": "Đang chơi",
+        "verb": "Đang chơi"
+      },
+      "1": {
+        "label": "Đang phát trực tiếp",
+        "verb": "Đang phát trực tiếp"
+      },
+      "2": {
+        "label": "Đang nghe",
+        "verb": "Đang nghe"
+      },
+      "3": {
+        "label": "Đang xem",
+        "verb": "Đang xem"
+      },
+      "5": {
+        "label": "Đang thi đấu",
+        "verb": "Đang thi đấu"
+      }
+    },
+    "richForm": {
+      "configName": "Tên config (label)",
+      "configNamePlaceholder": "ví dụ: Đang chơi CS:GO",
+      "activityType": "Loại hoạt động",
+      "streamingTip": "Mẹo: Sử dụng streaming (YouTube/Twitch) ít bị reset token Discord hơn các loại hoạt động khác. Nên dùng nếu bạn muốn để lâu dài.",
+      "streamPlatform": "Nền tảng stream",
+      "noneNoUrl": "Không (không có URL)",
+      "twitch": "Twitch",
+      "youtube": "YouTube",
+      "activityName": "Tên hoạt động",
+      "justChattingPlaceholder": "ví dụ: Trò chuyện",
+      "minecraftPlaceholder": "ví dụ: Minecraft",
+      "gamePlatform": "Nền tảng",
+      "gamePlatformNone": "Không",
+      "gamePlatformOptions": {
+        "meta_quest": "Meta Quest",
+        "ps5": "PlayStation",
+        "xbox": "Xbox"
+      },
+      "watchPlatform": "Nền tảng",
+      "watchPlatformNone": "Không",
+      "watchPlatformOptions": {
+        "meta_quest": "Meta Quest",
+        "youtube": "YouTube"
+      },
+      "listenPlatform": "Nền tảng",
+      "listenPlatformNone": "Không",
+      "listenPlatformSpotify": "Spotify",
+      "spotifyUrl": "Liên kết Spotify",
+      "spotifyUrlHint": "Dán liên kết bài hát. Tên, nghệ sĩ, ảnh bìa và thời lượng sẽ được tự động lấy về.",
+      "spotifyFetch": "Lấy bài hát",
+      "spotifyFetchError": "Không lấy được bài hát Spotify đó.",
+      "streamUrl": "URL Stream",
+      "detailsLine1": "Chi tiết (dòng 1)",
+      "optionalPlaceholder": "Tùy chọn",
+      "detailsUrl": "URL chi tiết",
+      "stateLine2": "Status (dòng 2)",
+      "stateUrl": "URL status",
+      "largeImage": "Asset lớn",
+      "largeImageUrl": "URL Asset lớn",
+      "largeImageHover": "Chữ khi di chuột vào Asset lớn",
+      "largeImageLink": "URL liên kết Asset lớn",
+      "smallImage": "Asset nhỏ",
+      "smallImageUrl": "URL Asset nhỏ",
+      "smallImageHover": "Chữ khi di chuột vào Asset nhỏ",
+      "smallImageLink": "URL liên kết Asset nhỏ",
+      "buttons": "Nút bấm",
+      "buttonPlaceholder": "Nút {{index}}",
+      "timestamps": "Mốc thời gian",
+      "start": "Bắt đầu",
+      "startPlaceholder": "Thời gian bắt đầu (Không bắt buộc)",
+      "end": "Kết thúc",
+      "endPlaceholder": "Thời gian kết thúc (Không bắt buộc)",
+      "repeat": "Lặp lại timer",
+      "repeatHint": "Tự chạy lại khi hết khoảng thời gian.",
+      "party": "Nhóm (Party)",
+      "currentSize": "Số người hiện tại",
+      "maxSize": "Số người tối đa",
+      "partyStateWarning": "Discord yêu cầu điền Status (dòng 2) để hiển thị nhóm 1 người. Vui lòng thêm Status."
+    },
+    "statusForm": {
+      "configName": "Tên config (label)",
+      "configNamePlaceholder": "ví dụ: Meilys status",
+      "statusText": "Chữ status",
+      "statusTextPlaceholder": "get Meilys…",
+      "emoji": "Emoji",
+      "emojiHint": "Unicode (💫) hoặc tùy chỉnh (<:tên:1234567890>)",
+      "emojiPlaceholder": "Emoji hiển thị cạnh status của bạn",
+      "onlineStatus": "Status online",
+      "statuses": {
+        "online": "Trực tuyến",
+        "IDle": "Chờ",
+        "dnd": "Không làm phiền",
+        "invisible": "Ẩn"
+      }
+    },
+    "font": {
+      "label": "Phông chữ",
+      "buttonLabel": "Phông chữ nút"
+    }
+  },
+  "voiceCamping": {
+    "title": "Treo Voice",
+    "subtitle": "Treo tài khoản của bạn trong một voice channel.",
+    "state": {
+      "inVoice": "Đang treo",
+      "IDle": "Idle (không treo)",
+      "recent": "Đã join gần đây"
+    },
+    "botOffline": {
+      "title": "Bot chưa online",
+      "body": "Hãy bật selfbot ở Dashboard, sau đó mở lại Voice Camping.",
+      "cta": "Mở Dashboard"
+    },
+    "join": {
+      "progress": "Đã kết nối {{connected}}/{{total}}",
+      "pendingN": "{{count}} đang chờ",
+      "failedN": "{{count}} lỗi",
+      "connectedN": "Đã kết nối {{count}} token",
+      "partial": "Kết nối {{ok}}, lỗi {{failed}}"
+    },
+    "selector": {
+      "searchPlaceholder": "Tìm theo tên, hoặc ID Server",
+      "emptyGuilds": "Chưa thấy server nào cho tài khoản này.",
+      "noMatches": "Không có server nào khớp.",
+      "backToPicker": "Chọn Server",
+      "onlineVoice": "Đang treo voice",
+      "IDle": "Rảnh",
+      "noOnlineVoice": "Client hiện chưa treo voice.",
+      "noIdle": "Không có server rảnh",
+      "overflowCount": "còn {{count}}",
+      "recent": "Đã join gần đây"
+    },
+    "channelPicker": {
+      "placeholder": "Chọn một kênh…",
+      "manualEntry": "Nhập ID kênh thủ công",
+      "manualIdPlaceholder": "Dán ID voice channel của Discord",
+      "loading": "Đang tải danh sách kênh…",
+      "noChannels": "Server này không có voice channel nào",
+      "helpText": "Chọn một voice channel, hoặc chọn \"Nhập ID kênh thủ công\" để dán ID.",
+      "connect": "Kết nối"
+    },
+    "actions": {
+      "mute": "Mute",
+      "deafen": "Deafen",
+      "camera": "Camera",
+      "live": "Live",
+      "disconnect": "Thoát",
+      "notOnPlan": "Plan của bạn chưa hỗ trợ tính năng này."
+    },
+    "media": {
+      "modeLabel": "Chế độ:",
+      "dragDrop": "Kéo media từ danh sách vào đây",
+      "notOnPlan": "Plan của bạn chưa hỗ trợ tính năng này.",
+      "playAudio": {
+        "title": "Play Audio",
+        "desc": "Phát một file âm thanh vào voice channel."
+      },
+      "playCamera": {
+        "title": "Play Camera",
+        "desc": "Stream video qua camera."
+      },
+      "sendLive": {
+        "title": "Send Live Stream",
+        "desc": "Bắt đầu live từ một nguồn media."
+      },
+      "gallery": {
+        "title": "Media List"
+      }
+    },
+    "switch": {
+      "title": "Rời voice channel hiện tại?",
+      "body": "Bạn đang ở #{{current}} tại {{guild}}. Vào #{{target}} sẽ ngắt khỏi #{{current}}.",
+      "cancel": "Huỷ",
+      "confirm": "Đổi kênh"
+    },
+    "campLimit": {
+      "title": "Đã đạt giới hạn treo voice",
+      "body": "Plan của bạn cho phép treo {{count}} server voice cùng lúc. Ngắt khỏi {{current}} và vào {{target}} thay thế?",
+      "empty": "Một server đang treo không còn hiển thị (đã bị xoá, hoặc bạn đã rời). Restart selfbot từ Dashboard để xoá nó.",
+      "confirm": "Ngắt & vào",
+      "cancel": "Huỷ"
+    },
+    "preview": {
+      "idleHint": "Chọn kênh & Connect để bắt đầu"
+    }
+  },
+  "autoQuest": {
+    "title": "Auto Quest",
+    "subtitle": "Tự động hoàn thành quest Discord để nhận Orb.",
+    "empty": "Hiện không có quest nào cho tài khoản này. Vui lòng quay lại sau.",
+    "botOffline": {
+      "title": "Bot chưa online",
+      "body": "Vui lòng bật selfbot ở Dashboard, sau đó mở lại Auto Quest.",
+      "cta": "Mở Dashboard"
+    },
+    "card": {
+      "promotedBy": "Tài trợ bởi {{name}}",
+      "ends": "Kết thúc: {{date}}",
+      "start": "Bắt đầu Quest",
+      "stop": "Dừng Quest",
+      "completed": "Đã hoàn thành",
+      "running": "Đang chạy",
+      "queued": "Đang chờ",
+      "orbsTooltip": "Phần thưởng Orb",
+      "giftTooltip": "Phần thưởng vật phẩm",
+      "select": "Chọn"
+    },
+    "settings": {
+      "autocheck": {
+        "title": "Tự động kiểm tra hằng ngày",
+        "desc": "Tự động tham gia và hoàn thành quest mới mỗi ngày một lần.",
+        "lockedDesc": "Nâng cấp lên gói trả phí để tự động hoàn thành quest mỗi ngày."
+      },
+      "concurrency": {
+        "label": "Chạy cùng lúc"
+      },
+      "upgrade": "Nâng cấp",
+      "select": "Chọn",
+      "cancel": "Hủy",
+      "startSelected": "Bắt đầu {{count}} đã chọn",
+      "queued": "{{count}} đang chờ"
+    },
+    "toast": {
+      "completed": "Đã hoàn thành quest: {{name}}"
+    }
+  },
+  "maintenance": {
+    "title": "Đang bảo trì",
+    "body": "Meilys tạm thời không khả dụng trong khi chúng tôi bảo trì. Vui lòng quay lại sau."
+  },
+  "notify": {
+    "dismiss": "Đóng thông báo",
+    "close": "Đóng thông báo"
+  },
+  "admin": {
+    "denied": "Bạn không có quyền truy cập trang này.",
+    "refresh": "Làm mới",
+    "copy": "Sao chép",
+    "copied": "Đã sao chép",
+    "users": {
+      "title": "Người dùng",
+      "subtitle": "Tài khoản đã đăng ký, gói đăng ký, và trạng thái selfbot trực tiếp.",
+      "totalUsers": "Tổng người dùng",
+      "totalUsersSub": "Tài khoản tạo từ khi ra mắt",
+      "premium": "Gói Premium",
+      "premiumSub": "Thành viên đang dùng gói trả phí",
+      "running": "Selfbot đang chạy",
+      "runningSub": "Đang chạy trên toàn hệ thống",
+      "tokens": "Token đã thêm",
+      "tokensSub": "Tổng trên tất cả người dùng",
+      "lite": "Firter",
+      "basic": "Basic",
+      "plus": "Plus",
+      "scale": "Max"
+    },
+    "templates": {
+      "title": "Template",
+      "subtitle": "Duyệt, phê duyệt, ẩn hoặc xoá template của cộng đồng.",
+      "results": "Kết quả",
+      "resultsSub": "Khớp với filter hiện tại",
+      "approved": "Đã duyệt",
+      "flagged": "Đã ẩn",
+      "selected": "Đã chọn {{count}}",
+      "selectAll": "Chọn tất cả",
+      "approveSelected": "Phê duyệt",
+      "hideSelected": "Ẩn",
+      "deleteSelected": "Xoá",
+      "bulkConfirm": "Xoá {{count}} template đã chọn? Không thể hoàn tác.",
+      "bulkDone": "{{ok}} thành công, {{failed}} thất bại"
+    },
+    "system": {
+      "title": "Hệ thống",
+      "subtitle": "Thông báo toàn hệ thống và chế độ bảo trì."
+    },
+    "filter": {
+      "add": "Thêm filter",
+      "apply": "Áp dụng",
+      "clear": "Xoá filter",
+      "remove": "Xoá",
+      "value": "Giá trị",
+      "fields": {
+        "id": "User ID",
+        "discord_id": "Discord ID",
+        "user_name": "Tên người dùng",
+        "user_displayname": "Tên hiển thị",
+        "fingerprint": "Vân tay",
+        "token_count": "Số token",
+        "plan": "Gói",
+        "joined_at": "Ngày tham gia"
+      },
+      "ops": {
+        "eq": "bằng",
+        "gt": "lớn hơn",
+        "lt": "nhỏ hơn",
+        "contains": "chứa",
+        "in": "thuộc"
+      }
+    },
+    "fingerprints": {
+      "title": "Tracing",
+      "subtitle": "Trace từ một người dùng để phát hiện mạng lưới tài khoản phụ.",
+      "depth": "Độ sâu",
+      "spacing": "Khoảng cách (UI)",
+      "trace": "Thực hiện trace",
+      "tracing": "Đang trace…",
+      "rootHint": "Thêm filter trỏ đúng một người dùng, rồi trace.",
+      "empty": "Hãy chọn người dùng gốc để trace.",
+      "nodes": "{{count}} người dùng",
+      "edges": "{{count}} liên kết",
+      "popup": {
+        "plan": "Gói",
+        "accounts": "Tài khoản",
+        "groups": "Nhóm",
+        "joined": "Tham gia",
+        "userId": "User ID",
+        "discordId": "Discord ID"
+      }
+    }
+  },
+  "adminSystem": {
+    "tab": "Hệ thống",
+    "landing": {
+      "title": "Thông báo trang chủ",
+      "description": "Hiển thị banner công khai trên trang chủ cho tất cả mọi người, dù đã đăng nhập hay chưa.",
+      "active": "Hiển thị thông báo"
+    },
+    "notify": {
+      "title": "Thông báo bảng điều khiển",
+      "description": "Hiển thị banner cố định cho mọi người dùng đã đăng nhập.",
+      "active": "Hiển thị thông báo",
+      "addMessage": "Thêm nội dung",
+      "removeMessage": "Xoá nội dung",
+      "markdownHint": "Hỗ trợ Markdown: **đậm**, *nghiêng*, `code`, ~~gạch~~, [liên kết](url). Mỗi nội dung chuyển đổi mờ dần mỗi 5 giây.",
+      "save": "Lưu thông báo",
+      "saved": "Đã cập nhật thông báo"
+    },
+    "maintenance": {
+      "title": "Chế độ bảo trì",
+      "description": "Khoá người dùng không phải admin trong khi bạn làm việc.",
+      "active": "Bật chế độ bảo trì",
+      "messageLabel": "Nội dung",
+      "messagePlaceholder": "Nội dung hiển thị trên màn hình bảo trì…",
+      "warning": "Bật chế độ bảo trì sẽ khoá tất cả người dùng không phải admin. Chỉ admin giữ được quyền truy cập.",
+      "save": "Lưu bảo trì",
+      "saved": "Đã cập nhật cài đặt bảo trì"
+    },
+    "saveError": "Lưu cài đặt thất bại"
+  },
+  "adminChart": {
+    "range7d": "7 ngày",
+    "range6m": "6 tháng",
+    "titleUsers": "Đăng ký người dùng",
+    "desc7d": "Hiển thị đăng ký mới trong 7 ngày qua",
+    "desc6m": "Hiển thị tổng số người dùng đã đăng ký trong 6 tháng qua",
+    "trendUp7d": "Tăng {{percent}}% trong tuần này",
+    "trendDown7d": "Giảm {{percent}}% trong tuần này",
+    "trendSteady7d": "Tỷ lệ đăng ký ổn định trong tuần này",
+    "trendUp6m": "Tăng {{percent}}% trong tháng này",
+    "trendDown6m": "Giảm {{percent}}% trong tháng này",
+    "trendSteady6m": "Tỷ lệ đăng ký ổn định trong tháng này"
+  },
+  "pricing": {
+    "eyebrow": "Plan dịch vụ",
+    "title": "Chọn Plan phù hợp với bạn",
+    "subtitle": "Nâng cấp từ cỏ Mĩ lên cần tây, với các plan theo budget của bản thân.",
+    "tabs": {
+      "plans": "Plan",
+      "addons": "Tiện ích thêm"
+    },
+    "billing": {
+      "1": "Hàng tháng",
+      "6": "6 tháng",
+      "12": "12 tháng",
+      "save": "Tiết kiệm {{percent}}%",
+      "perMonth": "/tháng",
+      "billedAs": "{{total}} thanh toán mỗi {{months}} tháng",
+      "billedOnce": "thanh toán hàng tháng",
+      "freeForever": "Miễn phí trọn đời"
+    },
+    "currency": {
+      "label": "Tiền tệ",
+      "EUR": "EUR",
+      "VND": "VND"
+    },
+    "plans": {
+      "free": {
+        "name": "Chưa kích hoạt",
+        "tagline": "Chọn một gói dịch vụ để bắt đầu."
+      },
+      "lite": {
+        "name": "Firter",
+        "tagline": "1 token · Full RPC · Treo Voice Full Camera & Go Live."
+      },
+      "basic": {
+        "name": "Basic",
+        "tagline": "3 token · Full RPC · Treo Voice Full Camera & Go Live."
+      },
+      "plus": {
+        "name": "Plus",
+        "tagline": "5 token · Mở khóa toàn bộ tính năng Voice Live, Camera & Quest."
+      },
+      "scale": {
+        "name": "Max",
+        "tagline": "10 token · Hạn mức tối đa Full Feature cho vận hành chuyên sâu."
+      }
+    },
+    "groupPlans": {
+      "title": "Plan Nhóm (Team / Cộng đồng)",
+      "subtitle": "Quản lý nhiều tài khoản Discord đồng bộ chung một cấu hình nhóm.",
+      "badge": "Gói Nhóm",
+      "tokensCount": "{{count}} token trong nhóm",
+      "group_basic": {
+        "name": "Nhóm Basic",
+        "tagline": "12 token · Full Feature · Treo Voice Full Camera & Go Live."
+      },
+      "group_pro": {
+        "name": "Nhóm Pro",
+        "tagline": "20 token · Full Feature hoàn chỉnh gồm Voice Camera & Live."
+      }
+    },
+    "cta": {
+      "free": "Bắt đầu",
+      "paid": "Chọn {{plan}}",
+      "current": "Plan hiện tại",
+      "comingSoon": "Sắp ra mắt",
+      "owned": "Đang sở hữu",
+      "extend": "Gia hạn",
+      "upgrade": "Nâng lên {{plan}}",
+      "included": "Đã bao gồm",
+      "signIn": "Đăng nhập để mua"
+    },
+    "payment": {
+      "title": "Hoàn tất thanh toán",
+      "captchaTitle": "Xác minh nhanh",
+      "captchaDesc": "Hoàn tất captcha bên dưới để bắt đầu thanh toán.",
+      "scanToPay": "Quét mã QR bằng ứng dụng ngân hàng, hoặc chuyển khoản thủ công theo thông tin bên dưới.",
+      "bank": "Ngân hàng",
+      "accountNumber": "Số tài khoản",
+      "accountName": "Chủ tài khoản",
+      "amount": "Số tiền",
+      "memo": "Nội dung chuyển khoản",
+      "memoHint": "Hãy giữ nguyên nội dung chuyển khoản như hiển thị để được tự động đối soát thanh toán.",
+      "expiresIn": "Hết hạn sau {{time}}",
+      "expired": "Đơn thanh toán đã hết hạn. Vui lòng tạo đơn mới.",
+      "waiting": "Đang chờ thanh toán…",
+      "success": "Thanh toán hoàn tất. Plan của bạn đã được kích hoạt.",
+      "successTitle": "Cảm ơn bạn!",
+      "aborted": "Đã hủy thanh toán.",
+      "abort": "Hủy thanh toán",
+      "close": "Đóng",
+      "startNew": "Tạo đơn thanh toán mới",
+      "pendingExisting": "Bạn đang có một đơn thanh toán chưa hoàn tất. Hãy hoàn tất hoặc hủy nó trước.",
+      "copy": "Sao chép",
+      "copied": "Đã sao chép",
+      "genericError": "Đã xảy ra lỗi. Vui lòng thử lại.",
+      "preparing": "Đang chuẩn bị đơn hàng…",
+      "conn": {
+        "connected": "Đã kết nối tới server. Bạn sẽ được cập nhật ngay khi server nhận được thanh toán.",
+        "connecting": "Đang kết nối tới server…",
+        "reconnecting": "Mất kết nối tới server. Đang thử lại… ({{attempt}}/{{max}})",
+        "lost": "Không thể kết nối tới server, nhưng thanh toán của bạn vẫn được theo dõi. Mở lại trang này bất cứ lúc nào, hoặc reload trang khi thanh toán thành công.",
+        "retry": "Thử lại ngay"
+      }
+    },
+    "featured": "Phổ biến nhất",
+    "compareTitle": "So sánh tất cả tính năng",
+    "featureColumn": "Tính năng",
+    "groups": {
+      "general": "Chung",
+      "presence": "RPC & Status",
+      "voice": "Voice",
+      "automation": "Tự động hóa",
+      "groups": "Nhóm"
+    },
+    "features": {
+      "ipPerUser": "IP riêng cho mỗi người dùng",
+      "skipRenew": "Bỏ qua gia hạn giới hạn thủ công",
+      "imageHost": "Lưu trữ Assets",
+      "accountSlot": "Slot tài khoản",
+      "rpcDisplay": "Treo Rich Presence",
+      "statusDisplay": "Treo Custom Status",
+      "rotationSpeed": "Tốc độ xoay (khoảng cách tối thiểu)",
+      "scheduleRotation": "Xoay theo lịch (theo giờ trong ngày)",
+      "rpcSlotAccount": "Slot Rich Presence (mỗi tài khoản)",
+      "statusSlotAccount": "Slot Status (mỗi tài khoản)",
+      "rpcSlotGroup": "Slot Rich Presence (mỗi nhóm)",
+      "statusSlotGroup": "Slot Status (mỗi nhóm)",
+      "simultaneousVoiceAccount": "Số Voice ngồi cùng lúc (mỗi tài khoản)",
+      "simultaneousVoiceGroup": "Số Voice ngồi cùng lúc (mỗi nhóm)",
+      "voiceCamping": "Voice Camping",
+      "voiceMic": "Bật/tắt micro (mute / unmute)",
+      "voiceDeafen": "Bật/tắt deafen",
+      "voiceCamera": "Bật/tắt camera",
+      "voiceLive": "Bật/tắt live (chia sẻ màn hình)",
+      "autoQuestAccount": "Auto Quest (mỗi tài khoản)",
+      "autoEnrollQuest": "Tự chạy quest mới",
+      "autoQuestGroup": "Auto Quest (mỗi nhóm)",
+      "customCommand": "Lệnh tùy chỉnh",
+      "group": "Nhóm tài khoản"
+    },
+    "value": {
+      "limited": "Giới hạn",
+      "incoming": "Sắp ra mắt"
+    },
+    "notes": {
+      "skipRenewFree": "Tài khoản Free phải tự gia hạn giới hạn thủ công.",
+      "imageHostFree": "Tối đa 5 Asset, mỗi Asset ≤ 1MB.",
+      "imageHostLite": "Tổng 40MB dung lượng, mỗi Asset ≤ 5MB.",
+      "imageHostPlus": "Tổng 100MB dung lượng, mỗi Asset ≤ 10MB.",
+      "imageHostScale": "Tổng 500MB dung lượng, mỗi Asset ≤ 10MB.",
+      "displayFree": "Người dùng cần gia hạn thủ công sau một khoảng thời gian sử dụng.",
+      "voiceFree": "Người dùng cần gia hạn thủ công sau một khoảng thời gian sử dụng.",
+      "voiceDeafenFree": "Plan Free luôn bị deafen. Bạn có thể bật/tắt micro, nhưng deafen luôn bật. Nâng cấp để tắt deafen.",
+      "voiceMediaPlus": "Bạn có thể bật camera và live, nhưng Plan Plus không truyền dữ liệu media. Truyền dữ liệu camera/màn hình thật sẽ sớm có trên Plan Scale.",
+      "voiceCameraScale": "Bật camera và truyền dữ liệu media (sắp ra mắt).",
+      "voiceLiveScale": "Bật live và truyền dữ liệu thông qua chia sẻ màn hình (sắp ra mắt).",
+      "autoQuestFree": "Chỉ tự chạy quest hiện có, không tự tham gia quest mới.",
+      "autoQuestPaid": "Tự tham gia và chạy quest mới khi có.",
+      "autoEnrollQuestFree": "Quest mới phải tự tham gia thủ công. Tự tham gia quest có từ Plan Plus trở lên.",
+      "autoEnrollQuestPaid": "Tự động tham gia và chạy quest mới mỗi ngày khi có.",
+      "autoQuestGroup": "Auto Quest theo nhóm cần tiện ích Group Auto Quest.",
+      "groupPlus": "1 nhóm, tối đa 15 tài khoản mỗi nhóm.",
+      "groupScale": "1 nhóm, tối đa 50 tài khoản mỗi nhóm."
+    },
+    "addons": {
+      "title": "Tiện ích thêm",
+      "subtitle": "Mở rộng thêm Plan theo nhu cầu bất kỳ Plan nào với dung lượng thêm.",
+      "jump": "Tìm tiện ích thêm?",
+      "buy": "Mua",
+      "lifetimeBadge": "Trọn đời",
+      "accountSlot": {
+        "name": "Thêm 1 Slot Token",
+        "desc": "Mở rộng thêm 1 slot tài khoản Discord vào gói hiện tại.",
+        "unit": "/ 1 slot"
+      },
+      "groupSlot": {
+        "name": "Slot nhóm",
+        "desc": "Thêm một nhóm tài khoản.",
+        "unit": "/1 slot nhóm"
+      },
+      "rpcSlot": {
+        "name": "Slot Rich Presence",
+        "desc": "Thêm cấu hình presence cho mỗi tài khoản.",
+        "unit": "/4 slot RPC, cho một tài khoản"
+      },
+      "groupAutoQuest": {
+        "name": "Group Auto Quest",
+        "desc": "Chạy Auto Quest cho cả nhóm.",
+        "unit": "/15 slot tài khoản nhóm"
+      },
+      "imageHost": {
+        "name": "Lưu trữ Assets",
+        "desc": "Thêm dung lượng Image Host.",
+        "unit": "/10GB, trọn đời.",
+        "stacked": "Mỗi 10GB thêm: {{price}}"
+      }
+    }
+  },
+  "settings": {
+    "title": "Cài đặt",
+    "subtitle": "Quản lý vị trí và tùy chọn hiển thị của bạn.",
+    "loadFailed": "Không thể tải cài đặt",
+    "saveFailed": "Không thể lưu cài đặt",
+    "general": {
+      "country": "Quốc gia",
+      "countryDesc": "Dùng để hiển thị thời tiết và giờ theo khu vực trong trạng thái của bạn.",
+      "selectCountry": "Chọn quốc gia",
+      "city": "Thành phố",
+      "cityDesc": "Đặt múi giờ mặc định và vị trí lấy dữ liệu thời tiết.",
+      "selectCity": "Chọn thành phố",
+      "timezone": "Múi giờ",
+      "timezoneDesc": "Ghi đè múi giờ dùng cho biến {time}. Mặc định theo thành phố.",
+      "selectTimezone": "Chọn múi giờ",
+      "timezoneAuto": "Tự động ({{tz}})",
+      "timezoneReset": "Đặt lại theo thành phố",
+      "tempUnit": "Đơn vị nhiệt độ",
+      "tempUnitDesc": "Đơn vị cho biến {temp}."
+    }
+  },
+  "assets": {
+    "title": "Assets",
+    "subtitle": "Tài nguyên Assets của riêng bạn, được lưu trữ trên CDN của chúng tôi. Sử dụng chúng trong các template rich presence hoặc bất cứ nơi nào khác.",
+    "upload": {
+      "header": "Tải lên",
+      "full": "Bộ nhớ đã đầy. Hãy xóa một Assets hiện có để tải lên Assets mới.",
+      "dropTitle": "Kéo thả Assets vào đây",
+      "dropHint": "hoặc click để duyệt file",
+      "limits": "PNG, JPEG, WebP, hoặc GIF. Tối đa {{max}}."
+    },
+    "usage": "Đã dùng {{used}} / {{max}}",
+    "libraryHeader": "Thư viện của bạn",
+    "empty": {
+      "title": "Chưa có Assets nào ở đây.",
+      "hint": "Hãy tải Assets lên ở trên để bắt đầu."
+    },
+    "deleteConfirm": {
+      "title": "Xác nhận xóa",
+      "desc": "Bạn có chắc chắn muốn xóa Assets này không? Hành động này không thể hoàn tác."
+    },
+    "card": {
+      "copy": "Sao chép URL",
+      "copyShort": "Sao chép",
+      "delete": "Xóa"
+    },
+    "toast": {
+      "copied": "Đã sao chép URL.",
+      "copyFailed": "Không thể sao chép: {{url}}",
+      "deleted": "Đã xóa thành công."
+    },
+    "errors": {
+      "limitReached": "Bộ nhớ đã đầy — hãy xóa bớt Assets để giải phóng dung lượng.",
+      "invalidImage": "Chỉ cho phép các định dạng PNG, JPEG, WebP, hoặc GIF.",
+      "tooLarge": "Kích thước Assets quá lớn. Tối đa {{max}}.",
+      "invalidUpload": "Không thể đọc tệp tải lên. Vui lòng thử lại bằng tệp khác.",
+      "storage": "Dịch vụ lưu trữ đang gặp sự cố. Vui lòng thử lại sau.",
+      "generic": "Đã xảy ra lỗi.",
+      "load": "Không thể tải danh sách Assets của bạn."
+    },
+    "time": {
+      "seconds": "{{count}} giây trước",
+      "minutes": "{{count}} phút trước",
+      "hours": "{{count}} giờ trước",
+      "days": "{{count}} ngày trước"
+    }
+  },
+  "tour": {
+    "start": "Xem hướng dẫn",
+    "next": "Tiếp",
+    "back": "Quay lại",
+    "done": "Xong",
+    "progress": "{{current}} / {{total}}",
+    "dashboard": {
+      "welcome": {
+        "title": "Chào mừng đến Meilys",
+        "description": "Cùng xem nhanh qua bảng điều khiển của bạn nhé. Bạn có thể xem lại bất cứ lúc nào bằng nút \"?\" ở phía trên."
+      },
+      "userCard": {
+        "title": "Tài khoản của bạn",
+        "description": "Phần này hiển thị tài khoản Discord đã liên kết, gói của bạn và số server tài khoản đang tham gia."
+      },
+      "selfbot": {
+        "title": "Bật selfbot",
+        "description": "Phần này cho phép bạn bật/tắt selfbot — Rich Presence, Voice Camping và Auto Quest đều cần selfbot đang chạy."
+      },
+      "features": {
+        "title": "Các tính năng",
+        "description": "Điều khiển Rich Presence, Voice Camping và Auto Quest ngay tại đây."
+      },
+      "log": {
+        "title": "Cài đặt & hoạt động",
+        "description": "Dùng khung này để bật/tắt selfbot, cập nhật token và theo dõi biểu đồ hoạt động tự động hằng ngày bên dưới."
+      },
+      "sidebar": {
+        "title": "Khám phá các tính năng",
+        "description": "Dùng thanh bên để mở Rich Presence, Voice Camping và nhiều hơn nữa. Vậy là xong — chúc bạn có một trải nghiệm tuyệt vời với Meilys."
+      }
+    },
+    "rpc": {
+      "welcome": {
+        "title": "Rich Presence",
+        "description": "Đây là nơi bạn tạo nội dung hiển thị hoạt động của tài khoản trên Discord. Cùng xem qua một chút nhé."
+      },
+      "general": {
+        "title": "Cài đặt",
+        "description": "Chọn cách presence luân phiên — tắt, lặp lại, ngẫu nhiên hay ghim cố định một cái — và tốc độ đổi nhanh chậm ra sao."
+      },
+      "richGrid": {
+        "title": "Các presence của bạn",
+        "description": "Mỗi thẻ là một config Rich Presence. Thêm mới, nhập từ template, hoặc bấm vào config để chỉnh sửa."
+      },
+      "editor": {
+        "title": "Trình chỉnh sửa",
+        "description": "Chỉnh presence đang chọn tại đây — tiêu đề, chi tiết, hình ảnh, nút bấm, font và nhiều hơn nữa. Nhớ lưu lại khi xong."
+      },
+      "preview": {
+        "title": "Xem trước trực tiếp",
+        "description": "Xem chính xác presence sẽ hiển thị thế nào trên Discord khi bạn chỉnh. Vậy là xong — chúc bạn vui vẻ!"
+      }
+    }
+  },
+  "securityGate": {
+    "title": "Kiểm tra bảo mật truy cập",
+    "subtitle": "Meilys Edge Shield · Xác minh trình duyệt và cấp chứng chỉ phiên",
+    "recheckReason": "Đã yêu cầu kiểm tra bảo mật lại",
+    "challengeExpiredReason": "Chứng chỉ truy cập đã hết hạn — đang xác minh lại phiên trình duyệt",
+    "queued": "Đang chờ",
+    "step1Title": "Bắt tay TLS & Edge Challenge",
+    "step1Running": "GET /api/security/challenge",
+    "step2Title": "Kiểm tra WebGL GPU & Canvas",
+    "step2Running": "Đang lấy mẫu WebGL & 2D canvas...",
+    "step3Title": "Phát hiện tự động hóa & Headless",
+    "step3Running": "Đang quét tín hiệu giả lập...",
+    "step4Title": "Entropy phần cứng & SHA-256 PoW",
+    "step4Running": "Đang giải thử thách SHA-256...",
+    "turnstileTitle": "Xác thực Cloudflare Turnstile",
+    "cleared": "ĐÃ DUYỆT",
+    "submitting": "ĐANG CẤP",
+    "signed": "ĐÃ KÝ",
+    "awaiting": "CHỜ XÁC NHẬN",
+    "recheck": "Kiểm tra lại",
+    "retry": "Thử lại",
+    "probingGpu": "Đang quét GPU & hệ thống...",
+    "pipelineError": "Quy trình kiểm tra trình duyệt gặp lỗi.",
+    "verifyFailed": "Xác thực Cloudflare Turnstile thất bại.",
+    "statusPass": "ĐẠT",
+    "statusRun": "QUÉT",
+    "statusWait": "CHỜ",
+    "statusWarn": "CẢNH BÁO"
+  },
+  "turnstile": {
+    "verifying": "Đang xác thực thử thách Turnstile...",
+    "verified": "Cloudflare Turnstile · Hợp lệ",
+    "prompt": "Xác nhận không phải robot",
+    "checkingSub": "Đang đối soát chứng thực phiên",
+    "verifiedSub": "Managed challenge đã thông qua",
+    "idleSub": "Bấm để chạy xác thực",
+    "reverify": "Xác thực lại",
+    "loading": "Đang tải Cloudflare Turnstile...",
+    "error": "Không tải được tiện ích xác thực.",
+    "retry": "Thử lại"
+  },
+  "adminDdos": {
+    "title": "Lá chắn Anti-DDoS & Giới hạn Tần suất Edge",
+    "subtitle": "Giám sát rate-limit theo IP, tự động chặn burst flood, thống kê PoW và quản lý danh sách IP bị chặn.",
+    "refresh": "Làm mới Shield",
+    "totalRequests": "Tổng Request API",
+    "rateLimited": "Bị giới hạn (429)",
+    "blockedRequests": "Đã chặn (403)",
+    "powVerified": "PoW Hợp lệ",
+    "activeIps": "IP hoạt động (15p)",
+    "ipPlaceholder": "Nhập IP (VD: 203.0.113.10)",
+    "reasonPlaceholder": "Lý do (VD: manual_block)",
+    "blockBtn": "Chặn IP",
+    "blocking": "Đang chặn...",
+    "unblockBtn": "Gỡ chặn",
+    "emptyBlocked": "Chưa có IP nào bị chặn. Bộ lọc rate-limit đa tầng và PoW HMAC đang bảo vệ hệ thống.",
+    "colIp": "Địa chỉ IP",
+    "colReason": "Lý do",
+    "colHits": "Lượt chạm",
+    "colExpires": "Hết hạn",
+    "colAction": "Thao tác"
+  },
+  "adminTelemetry": {
+    "title": "Telemetry Backend & Watchdog 60s",
+    "subtitle": "Theo dõi tài nguyên máy chủ, độ trễ Discord Gateway thực tế, worker đang chạy và quét gói hết hạn.",
+    "refresh": "Làm mới",
+    "sweepBtn": "Quét gói hết hạn ngay",
+    "sweeping": "Đang quét...",
+    "uptime": "Thời gian chạy",
+    "memory": "RAM (RSS / Heap)",
+    "gateways": "Gateway Online",
+    "avgLatency": "Độ trễ Gateway TB",
+    "botPing": "Ping Bot Discord",
+    "workers": "Quest / Voice đang chạy",
+    "dbSize": "Dung lượng DB",
+    "watchdog": "Watchdog / Đã hạ cấp",
+    "backupTitle": "Sao lưu Database Xoay vòng",
+    "backupSubtitle": "Lưu tối đa 3 bản sao lưu JSON gần nhất trong server/backups/ (tự động hoặc thủ công).",
+    "createBackup": "Sao lưu ngay",
+    "creatingBackup": "Đang sao lưu...",
+    "downloadLatest": "Tải bản mới nhất",
+    "emptyBackups": "Chưa có bản sao lưu nào. Bấm Sao lưu ngay để tạo snapshot đầu tiên."
+  }
+}

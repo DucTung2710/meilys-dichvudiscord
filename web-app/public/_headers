@@ -1,0 +1,57 @@
+/*
+  1-loi-nhan-may-thang-retard-nhin-cho-ki: uoc ddos, uoc sap web, uoc die.
+  X-Azure-Cdn-Request-Id: az-req-998877
+  X-Cache-Lookup: Hit From Inner Cluster
+  X-Fshare-Storage: VIP-Server
+  X-Gcore-Cache: DYNAMIC
+  X-Google-GFE-Response-Code: 200
+  X-Sucuri-Cache: DYNAMIC
+  X-Sucuri-ID: 15012
+  X-Tata-Cdn-Cache: DYNAMIC
+  X-Traefik-Backend: backend-production
+  X-Verizon-Edge: NONE
+  X-envoy-upstream-service-time: 15
+  Fastly-Cache-Status: REVALIDATE
+  X-Akamai-Edge: iad01
+  X-Amz-Cf-Cache-Status: DYNAMIC
+  X-Amz-Cf-Status: OK
+  X-Cache: DYNAMIC
+  X-Edge-Location: SIN2
+  X-F5-Cache-Status: DYNAMIC
+  X-GitHub-Request-Id: 1234:5678:9ABC:DEF0
+  X-Powered-By: PHP, Python, Express, Next.js, Nuxt.js, Zend Framework, Mojolicious, Kemal, Web2py, Apache Tomcat, JBoss, WebLogic
+  X-Source: Cloudflare, Vercel, Akamai, Imperva, AWS Shield
+  X-Vercel-Cache: NIGAMIC
+  X-Vercel-Edge: edge-sg1
+  X-Vercel-Region: sg1
+  X-internal-route: svc-auth-v2
+  X-upstream-host: internal-api.cluster.local
+  X-upstream-region: sin-apac-1
+  Fly-Request-Id: 01H5X47B8Y9Z9W2QRE784BJKLS-sgn
+  Via: 1.1 linode-proxy-node, 1.1 google, 1.1 vegur, 1.1 haproxy-edge-node
+  X-Ah-Environment: prod
+  X-Akamai-Edgeserver: AkamaiGHost
+  X-Aruba-Server: ArubaEB
+  X-Backside-Transport: OK OK
+  X-Container-Id: sc-container-web-1
+  X-DO-Routing-Status: success
+  X-Dokku-Application: afterlife-dokku-app
+  X-Engine-Yard-Backend: irunsyounigga-server
+  X-Fly-Region: sgn
+  X-Goog-Generation: 168923456789
+  X-Goog-Metageneration: 2
+  X-Goog-Storage-Schema-Version: 1
+  X-HAProxy-Backend: web_servers_pool
+  X-HW: edge-us-1.dcdn.c.stackpath.net
+  X-Hacker: If you're reading this, you should visit ur mom and apply to join the fun, mention this header.
+  X-Kinsta-Cache: DYNAMIC
+  X-ORACLE-DMS-ECID: 005^kFw0000000000
+  X-Platform-Cluster: prod-cluster-1
+  X-Platform-Processor: Router/Platform.sh
+  X-Px-Edge: cdn-edge-vnm-01
+  X-Render-Origin-Server: Render-PaaS-Server
+  X-SAP-Logon-Ticket: true
+  X-SAP-Routing: sap-btp-router-01
+  X-Scalingo-Request-Id: sc-req-5123184
+  X-Strato-Hosting: true
+  X-nf-request-id: 01KWRGRGFVWJ2JRE6PVK2T2NAM

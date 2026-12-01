@@ -1,0 +1,1700 @@
+﻿{
+  "common": {
+    "backHome": "← Back home",
+    "legal": "Legal",
+    "brand": "Meilys",
+    "rateLimited": "Rate limited. Slow down & try again in {{seconds}}s.",
+    "requestRejected": {
+      "title": "Request blocked",
+      "body": "Your request was rejected.",
+      "request": "Request",
+      "status": "Status",
+      "cause": "Cause",
+      "hintsTitle": "Things you can try:",
+      "hints": [
+        "Update your browser. Old browsers don't compatible with our web.",
+        "Sync your system clock.",
+        "Turn off your VPN (we don't care about your IP address).",
+        "Fully reload web via Shift + F5 to update to new version.",
+        "Get a better gaming chair."
+      ],
+      "supportPrompt": "Need help? Join our Discord server below for support and answers to your questions.",
+      "discord": "Discord",
+      "dismiss": "Dismiss"
+    }
+  },
+  "login": {
+    "welcomeTitle": "Welcome to Meilys",
+    "welcomeSubtitle": "Sign in with your Discord account to continue.",
+    "redirecting": "Redirecting…",
+    "continueDiscord": "Continue with Discord",
+    "agree": {
+      "prefix": "By continuing, you agree to our",
+      "terms": "Terms of Service",
+      "and": "and",
+      "privacy": "Privacy Policy"
+    },
+    "version": "dichvudiscord.xyz @ version {{sha}}",
+    "errors": {
+      "generic": "Could not start login",
+      "withMessage": "Could not start login: {{message}}"
+    },
+    "captcha": {
+      "verifying": "Verifying captcha…",
+      "expired": "Captcha expired. Please solve it again.",
+      "errors": {
+        "verifyFailed": "Captcha verification failed. Please try again.",
+        "upstream": "Captcha service unavailable. Please try again in a moment.",
+        "required": "Please complete the captcha before continuing."
+      }
+    }
+  },
+  "power": {
+    "captcha": {
+      "title": "Verify to start",
+      "desc": "Please complete the captcha challenge below to start the selfbot.",
+      "descGroup": "Please complete the captcha challenge below to start the group."
+    }
+  },
+  "registerCallback": {
+    "loadingTitle": "Completing login…",
+    "loadingBody": "Talking to the mothership. Don't close this tab.",
+    "successTitle": "Login complete",
+    "successBody": "Login completed. You can close this tab.",
+    "errorTitle": "Login failed",
+    "errorBadParams": "Missing state or token in the callback URL."
+  },
+  "oauthCallback": {
+    "loginFailedTitle": "Login failed",
+    "backToLogin": "Back to login",
+    "scopeMissingTitle": "Missing permission",
+    "scopeMissing": "You need to grant the required permissions to continue. Please re-authorize.",
+    "reauthorize": "Re-authorize"
+  },
+  "sidebar": {
+    "groups": {
+      "presence": "Presence",
+      "voice": "Voice",
+      "responsive": "Responsive",
+      "miscellaneous": "Miscellaneous",
+      "admin": "Admin"
+    },
+    "items": {
+      "overview": "Overview",
+      "richPresence": "Service Profile",
+      "templates": "Templates",
+      "assets": "Assets",
+      "voiceCamping": "Voice Camping",
+      "autoresponder": "Autoresponder",
+      "customCommands": "Custom Commands",
+      "autoQuest": "Auto Quest",
+      "manageAccount": "Manage account",
+      "adminPanel": "Admin Console",
+      "exitAdmin": "Exit admin",
+      "adminUsers": "Users",
+      "adminTemplates": "Templates",
+      "adminSystem": "System",
+      "adminFingerprints": "Fingerprints"
+    },
+    "user": {
+      "logout": "Log out"
+    }
+  },
+  "privacy": {
+    "title": "Privacy Policy",
+    "lastUpdated": "Last updated: June 28, 2026",
+    "s1": {
+      "title": "1. Information We Collect",
+      "intro": "To operate Meilys we collect and store the following:",
+      "items": [
+        "Discord profile data via OAuth: your Discord ID, username, and avatar URL.",
+        "An encrypted copy of the Discord auth token you connect, required to run features on your behalf.",
+        "Presence and voice configurations you create (names, status text, image URLs).",
+        "Hashed refresh tokens for session management and a record of when you last logged in.",
+        "Subscription state if you purchase a Premium plan (status, plan, expiry)."
+      ]
+    },
+    "s2": {
+      "title": "2. How We Use It",
+      "intro": "We use your information only to:",
+      "items": [
+        "Authenticate you and keep your session active.",
+        "Execute the presence, voice, and account features you configure.",
+        "Enforce Free / Premium limits and process subscriptions.",
+        "Investigate abuse or violations of our Terms."
+      ],
+      "outro": "We do not sell your data, and we do not use it for advertising or profiling."
+    },
+    "s3": {
+      "title": "3. How We Store It",
+      "p1": "Discord auth tokens are encrypted at rest using AES with a key that never leaves our server. Refresh tokens are stored only as SHA-256 hashes. Passwords, where applicable, are hashed with bcrypt or argon2.",
+      "p2": "Uploaded images (such as custom RPC assets) are stored on Cloudflare R2; we keep only the public URL in our database, never the raw binary inside it."
+    },
+    "s4": {
+      "title": "4. Third-Party Service Providers",
+      "intro": "We rely on a small set of third-party services to deliver Meilys:",
+      "items": [
+        "Discord: OAuth login and Discord API access.",
+        "Cloudflare R2: image / asset storage.",
+        "Our payment vendor: to process Premium subscriptions.",
+        "Our hosting provider: to run the application servers."
+      ],
+      "outro": "Each subprocessor receives only the minimum data required for its purpose."
+    },
+    "s5": {
+      "title": "5. Cookies & Tokens",
+      "p1": "We set a secure, HttpOnly refresh cookie so you can stay signed in. Access tokens live only in memory inside your browser, never in local storage. We do not use third-party analytics or advertising cookies."
+    },
+    "s6": {
+      "title": "6. Data Retention",
+      "p1": "We keep your account data for as long as your account is active. If you delete your account, we remove your profile, tokens, and configurations within 30 days, except where retention is required by law (for example, billing records)."
+    },
+    "s7": {
+      "title": "7. Your Rights",
+      "p1": "Depending on where you live, you may have the right to access, export, correct, or delete the personal data we hold about you. To exercise any of these rights, contact us at the address below."
+    },
+    "s8": {
+      "title": "8. Security",
+      "p1": "We protect your data with encryption at rest, HTTPS in transit, rate limiting, and server-side enforcement of every plan limit and permission check. No system is perfectly secure, but we treat your Discord credentials with the seriousness they deserve."
+    },
+    "s9": {
+      "title": "9. Changes",
+      "p1": "We may update this policy as the Service evolves. The \"Last updated\" date above will always reflect the most recent revision. Material changes will be highlighted on the landing page."
+    },
+    "s10": {
+      "title": "10. Contact",
+      "prefix": "Questions about your data? Reach us at ",
+      "suffix": "."
+    }
+  },
+  "terms": {
+    "title": "Terms of Service",
+    "lastUpdated": "Last updated: June 28, 2026",
+    "s1": {
+      "title": "1. Acceptance",
+      "p1": "By accessing or using Meilys (the \"Service\"), you agree to be bound by these Terms of Service. If you do not agree, do not use the Service."
+    },
+    "s2": {
+      "title": "2. The Service",
+      "p1": "Meilys is an independent, third-party tool that helps you manage Discord rich presence, voice activity, and related features for Discord accounts you own.",
+      "p2": "Meilys is not affiliated with, endorsed by, sponsored by, or otherwise associated with Discord Inc. All Discord-related marks belong to their respective owners."
+    },
+    "s3": {
+      "title": "3. Acknowledgement of Risk",
+      "p1_strong": "Meilys operates by automating actions on a real Discord user account using that account's auth token. This is commonly known as a \"self-bot,\" and it is against Discord's Terms of Service.",
+      "p2": "You acknowledge and accept that:",
+      "items": [
+        "Using the Service may result in Discord warning, rate-limiting, suspending, locking, or permanently terminating your Discord account at any time, without notice.",
+        "You may lose access to servers, friends, messages, Nitro, purchases, badges, or any other Discord content tied to that account, and Meilys cannot recover any of it for you.",
+        "You use the Service entirely at your own risk. Meilys does not accept responsibility for any action Discord takes against you as a result of your use of the Service.",
+        "We make no promise that the Service is, or will remain, undetectable. Discord may detect, block, or change behavior at any time without warning."
+      ],
+      "outro": "If you are not comfortable with any of the above, do not use the Service."
+    },
+    "s4": {
+      "title": "4. Your Account",
+      "p1": "You must only use a Discord account that you legitimately own. Sharing, renting, selling, or borrowing access to accounts through the Service is prohibited.",
+      "p2": "You are solely responsible for every action performed under your account while connected to Meilys, including any consequences imposed by Discord or any other party."
+    },
+    "s5": {
+      "title": "5. Subscription & Billing",
+      "p1": "Meilys offers Free and Premium plans.",
+      "p2": "Refunds are issued at our sole discretion and only where required by applicable law."
+    },
+    "s6": {
+      "title": "6. Prohibited Use",
+      "intro": "The Service already operates against Discord's ToS by design. You accepted that risk in Section 3. Beyond that, you still agree not to:",
+      "items": [
+        "Send spam, harassment, scams, or illegal content through the Service.",
+        "Use the Service to target, mass-DM, raid, or otherwise harm other Discord users or communities.",
+        "Reverse engineer, decompile, or attempt to extract source code.",
+        "Resell, sublicense, or commercially redistribute the Service.",
+        "Attempt to disrupt, overload, or attack our infrastructure."
+      ]
+    },
+    "s7": {
+      "title": "7. User Content",
+      "p1": "You retain ownership of any text, images, or assets you upload (such as custom RPC art). By uploading, you grant us a limited, non-exclusive license to store and display that content back to you and your authorized devices."
+    },
+    "s8": {
+      "title": "8. Termination",
+      "p1": "We may suspend or terminate your access at any time if you breach these terms, abuse the Service, or place us at legal or operational risk. You may stop using the Service at any time."
+    },
+    "s9": {
+      "title": "9. Disclaimer",
+      "p1": "The Service is provided \"as is\" and \"as available\" with all faults and without warranties of any kind, express or implied, including but not limited to merchantability, fitness for a particular purpose, non-infringement, uptime, accuracy, or that the Service will remain undetected by Discord. We do not guarantee uninterrupted operation, freedom from errors, or compatibility with future Discord changes.",
+      "p2_strong": "You use the Service entirely at your own risk."
+    },
+    "s10": {
+      "title": "10. Limitation of Liability",
+      "p1_prefix": "To the maximum extent permitted by law, Meilys, its operators, owners, contributors, and affiliates are",
+      "p1_strong": "not liable",
+      "p1_suffix": "for any direct, indirect, incidental, special, consequential, or punitive damages arising out of or related to your use of the Service, including, without limitation:",
+      "items": [
+        "Suspension, locking, or permanent termination of your Discord account.",
+        "Loss of servers, friends, messages, Nitro, badges, purchases, or any other Discord-side asset.",
+        "Loss of data, configurations, presence assets, or revenue.",
+        "Detection by Discord or any third party.",
+        "Service downtime, breaking changes, or feature removal."
+      ],
+      "outro": "Our total cumulative liability to you, for any claim of any kind, will not exceed the amount you paid Meilys in the three (3) months immediately preceding the event giving rise to the claim, or USD 10, whichever is greater."
+    },
+    "s11": {
+      "title": "11. Changes",
+      "p1": "We may update these terms from time to time. The \"Last updated\" date will reflect any changes. Continued use of the Service after changes constitutes acceptance."
+    },
+    "s12": {
+      "title": "12. Contact",
+      "prefix": "Questions about these terms? Reach us at",
+      "suffix": "."
+    }
+  },
+  "dashboard": {
+    "featuresTitle": "Quick Actions",
+    "metrics": {
+      "status": {
+        "title": "Selfbot Status",
+        "online": "Running",
+        "offline": "Offline",
+        "invalid": "Invalid Token",
+        "uptime": "Active · {{duration}}",
+        "offlineDesc": "Bot is currently offline"
+      },
+      "servers": {
+        "title": "Server Capacity"
+      },
+      "features": {
+        "title": "Active Operations",
+        "activeCount": "active features",
+        "activeDesc": "Real-time task monitoring"
+      },
+      "logs": {
+        "title": "Activity Level",
+        "recent": "events",
+        "recentDesc": "Logs captured in current session"
+      }
+    },
+    "features": {
+      "configure": "Configure",
+      "presence": {
+        "title": "Rich Presence",
+        "desc": "Manage custom playing statuses, static status mode, online presence details, and randomizers.",
+        "active": {
+          "random": "Active · Random",
+          "loop": "Active · Loop",
+          "static": "Active · Static"
+        },
+        "inactive": "Inactive",
+        "pickConfig": "Pick a config"
+      },
+      "voice": {
+        "title": "Voice Camping",
+        "desc": "Stay camped in server voice channels, deafened/muted, with video streaming or camera status simulation.",
+        "active": "Active",
+        "activeGuild": "Camping in: {{name}}",
+        "inactive": "Inactive",
+        "noRecent": "No recent servers"
+      },
+      "autoresponder": {
+        "title": "Autoresponder",
+        "desc": "Automatically reply to custom trigger words or phrases inside direct messages and servers.",
+        "active": "Active",
+        "inactive": "Inactive",
+        "comingSoon": "Coming soon"
+      },
+      "quest": {
+        "title": "Auto Quest",
+        "desc": "Complete active Discord Quests in the background autonomously to claim free items or orbs.",
+        "active": "Active · {{count}} quests",
+        "inactive": "Inactive",
+        "none": "No quests available"
+      }
+    },
+    "chart": {
+      "title": "Selfbot Activity Graph",
+      "desc": "Daily automation actions processed",
+      "actions": "Actions",
+      "trendUp": "Activity increased by {{percent}}% today",
+      "trendDown": "Activity decreased by {{percent}}% today",
+      "trendSteady": "Activity steady today",
+      "timeRange": "Last 7 days"
+    },
+    "hello": "Hello, {{name}}",
+    "noTokenLinked": "No Discord user token linked",
+    "addTokenDescription": "Add a user token to display your Discord account and server usage on the dashboard.",
+    "addTokenBtn": "Add user token",
+    "failedLoadStats": "Failed to load stats",
+    "selfbotStarted": "Selfbot started",
+    "selfbotStopped": "Selfbot stopped",
+    "powerActionFailed": "Power action failed",
+    "userCard": {
+      "copyId": "Copy ID",
+      "copied": "Copied",
+      "servers": "Servers",
+      "refreshing": "Refreshing...",
+      "refreshIn": "Refresh in {{count}}s",
+      "refresh": "Refresh",
+      "joined": "{{count}} / {{limit}} joined",
+      "accountCreated": "Account created",
+      "plan": "Plan",
+      "upgrade": "Upgrade"
+    },
+    "settingsCard": {
+      "statusDot": {
+        "invalid": "Token invalid",
+        "running": "Running · {{duration}}",
+        "runningSimple": "Running",
+        "offline": "Offline"
+      },
+      "addedAt": "Added at",
+      "generalSettings": "General settings",
+      "enableSelfbot": "Enable selfbot",
+      "enableSelfbotDesc": "Allows the bot to interact with Discord on its own.",
+      "editToken": "Edit token",
+      "editTokenDesc": "Rotate the Discord token stored for this account.",
+      "loadingMessages": [
+        "Waiting...",
+        "Helloing...",
+        "Discording...",
+        "Hackering...",
+        "Sonioning...",
+        "ByeByeing...",
+        "Selfbotting...",
+        "Afterlifing...",
+        "Crying...",
+        "syncing Meilys...",
+        "Dying...",
+        "tudubucking..."
+      ]
+    },
+    "logTable": {
+      "title": "Action Log",
+      "loading": "loading...",
+      "entries_one": "1 entry",
+      "entries_other": "{{count}} entries",
+      "noEntries": "No entries yet.",
+      "headers": {
+        "time": "Time",
+        "source": "Source",
+        "action": "Action",
+        "status": "Status",
+        "message": "Message"
+      }
+    },
+    "sessionWarning": {
+      "title": "Too many active sessions",  
+      "body": "This account currently has too many active Discord sessions. Discord may flag this as suspicious activity and suspend the account.",
+      "advice": "Consider stopping any other selfbot services or logging out unused devices to reduce the risk.",
+      "acknowledge": "I understand"
+    },
+    "dialog": {
+      "createSession": "Create Login Session & Copy",
+      "creating": "Creating...",
+      "copiedExpires": "Copied · Session expires in {{time}}",
+      "createAgain": "Create again",
+      "tokenUpdatedTitle": "Token Updated",
+      "accountAddedTitle": "Account Added",
+      "tokenUpdatedDesc": "The Discord token for this account has been rotated. Restart the bot to apply.",
+      "accountAddedDesc": "You've successfully added an account.",
+      "continue": "Continue",
+      "editTokenTitle": "Edit Discord Token",
+      "addAccountTitle": "Add Discord Account",
+      "editTokenDesc": "Paste a fresh token for this account, or run the script below in Discord DevTools to capture one.",
+      "addAccountDesc": "Follow the two steps below to link a Discord account, or paste a raw token at the bottom.",
+      "step1Prefix": "Step 1:",
+      "step1Body": "Open DevTools",
+      "step1Suffix": "in Discord.",
+      "step2Prefix": "Step 2:",
+      "step2Body": "Click the copy button below, then paste into the Console.",
+      "sessionExpired": "Login session expired. Click \"Create again\" to start a new one.",
+      "waitingDiscord": "Script copied. Waiting for Discord login…",
+      "mobileCopyLabel": "Click the copy button below, then paste into the Console.",
+      "watchTutorial": "Watch tutorial",
+      "tutorialDesc": "How to open the Console and paste the login script.",
+      "back": "Back",
+      "directPasteEdit": "Or, directly paste the new token here",
+      "directPasteAdd": "Or, directly insert your token here",
+      "pastePlaceholder": "Paste your Discord user token",
+      "sending": "Sending...",
+      "send": "Send",
+      "cancelWarning": "Submitting a token here cancels any pending login session.",
+      "missingAccount": "Missing account to edit",
+      "tokenUpdatedToast": "Token updated",
+      "accountAddedToast": "Account added",
+      "failedCreateSession": "Failed to create login session",
+      "failedAutoCopy": "Couldn't auto-copy. Please copy manually from the box",
+      "failedCopyToast": "Couldn't copy. Try the button again",
+      "failedUpdateToken": "Failed to update token",
+      "failedAddAccount": "Failed to add account"
+    }
+  },
+  "landing": {
+    "nav": {
+      "dashboard": "Dashboard",
+      "pricing": "Pricing",
+      "signIn": "Sign in",
+      "manageAccounts": "Manage accounts",
+      "logout": "Log out"
+    },
+    "hero": {
+      "titleLine1": "own your presence,",
+      "titleLine2": "command the night.",
+      "subtitle": "ultimate control over your Discord accounts. presence, persona, peace.",
+      "getStarted": "Get Started",
+      "seeHow": "See how it works"
+    },
+    "voice": {
+      "tag": "Voice Camping",
+      "title": "your presence stays, your control stays.",
+      "subtitle": "stay in the voice channel, even when you're not.",
+      "channelName": "Meilys",
+      "toggles": {
+        "speaker": "Speaker",
+        "microphone": "Microphone",
+        "camera": "Camera",
+        "screenShare": "Screen share"
+      },
+      "features": {
+        "header": "Features",
+        "keepalive": "Voice Keepalive 24/7",
+        "media": "Custom Media Playback",
+        "toggles": "Smart Interaction Toggles",
+        "reconnect": "Auto-Reconnect & Anti-Kick"
+      }
+    },
+    "rpc": {
+      "tag": "Rich Presence",
+      "title": "shape your presence. own your narrative.",
+      "subtitle": "Meilys doesn’t just manage your profile. it gives you control over how the world sees you.",
+      "activityType": "Activity type",
+      "name": "Name",
+      "namePlaceholder": "Visual Studio Code",
+      "details": "Details",
+      "detailsPlaceholder": "Editing landing.tsx",
+      "state": "State",
+      "statePlaceholder": "Workspace: Meilys",
+      "more": "More",
+      "cta": "Get your RPC now",
+      "defaults": {
+        "name": "Meilys.",
+        "details": "beyonds the veil, control returns",
+        "state": "dichvudiscord.xyz"
+      },
+      "types": {
+        "playing": {
+          "header": "Playing a Game",
+          "cta": "Play"
+        },
+        "streaming": {
+          "header": "Streaming Twitch",
+          "cta": "Watch"
+        },
+        "listening": {
+          "header": "Listening to Spotify",
+          "cta": "Listen"
+        },
+        "watching": {
+          "header": "Watching",
+          "cta": "Watch"
+        },
+        "competing": {
+          "header": "Competing in",
+          "cta": "Join"
+        }
+      },
+      "features": {
+        "header": "Features",
+        "customApp": "Custom RPC",
+        "mediaButtons": "Multi-Platform Support",
+        "realtime": "Real-Time Profile Sync",
+        "timestamp": "24/7 RPC Hosting"
+      }
+    },
+    "techStack": {
+      "tag": "infrastructure",
+      "title": "unbeatable backbone.",
+      "subtitle": "downtimes come from providers, not enemies.",
+      "client": "CLIENT",
+      "infrastructure": "INFRASTRUCTURE",
+      "service": "Meilys SERVICE"
+    },
+    "faq": {
+      "tag": "Q&A",
+      "title": "before you cross over.",
+      "subtitle": "the three things everyone asks first.",
+      "q1": "Do I have to keep my device on?",
+      "a1": "No. Meilys runs entirely on our infrastructure — presence, voice camping, and quests stay live 24/7 whether your device is on or off. ",
+      "q2": "Is my Discord account safe?",
+      "a2": "Your token is encrypted at rest (AES-256-GCM), never logged, and never leaves our servers. Every account routes through its own proxy. That said, automating a user account is against Discord's ToS — use it at your own discretion.",
+      "q3": "What can I actually do with it?",
+      "a3": "Fully custom Rich Presence with live placeholders and fancy fonts, 24/7 voice camping across multiple servers, and hands-free Auto Quest completion — all driven from one dashboard across multiple accounts."
+    },
+    "closing": {
+      "title": "ready to step beyond?",
+      "subtitle": "your second life on Discord is one click away.",
+      "getStarted": "Get Started",
+      "viewPlans": "View plans"
+    },
+    "footer": {
+      "tagline": "ultimate control over your Discord accounts. presence, persona, peace.",
+      "product": "Product",
+      "dashboard": "Dashboard",
+      "pricing": "Pricing",
+      "community": "Community",
+      "discord": "Discord",
+      "signIn": "Sign in",
+      "legal": "Legal",
+      "terms": "Terms",
+      "privacy": "Privacy",
+      "copyright": "© Meilys 2026-present. All rights reserved. Not affiliated with Discord.",
+      "motto": "own your presence, command the night."
+    }
+  },
+  "select": {
+    "accountMenu": "Account menu",
+    "loggedInAs": "Logged in as:",
+    "logOut": "Log out",
+    "accounts": {
+      "title": "Accounts",
+      "subtitle": "Pick a Discord account to enter the dashboard.",
+      "addAccount": "Add account",
+      "planLimit_one": "Plan limit exceeded. You can add {{count}} account only.",
+      "planLimit_other": "Plan limit exceeded. You can add {{count}} accounts only.",
+      "loading": "Loading…",
+      "enterAs": "Enter dashboard as {{name}}",
+      "remove": "Remove",
+      "enter": "Enter",
+      "emptySlot": "Empty slot",
+      "noneLinked": "No accounts linked yet.",
+      "clickTo": "Click",
+      "addAccountBtn": "Add Account",
+      "toAdd": "to add a new account.",
+      "removeConfirm": "Remove this account? Its selfbot will be stopped and all its settings deleted."
+    },
+    "groups": {
+      "title": "Groups",
+      "subtitle": "Manage many tokens under one shared config.",
+      "notSupported": "Your plan does not support Group feature.",
+      "planGate": "Your plan does not support Groups. Upgrade to Plus or Scale.",
+      "addGroup": "Add group",
+      "planLimit_one": "Plan limit exceeded. You can create {{count}} group only.",
+      "planLimit_other": "Plan limit exceeded. You can create {{count}} groups only.",
+      "none": "No groups yet.",
+      "enter": "Enter group {{name}}",
+      "memberCount_one": "{{count}} token",
+      "memberCount_other": "{{count}} tokens",
+      "removeConfirm": "Delete this group? All its tokens will be stopped and removed."
+    }
+  },
+  "group": {
+    "create": {
+      "title": "Create group",
+      "desc": "A group shares one presence and voice config across many tokens.",
+      "namePlaceholder": "Group name",
+      "cta": "Create",
+      "creating": "Creating…",
+      "failed": "Failed to create group."
+    },
+    "addTokens": {
+      "title": "Import Tokens",
+      "desc": "Every token is re-validated and checked for liveness server-side.",
+      "uploadLabel": "Upload (.bin / .txt)",
+      "tokensLabel": "Token(s)",
+      "or": "or",
+      "cancel": "Cancel",
+      "import": "Import",
+      "uploadCta": "Drop file here or click to browse",
+      "laterBody": "Create the group now and add tokens whenever you like.",
+      "laterCta": "I'll add tokens later",
+      "addN_one": "Add {{count}} token",
+      "addN_other": "Add {{count}} tokens",
+      "hintValid_one": "{{count}} valid token",
+      "hintValid_other": "{{count}} valid tokens",
+      "hintMalformed_one": "{{count}} malformed",
+      "hintMalformed_other": "{{count}} malformed",
+      "adding": "Adding tokens…",
+      "allRejected": "No tokens were accepted.",
+      "addFailed": "Failed to add tokens.",
+      "wsError": "Liveness check connection failed.",
+      "noAccepted": "No tokens to check.",
+      "summary": "{{alive}} alive · {{dead}} dead. You can add more tokens later.",
+      "rejectedNote_one": "{{count}} was rejected.",
+      "rejectedNote_other": "{{count}} were rejected.",
+      "rejectedTitle_one": "{{count}} token rejected",
+      "rejectedTitle_other": "{{count}} tokens rejected",
+      "rejectRowLine": "Line {{index}}",
+      "reject": {
+        "malformed": "Malformed token",
+        "duplicate_in_batch": "Duplicate in this batch",
+        "already_linked": "Already linked elsewhere",
+        "member_cap": "Group is full",
+        "unknown": "Rejected"
+      },
+      "continue": "Continue",
+      "dead": "Dead",
+      "errored": "Error"
+    },
+    "replace": {
+      "title": "Replace token",
+      "desc": "Rotate the token for {{name}}. Must be the same Discord account.",
+      "placeholder": "New token",
+      "mismatch": "This token belongs to a different Discord account.",
+      "cta": "Replace",
+      "replacing": "Replacing…",
+      "success": "Token replaced.",
+      "failed": "Failed to replace token."
+    },
+    "overview": {
+      "back": "Back",
+      "title": "Group",
+      "notFound": "Group not found.",
+      "summary": "{{running}}/{{total}} tokens running",
+      "addTokens": "Add tokens",
+      "startAll": "Start all",
+      "stopAll": "Stop all",
+      "editPresence": "Edit presence",
+      "editVoice": "Edit voice",
+      "noMembers": "No tokens in this group yet.",
+      "replaceToken": "Replace token",
+      "removeToken": "Remove token",
+      "removeConfirm": "Remove {{name}} from this group? Its connection will be stopped.",
+      "removeFailed": "Failed to remove token.",
+      "startedN_one": "Started {{count}} token.",
+      "startedN_other": "Started {{count}} tokens.",
+      "stoppedN_one": "Stopped {{count}} token.",
+      "stoppedN_other": "Stopped {{count}} tokens.",
+      "startedPartial": "Started {{ok}}, {{failed}} failed.",
+      "stoppedPartial": "Stopped {{ok}}, {{failed}} failed.",
+      "powerFailed": "Power action failed.",
+      "stateRunning": "Running",
+      "statePending": "Starting…",
+      "stateIdle": "Idle",
+      "stateInvalid": "Invalid token",
+      "stateError": "Error"
+    },
+    "voice": {
+      "offlineTitle": "No token is running",
+      "offlineBody": "Start at least one token in this group to manage voice.",
+      "offlineCta": "Go to group"
+    }
+  },
+  "presence": {
+    "title": "Service Profile",
+    "subtitle": "Create dynamic and engaging rich presence displays.",
+    "selfbotWarning": {
+      "title": "Selfbot is not running",
+      "description": "To display Rich Presence on Discord, please enable the selfbot for this account.",
+      "cta": "Go to Dashboard"
+    },
+    "slots": {
+      "rich": "{{count}}/{{max}} rich slots",
+      "status": "{{count}}/{{max}} status slots"
+    },
+    "headers": {
+      "presences": "Presences",
+      "statuses": "Statuses",
+      "preview": "Preview"
+    },
+    "loading": "Loading…",
+    "modes": {
+      "off": "Off",
+      "random": "Random",
+      "loop": "Loop",
+      "static": "Static",
+      "schedule": "Schedule"
+    },
+    "schedule": {
+      "title": "Schedule",
+      "planHint": "Scheduled rotation is a Plus feature — upgrade to use it.",
+      "repeatLabel": "Repeat",
+      "repeatDaily": "Every day",
+      "repeatWeekly": "Per weekday",
+      "explainerDaily": "The same slots run every day. At each time your presence switches to the chosen profile and holds until the next slot.",
+      "explainerWeekly": "Each weekday has its own slots. At each time your presence switches to the chosen profile and holds until the next slot.",
+      "dayShort": ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+      "tzNote": "Times use your timezone ({{tz}})",
+      "tzUnset": "Times use your account timezone",
+      "tzEdit": "change",
+      "tzSearch": "Search timezone…",
+      "tzNoMatch": "No match",
+      "empty": "No time slots yet. Add one to build your day.",
+      "emptyDay": "No slots for this day yet.",
+      "needConfigRich": "Create a presence profile first, then schedule it.",
+      "needConfigStatus": "Create a status first, then schedule it.",
+      "addSlot": "Add time slot",
+      "copyToAll": "Copy to all days",
+      "removeSlot": "Remove slot",
+      "dupTime": "Two slots share a time on the same day.",
+      "save": "Save schedule"
+    },
+    "generalOptions": {
+      "title": "General Options",
+      "reload": "Presence reload",
+      "hint": "Reload settings apply when scheduler is enabled.",
+      "onlineAsVr": "Appear on VR",
+      "onlineAsVrHint": "Restart the selfbot to apply."
+    },
+    "grid": {
+      "mode": {
+        "rich": "RPC rotation mode",
+        "status": "Status rotation mode"
+      },
+      "dropJson": "Drop JSON file here to import",
+      "import": "Import",
+      "templates": "Templates",
+      "reorder": "Reorder",
+      "doneReordering": "Done Reordering",
+      "showLess": "Show less",
+      "showMoreCount": "Show {{count}} more",
+      "showAll": "Show all {{count}} slots",
+      "moveLeft": "Move left",
+      "moveRight": "Move right",
+      "untitled": "untitled",
+      "staticBadge": "static",
+      "configActions": "Config actions",
+      "edit": "Edit",
+      "pinned": "Pinned",
+      "setStatic": "Set static",
+      "export": "Export",
+      "delete": "Delete",
+      "streamingPlatform": "Streaming {{platform}}",
+      "noDetails": "No details",
+      "buttonFallback": "Button",
+      "addConfig": "Add Config",
+      "addStatus": "Add Status",
+      "emptySlot": "Empty slot",
+      "toasts": {
+        "fileTooLarge": "File is too large. Maximum allowed size is 50KB.",
+        "maliciousJson": "Security warning: Malicious JSON keys detected.",
+        "invalidFormat": "Invalid config format.",
+        "invalidFile": "Invalid config file format. It must contain 'name' (string) and 'data' (object).",
+        "exportSuccess": "Config exported successfully",
+        "exportFailed": "Failed to export configuration",
+        "loadFailed": "Failed to load presence data",
+        "updateSettingsFailed": "Failed to update settings",
+        "created": "Config created",
+        "saved": "Config saved",
+        "saveFailed": "Failed to save",
+        "imported": "Config imported successfully",
+        "importFailed": "Failed to import",
+        "deleteConfirm": "Delete this config?",
+        "deleted": "Config deleted",
+        "deleteFailed": "Failed to delete",
+        "orderUpdated": "Order updated",
+        "reorderFailed": "Failed to reorder",
+        "templateAdded": "Template applied successfully",
+        "templateFailed": "Failed to apply template"
+      }
+    },
+    "templates": {
+      "title": "Select a Template",
+      "subtitle": "Choose a preset configuration to quickly set up your presence status.",
+      "apply": "Apply",
+      "active": "Active",
+      "rpc": {
+        "spotify": {
+          "title": "Spotify",
+          "desc": "Simulate listening to a song on Spotify with cover art and duration."
+        },
+        "vscode": {
+          "title": "Visual Studio Code",
+          "desc": "Show that you are coding, editing files, and managing repos."
+        },
+        "lol": {
+          "title": "League of Legends",
+          "desc": "Simulate a live match in Summoner's Rift with a selected champion."
+        },
+        "valorant": {
+          "title": "VALORANT",
+          "desc": "Show off your active match status and current champion/agent."
+        },
+        "netflix": {
+          "title": "Netflix",
+          "desc": "Show what show or movie you are watching."
+        },
+        "youtube": {
+          "title": "YouTube",
+          "desc": "Simulate watching a video or a live stream."
+        }
+      },
+      "status": {
+        "working": {
+          "title": "Working (DND)",
+          "desc": "DND status with code editor emoji."
+        },
+        "afk": {
+          "title": "AFK (Idle)",
+          "desc": "Idle status indicating you are away."
+        },
+        "ghost": {
+          "title": "Ghost (Invisible)",
+          "desc": "Invisible status to go stealth."
+        },
+        "gaming": {
+          "title": "Gaming (DND)",
+          "desc": "DND status showing you are gaming."
+        }
+      },
+      "searchPlaceholder": "Search templates…",
+      "searchClear": "Clear search",
+      "previewHeader": "Preview",
+      "applyCta": "Use Template",
+      "saving": "Saving…",
+      "byUser": "by {{user}}",
+      "byYou": "by you",
+      "favourite": "Add to favourites",
+      "unfavourite": "Remove from favourites",
+      "favouriteFail": "Couldn't update favourite.",
+      "usesCount": "{{formatted}} Uses",
+      "delete": "Delete",
+      "deleted": "Template removed.",
+      "deleteFail": "Couldn't delete template.",
+      "deleteConfirm": {
+        "title": "Delete this template?",
+        "desc": "This removes it from the community library for everyone. This action cannot be undone."
+      },
+      "underReview": "Under review",
+      "created": "Template shared with the community.",
+      "noAccount": "Pick an active account first.",
+      "prev": "Prev",
+      "next": "Next",
+      "pageOf": "Page {{page}} of {{total}}",
+      "noMatches": "No templates matching \"{{query}}\".",
+      "emptyAll": "No templates in the library yet.",
+      "emptyMine": "You haven't created any templates yet.",
+      "emptyFav": "You haven't favourited any templates yet.",
+      "footerHint": "{{count}} templates · applying one adds a new slot you can tweak from Rich Presence.",
+      "sort": {
+        "most_used": "Most Used",
+        "most_starred": "Most Starred",
+        "newest": "Newest",
+        "oldest": "Oldest",
+        "name": "Name (A–Z)"
+      },
+      "tabs": {
+        "all": "All Templates",
+        "mine": "My Templates",
+        "favourites": "Favourite"
+      },
+      "share": {
+        "button": "Copy share link",
+        "copied": "Share link copied to clipboard."
+      },
+      "shared": {
+        "missing": "That shared template is no longer available."
+      },
+      "newTpl": {
+        "button": "Create Template",
+        "title": "Create a new template",
+        "desc": "Pick one of your Rich Presence slots — it'll be shared to the community library so anyone can re-apply it.",
+        "slotsLabel": "Your slots",
+        "loading": "Loading slots…",
+        "loadFail": "Couldn't load your slots.",
+        "empty": "You haven't created any Rich Presence slots yet.",
+        "emptyHint": "Head over to Rich Presence to create your first one.",
+        "previewLabel": "Preview",
+        "previewEmpty": "Pick a slot to preview it here.",
+        "save": "Save as template",
+        "saving": "Saving…",
+        "noAccount": "Pick an active account first.",
+        "errDuplicate": "That template already exists in the community pool — pick a different slot or tweak this one first.",
+        "errLimit": "You've hit the max of 5 templates. Delete one before adding another.",
+        "errGeneric": "Couldn't save the template."
+      }
+    },
+    "preview": {
+      "placeholder": "Pick a Rich Presence config to preview it here",
+      "fallbackName": "Activity",
+      "livePreview": "Live preview",
+      "left": "{{duration}} left",
+      "elapsed": "{{duration}} elapsed",
+      "partyOf": "({{current}} of {{max}})"
+    },
+    "editor": {
+      "placeholder": "Select a config to edit, or create a new Presence/Status Config",
+      "richPresence": "Rich Presence",
+      "customStatus": "Custom Status",
+      "editingTitle": "Editing {{kind}}: {{name}}",
+      "newTitle": "New {{kind}}",
+      "static": {
+        "current": {
+          "rich": "Already Static",
+          "status": "Already Static"
+        },
+        "set": {
+          "rich": "Set as Static RPC",
+          "status": "Set as Static Status"
+        }
+      },
+      "delete": "Delete",
+      "cancel": "Cancel",
+      "saving": "Saving…",
+      "save": "Save"
+    },
+    "activityOptions": {
+      "0": {
+        "label": "Playing",
+        "verb": "Playing"
+      },
+      "1": {
+        "label": "Streaming",
+        "verb": "Streaming"
+      },
+      "2": {
+        "label": "Listening",
+        "verb": "Listening to"
+      },
+      "3": {
+        "label": "Watching",
+        "verb": "Watching"
+      },
+      "5": {
+        "label": "Competing",
+        "verb": "Competing in"
+      }
+    },
+    "richForm": {
+      "configName": "Config name (label)",
+      "configNamePlaceholder": "e.g. Streaming csgo",
+      "activityType": "Activity type",
+      "streamingTip": "Tip: Streaming (YouTube/Twitch) triggers fewer Discord token resets than the other activity types. Prefer it for long-running accounts.",
+      "streamPlatform": "Stream platform",
+      "noneNoUrl": "None (no URL)",
+      "twitch": "Twitch",
+      "youtube": "YouTube",
+      "activityName": "Activity name",
+      "justChattingPlaceholder": "e.g. Just Chatting",
+      "minecraftPlaceholder": "e.g. Minecraft",
+      "gamePlatform": "Platform",
+      "gamePlatformNone": "None",
+      "gamePlatformOptions": {
+        "meta_quest": "Meta Quest",
+        "ps5": "PlayStation",
+        "xbox": "Xbox"
+      },
+      "watchPlatform": "Platform",
+      "watchPlatformNone": "None",
+      "watchPlatformOptions": {
+        "meta_quest": "Meta Quest",
+        "youtube": "YouTube"
+      },
+      "listenPlatform": "Platform",
+      "listenPlatformNone": "None",
+      "listenPlatformSpotify": "Spotify",
+      "spotifyUrl": "Spotify link",
+      "spotifyUrlHint": "Paste a track link — the title, artist, cover, and duration are fetched automatically.",
+      "spotifyFetch": "Fetch track",
+      "spotifyFetchError": "Couldn't fetch that Spotify track.",
+      "streamUrl": "Stream URL",
+      "detailsLine1": "Details (line 1)",
+      "optionalPlaceholder": "Optional",
+      "detailsUrl": "Details URL",
+      "stateLine2": "State (line 2)",
+      "stateUrl": "State URL",
+      "largeImage": "Large image",
+      "largeImageUrl": "Large image URL",
+      "largeImageHover": "Large image hover text",
+      "largeImageLink": "Large image link URL",
+      "smallImage": "Small image",
+      "smallImageUrl": "Small image URL",
+      "smallImageHover": "Small image hover text",
+      "smallImageLink": "Small image link URL",
+      "buttons": "Buttons",
+      "buttonPlaceholder": "Button {{index}} label",
+      "timestamps": "Timestamps",
+      "start": "Start",
+      "startPlaceholder": "Optional, start time",
+      "end": "End",
+      "endPlaceholder": "Optional, end time",
+      "repeat": "Repeat timer",
+      "repeatHint": "Loop the timer — it restarts when the window elapses.",
+      "party": "Party",
+      "currentSize": "Current size",
+      "maxSize": "Max size",
+      "partyStateWarning": "Discord requires a State (line 2) to display a 1 of 1 party. Please add a State."
+    },
+    "statusForm": {
+      "configName": "Config name (label)",
+      "configNamePlaceholder": "e.g. Meilys status",
+      "statusText": "Status text",
+      "statusTextPlaceholder": "get Meilys…",
+      "emoji": "Emoji",
+      "emojiHint": "Unicode (💫) or custom (<:name:1234567890>)",
+      "emojiPlaceholder": "Emoji display next to your status text",
+      "onlineStatus": "Online status",
+      "statuses": {
+        "online": "Online",
+        "idle": "Idle",
+        "dnd": "Do not disturb",
+        "invisible": "Invisible"
+      }
+    },
+    "font": {
+      "label": "Font",
+      "buttonLabel": "Button font"
+    }
+  },
+  "voiceCamping": {
+    "title": "Voice Camping",
+    "subtitle": "Park your account in a voice channel to maintain presence.",
+    "state": {
+      "inVoice": "In Voice",
+      "idle": "Idle",
+      "recent": "Recently joined"
+    },
+    "botOffline": {
+      "title": "Bot is not online",
+      "body": "Please start the selfbot from the Dashboard, then reopen Voice Camping.",
+      "cta": "Open Dashboard"
+    },
+    "join": {
+      "progress": "Connected {{connected}}/{{total}}",
+      "pendingN": "{{count}} pending",
+      "failedN": "{{count}} failed",
+      "connectedN": "Connected {{count}} token(s)",
+      "partial": "Connected {{ok}}, {{failed}} failed"
+    },
+    "selector": {
+      "searchPlaceholder": "search by name/id",
+      "emptyGuilds": "No servers visible for this account.",
+      "noMatches": "No servers match your search.",
+      "backToPicker": "Back to server picker",
+      "onlineVoice": "Online Voice",
+      "idle": "Idle",
+      "noOnlineVoice": "No Online Voice",
+      "noIdle": "No idle servers",
+      "overflowCount": "{{count}} more",
+      "recent": "Recently joined"
+    },
+    "channelPicker": {
+      "placeholder": "Select a channel…",
+      "manualEntry": "Enter a channel id manually",
+      "manualIdPlaceholder": "Paste a Discord voice channel id",
+      "loading": "Loading channels…",
+      "noChannels": "No voice channels in this server",
+      "helpText": "Pick a voice channel, or select \"Enter a channel id manually\" to paste one.",
+      "connect": "Connect"
+    },
+    "actions": {
+      "mute": "Mute",
+      "deafen": "Deafen",
+      "camera": "Camera",
+      "live": "Live",
+      "disconnect": "Disconnect",
+      "notOnPlan": "Not available on your plan"
+    },
+    "media": {
+      "modeLabel": "Mode:",
+      "dragDrop": "Drag some media from media list",
+      "notOnPlan": "Not available on your plan",
+      "playAudio": {
+        "title": "Play Audio",
+        "desc": "Broadcast an audio file into the voice channel."
+      },
+      "playCamera": {
+        "title": "Play Camera",
+        "desc": "Stream video through your camera input."
+      },
+      "sendLive": {
+        "title": "Send Live Stream",
+        "desc": "Go live from a media source."
+      },
+      "gallery": {
+        "title": "Media List"
+      }
+    },
+    "switch": {
+      "title": "Leave your current voice channel?",
+      "body": "You're in #{{current}} on {{guild}}. Joining #{{target}} will disconnect from #{{current}}.",
+      "cancel": "Cancel",
+      "confirm": "Switch channel"
+    },
+    "campLimit": {
+      "title": "Voice camp limit reached",
+      "body": "Your plan allows {{count}} camped voice server(s) at once. Disconnect from {{current}} and join {{target}} instead?",
+      "empty": "A camped server is no longer visible (deleted, or you left it). Restart the selfbot from the Dashboard to clear it.",
+      "confirm": "Disconnect & join",
+      "cancel": "Cancel"
+    },
+    "preview": {
+      "idleHint": "Connect a voice to start"
+    }
+  },
+  "autoQuest": {
+    "title": "Auto Quest",
+    "subtitle": "Auto-complete Discord quests to earn Orbs.",
+    "empty": "No quests available for this account right now. Check back later.",
+    "botOffline": {
+      "title": "Bot is not online",
+      "body": "Please start the selfbot from the Dashboard, then reopen Auto Quest.",
+      "cta": "Open Dashboard"
+    },
+    "card": {
+      "promotedBy": "Promoted by {{name}}",
+      "ends": "Ends {{date}}",
+      "start": "Start Quest",
+      "stop": "Stop Quest",
+      "completed": "Completed",
+      "running": "Running",
+      "queued": "Queued",
+      "orbsTooltip": "Orb reward",
+      "giftTooltip": "Collectible reward",
+      "select": "Select"
+    },
+    "settings": {
+      "autocheck": {
+        "title": "Daily auto-check",
+        "desc": "Automatically enroll and complete new quests once a day.",
+        "lockedDesc": "Upgrade to a paid plan to auto-complete quests daily, hands-free."
+      },
+      "concurrency": {
+        "label": "Run at once"
+      },
+      "upgrade": "Upgrade",
+      "select": "Select",
+      "cancel": "Cancel",
+      "startSelected": "Start {{count}} selected",
+      "queued": "{{count}} queued"
+    },
+    "toast": {
+      "completed": "Quest completed: {{name}}"
+    }
+  },
+  "maintenance": {
+    "title": "Under maintenance",
+    "body": "Meilys is temporarily unavailable while we perform maintenance. Please check back soon."
+  },
+  "notify": {
+    "dismiss": "Dismiss announcement",
+    "close": "Close Notification"
+  },
+  "admin": {
+    "denied": "You don't have access to this page.",
+    "refresh": "Refresh",
+    "copy": "Copy",
+    "copied": "Copied to clipboard",
+    "users": {
+      "title": "Users",
+      "subtitle": "Registered accounts, subscription tiers, and live selfbot status.",
+      "totalUsers": "Total Users",
+      "totalUsersSub": "Accounts created since launch",
+      "premium": "Premium Subscriptions",
+      "premiumSub": "Active premium tier members",
+      "running": "Running Selfbots",
+      "runningSub": "Live across all accounts",
+      "tokens": "Tokens Added",
+      "tokensSub": "Total across all users",
+      "lite": "Firter",
+      "basic": "Basic",
+      "plus": "Plus",
+      "scale": "Max"
+    },
+    "templates": {
+      "title": "Templates",
+      "subtitle": "Review, approve, hide, or remove community presence templates.",
+      "results": "Results",
+      "resultsSub": "Matching the current filter",
+      "approved": "Approved",
+      "flagged": "Flagged",
+      "selected": "{{count}} selected",
+      "selectAll": "Select all",
+      "approveSelected": "Approve",
+      "hideSelected": "Hide",
+      "deleteSelected": "Delete",
+      "bulkConfirm": "Delete {{count}} selected template(s)? This cannot be undone.",
+      "bulkDone": "{{ok}} succeeded, {{failed}} failed"
+    },
+    "system": {
+      "title": "System",
+      "subtitle": "Platform-wide announcements and maintenance mode."
+    },
+    "filter": {
+      "add": "Add filter",
+      "apply": "Apply",
+      "clear": "Clear",
+      "remove": "Remove",
+      "value": "Value",
+      "fields": {
+        "id": "User ID",
+        "discord_id": "Discord ID",
+        "user_name": "Username",
+        "user_displayname": "Display name",
+        "fingerprint": "Fingerprint",
+        "token_count": "Token count",
+        "plan": "Plan",
+        "joined_at": "Joined at"
+      },
+      "ops": {
+        "eq": "equals",
+        "gt": "greater than",
+        "lt": "less than",
+        "contains": "contains",
+        "in": "in"
+      }
+    },
+    "fingerprints": {
+      "title": "Fingerprint Trace",
+      "subtitle": "Trace shared browser fingerprints outward from one user to uncover alt-account networks.",
+      "depth": "Depth",
+      "spacing": "UI Spacing",
+      "trace": "Trace",
+      "tracing": "Tracing…",
+      "rootHint": "Add filters that resolve to exactly one user, then trace.",
+      "empty": "No graph yet — pick a root user and trace.",
+      "nodes": "{{count}} users",
+      "edges": "{{count}} links",
+      "popup": {
+        "plan": "Plan",
+        "accounts": "Accounts",
+        "groups": "Groups",
+        "joined": "Joined",
+        "userId": "User ID",
+        "discordId": "Discord ID"
+      }
+    }
+  },
+  "adminSystem": {
+    "tab": "System",
+    "landing": {
+      "title": "Landing Announcement",
+      "description": "Show a public banner on the landing page to everyone, logged in or not.",
+      "active": "Show announcement"
+    },
+    "notify": {
+      "title": "Dashboard Announcement",
+      "description": "Show a persistent banner to every logged-in user.",
+      "active": "Show announcement",
+      "addMessage": "Add message",
+      "removeMessage": "Remove message",
+      "markdownHint": "Markdown supported: **bold**, *italic*, `code`, ~~strike~~, [links](url). Each message cross-fades every 5s.",
+      "save": "Save announcement",
+      "saved": "Announcement updated"
+    },
+    "maintenance": {
+      "title": "Maintenance Mode",
+      "description": "Lock out non-admin users while you work on the platform.",
+      "active": "Enable maintenance mode",
+      "messageLabel": "Message",
+      "messagePlaceholder": "Message shown on the maintenance screen…",
+      "warning": "Enabling maintenance mode locks out all non-admin users. Only admins keep access.",
+      "save": "Save maintenance",
+      "saved": "Maintenance settings updated"
+    },
+    "saveError": "Failed to save settings"
+  },
+  "adminChart": {
+    "range7d": "7 days",
+    "range6m": "6 months",
+    "titleUsers": "User Registrations",
+    "desc7d": "Showing new registrations for the last 7 days",
+    "desc6m": "Showing total registered users for the last 6 months",
+    "trendUp7d": "Trending up by {{percent}}% this week",
+    "trendDown7d": "Trending down by {{percent}}% this week",
+    "trendSteady7d": "Steady registration rates this week",
+    "trendUp6m": "Trending up by {{percent}}% this month",
+    "trendDown6m": "Trending down by {{percent}}% this month",
+    "trendSteady6m": "Steady registration rates this month"
+  },
+  "pricing": {
+    "eyebrow": "Plans",
+    "title": "Pick the plan that fits",
+    "subtitle": "Start completely free, and upgrade when you need more.",
+    "tabs": {
+      "plans": "Plans",
+      "addons": "Add-ons"
+    },
+    "billing": {
+      "1": "Monthly",
+      "6": "6 months",
+      "12": "12 months",
+      "save": "Save {{percent}}%",
+      "perMonth": "/mo",
+      "billedAs": "{{total}} billed every {{months}} months",
+      "billedOnce": "billed monthly",
+      "freeForever": "Free, forever"
+    },
+    "currency": {
+      "label": "Currency",
+      "EUR": "EUR",
+      "VND": "VND"
+    },
+    "plans": {
+      "free": {
+        "name": "Inactive",
+        "tagline": "Choose a plan to activate."
+      },
+      "lite": {
+        "name": "Firter",
+        "tagline": "1 token · Full RPC · Voice Full Camera & Go Live unlocked."
+      },
+      "basic": {
+        "name": "Basic",
+        "tagline": "3 tokens · Full RPC · Voice Full Camera & Go Live unlocked."
+      },
+      "plus": {
+        "name": "Plus",
+        "tagline": "5 tokens · Full features unlocked including Camera, Live & Quest."
+      },
+      "scale": {
+        "name": "Max",
+        "tagline": "10 tokens · Maximum capacity with full features unlocked."
+      }
+    },
+    "groupPlans": {
+      "title": "Group Plans",
+      "subtitle": "Control multi-token squads under one unified presence & voice control.",
+      "badge": "Group Tier",
+      "tokensCount": "{{count}} tokens included",
+      "group_basic": {
+        "name": "Group Basic",
+        "tagline": "12 tokens · Full features · Voice Full Camera & Go Live."
+      },
+      "group_pro": {
+        "name": "Group Pro",
+        "tagline": "20 tokens · Full features unlocked including Voice Camera & Live."
+      }
+    },
+    "cta": {
+      "free": "Get started",
+      "paid": "Choose {{plan}}",
+      "current": "Current plan",
+      "comingSoon": "Coming soon",
+      "owned": "Owned",
+      "extend": "Extend",
+      "upgrade": "Upgrade to {{plan}}",
+      "included": "Included",
+      "signIn": "Sign in to buy"
+    },
+    "payment": {
+      "title": "Complete your payment",
+      "captchaTitle": "Quick verification",
+      "captchaDesc": "Complete the captcha below to start your payment.",
+      "scanToPay": "Scan the QR with your banking app, or transfer manually with the details below.",
+      "bank": "Bank",
+      "accountNumber": "Account number",
+      "accountName": "Account holder",
+      "amount": "Amount",
+      "memo": "Transfer note",
+      "memoHint": "Keep the transfer note exactly as shown so we can match your payment automatically.",
+      "expiresIn": "Expires in {{time}}",
+      "expired": "This order has expired. Start a new one.",
+      "waiting": "Waiting for your transfer…",
+      "success": "Payment received — your plan is now active.",
+      "successTitle": "Thank you!",
+      "aborted": "Payment cancelled.",
+      "abort": "Cancel payment",
+      "close": "Close",
+      "startNew": "Start a new payment",
+      "pendingExisting": "You have an ongoing payment. Finish or cancel it first.",
+      "copy": "Copy",
+      "copied": "Copied",
+      "genericError": "Something went wrong. Please try again.",
+      "preparing": "Preparing your order…",
+      "conn": {
+        "connected": "Connected — we'll update the moment your transfer arrives",
+        "connecting": "Connecting to server…",
+        "reconnecting": "Connection lost — reconnecting… ({{attempt}}/{{max}})",
+        "lost": "Couldn't reconnect. Your payment is still tracked — reopen this page anytime.",
+        "retry": "Retry now"
+      }
+    },
+    "featured": "Most popular",
+    "compareTitle": "Compare all features",
+    "featureColumn": "Feature",
+    "groups": {
+      "general": "General",
+      "presence": "Presence",
+      "voice": "Voice",
+      "automation": "Automation",
+      "groups": "Groups"
+    },
+    "features": {
+      "ipPerUser": "Dedicated IP per user",
+      "skipRenew": "Skip manual limit renewal",
+      "imageHost": "Image hosting",
+      "accountSlot": "Account slots",
+      "rpcDisplay": "Rich Presence display",
+      "statusDisplay": "Custom Status display",
+      "rotationSpeed": "Rotation speed (min interval)",
+      "scheduleRotation": "Scheduled rotation (time-of-day)",
+      "rpcSlotAccount": "Rich Presence slots (per account)",
+      "statusSlotAccount": "Status slots (per account)",
+      "rpcSlotGroup": "Rich Presence slots (per group)",
+      "statusSlotGroup": "Status slots (per group)",
+      "voiceCamping": "Voice Camping",
+      "voiceMic": "Toggle microphone (mute / unmute)",
+      "voiceDeafen": "Toggle deafen",
+      "voiceCamera": "Toggle camera",
+      "voiceLive": "Toggle live (screen share)",
+      "simultaneousVoiceAccount": "Simultaneous Voice (per account)",
+      "simultaneousVoiceGroup": "Simultaneous Voice (per group)",
+      "autoQuestAccount": "Auto Quest (per account)",
+      "autoEnrollQuest": "Auto-enroll new quests",
+      "autoQuestGroup": "Auto Quest (per group)",
+      "customCommand": "Custom commands",
+      "group": "Account groups"
+    },
+    "value": {
+      "limited": "Limited",
+      "incoming": "Incoming"
+    },
+    "notes": {
+      "skipRenewFree": "Free accounts must renew their limits manually.",
+      "imageHostFree": "Up to 5 assets, each ≤ 1MB.",
+      "imageHostLite": "40MB total storage, each asset ≤ 5MB.",
+      "imageHostPlus": "100MB total storage, each asset ≤ 10MB.",
+      "imageHostScale": "500MB total storage, each asset ≤ 10MB.",
+      "displayFree": "Available on Free with a renew limit.",
+      "voiceFree": "Available on Free with a renew limit.",
+      "voiceDeafenFree": "Free is always deafened — you can toggle your mic, but deafen stays on. Upgrade to un-deafen.",
+      "voiceMediaPlus": "You can turn camera and live on, but Plus does not stream any media data. Sending real camera/screen data is coming soon on Scale.",
+      "voiceCameraScale": "Turn the camera on and stream media data (coming soon).",
+      "voiceLiveScale": "Go live and stream media data (coming soon).",
+      "autoQuestFree": "Auto-run existing quests only. No auto-enroll for new quests.",
+      "autoQuestPaid": "Auto-enroll and auto-run new quests as they appear.",
+      "autoEnrollQuestFree": "New quests must be enrolled manually. Auto-enroll is available on Plus and above.",
+      "autoEnrollQuestPaid": "Automatically enrolls and runs new quests once per day as they appear.",
+      "autoQuestGroup": "Group Auto Quest requires the Group Auto Quest add-on.",
+      "groupPlus": "1 group, up to 15 accounts per group.",
+      "groupScale": "1 group, up to 50 accounts per group."
+    },
+    "addons": {
+      "title": "Add-ons",
+      "subtitle": "Extend any plan with extra capacity. Stack as many as you need.",
+      "jump": "Looking for add-ons?",
+      "buy": "Purchase",
+      "lifetimeBadge": "Lifetime",
+      "accountSlot": {
+        "name": "Extra Account Slot",
+        "desc": "Add +1 extra Discord token slot to your active plan.",
+        "unit": "/ 1 slot"
+      },
+      "groupSlot": {
+        "name": "Group slots",
+        "desc": "Add another account group.",
+        "unit": "/1 group slot (50 accounts)"
+      },
+      "rpcSlot": {
+        "name": "Rich Presence slots",
+        "desc": "More presence configs per account.",
+        "unit": "/4 RPC slots, per Account"
+      },
+      "groupAutoQuest": {
+        "name": "Group Auto Quest",
+        "desc": "Run Auto Quest across a whole group.",
+        "unit": "/15 group account slots"
+      },
+      "imageHost": {
+        "name": "Image hosting",
+        "desc": "Extra storage for your assets.",
+        "unit": "/10GB, one-time.",
+        "stacked": "Each additional 10GB: {{price}}"
+      }
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "subtitle": "Manage your location and display preferences.",
+    "loadFailed": "Failed to load settings",
+    "saveFailed": "Failed to save settings",
+    "general": {
+      "country": "Country",
+      "countryDesc": "Used to localize weather and time in your presence.",
+      "selectCountry": "Select country",
+      "city": "City",
+      "cityDesc": "Sets your default timezone and the location weather is drawn from.",
+      "selectCity": "Select city",
+      "timezone": "Timezone",
+      "timezoneDesc": "Override the timezone used by the {time} placeholder. Defaults to your city.",
+      "selectTimezone": "Select timezone",
+      "timezoneAuto": "Auto ({{tz}})",
+      "timezoneReset": "Reset to city default",
+      "tempUnit": "Temperature unit",
+      "tempUnitDesc": "Unit for the {temp} placeholder."
+    }
+  },
+  "assets": {
+    "title": "Assets",
+    "subtitle": "Your own image assets, hosted on our CDN. Use them in rich presence templates or anywhere else.",
+    "upload": {
+      "header": "Upload",
+      "full": "Storage full. Delete an existing asset to upload a new one.",
+      "dropTitle": "Drop an image here",
+      "dropHint": "or click to browse",
+      "limits": "PNG, JPEG, WebP, or GIF. Up to {{max}}."
+    },
+    "usage": "{{used}} / {{max}} used",
+    "libraryHeader": "Your library",
+    "empty": {
+      "title": "Nothing here yet.",
+      "hint": "Upload an image above to get started."
+    },
+    "deleteConfirm": {
+      "title": "Confirm Deletion",
+      "desc": "Are you sure you want to delete this asset? This action cannot be undone."
+    },
+    "card": {
+      "copy": "Copy URL",
+      "copyShort": "Copy",
+      "delete": "Delete"
+    },
+    "toast": {
+      "copied": "URL copied.",
+      "copyFailed": "Copy failed: {{url}}",
+      "deleted": "Deleted."
+    },
+    "errors": {
+      "limitReached": "Storage full — delete an asset to free up space.",
+      "invalidImage": "Only PNG, JPEG, WebP, or GIF images are allowed.",
+      "tooLarge": "Image too large. Max {{max}}.",
+      "invalidUpload": "Couldn't read the upload — try a different file.",
+      "storage": "Storage service is down. Try again in a minute.",
+      "generic": "Something went wrong.",
+      "load": "Could not load your assets."
+    },
+    "time": {
+      "seconds": "{{count}}s ago",
+      "minutes": "{{count}}m ago",
+      "hours": "{{count}}h ago",
+      "days": "{{count}}d ago"
+    }
+  },
+  "tour": {
+    "start": "Take the tour",
+    "next": "Next",
+    "back": "Back",
+    "done": "Done",
+    "progress": "{{current}} of {{total}}",
+    "dashboard": {
+      "welcome": {
+        "title": "Welcome to Meilys",
+        "description": "Let's take a quick tour of your dashboard. You can replay it anytime with the \"?\" button up top."
+      },
+      "userCard": {
+        "title": "Your account",
+        "description": "This card shows the linked Discord account, your plan, and how many servers it's in. Upgrade here for more slots and features."
+      },
+      "selfbot": {
+        "title": "Turn on the selfbot",
+        "description": "Flip this switch to bring the account online. Rich Presence, Voice Camping, and Auto Quest all need the selfbot running."
+      },
+      "features": {
+        "title": "Features",
+        "description": "Control Rich Presence, Voice Camping, and Auto Quest right here — or open the full editor for each from its card."
+      },
+      "log": {
+        "title": "Settings & activity",
+        "description": "Use this panel to toggle the selfbot, update your token, and monitor daily automation activity on the chart below."
+      },
+      "sidebar": {
+        "title": "Explore the features",
+        "description": "Use the sidebar to open Rich Presence, Voice Camping, and more. That's it — enjoy Meilys!"
+      }
+    },
+    "rpc": {
+      "welcome": {
+        "title": "Rich Presence",
+        "description": "This is where you craft what your account shows it's doing on Discord. Here's a quick look around."
+      },
+      "general": {
+        "title": "Rotation settings",
+        "description": "Choose how your presences cycle — off, loop, random, or a single pinned one — and how fast they rotate."
+      },
+      "richGrid": {
+        "title": "Your presences",
+        "description": "Each card is one Rich Presence config. Add a new one, import a template, or click a card to edit it."
+      },
+      "editor": {
+        "title": "The editor",
+        "description": "Edit the selected presence here — title, details, images, buttons, fonts and more. Save when you're happy."
+      },
+      "preview": {
+        "title": "Live preview",
+        "description": "See exactly how your presence will look on Discord as you edit. That's it — have fun!"
+      }
+    }
+  },
+  "securityGate": {
+    "title": "Edge Security Inspection",
+    "subtitle": "Meilys Edge Shield · Verifying browser integrity and request clearance",
+    "recheckReason": "Manual security recheck requested",
+    "challengeExpiredReason": "Edge clearance expired — re-verifying browser session",
+    "queued": "Queued",
+    "step1Title": "TLS & Edge Challenge Handshake",
+    "step1Running": "GET /api/security/challenge",
+    "step2Title": "WebGL GPU & Canvas Integrity",
+    "step2Running": "Sampling WebGL & 2D canvas...",
+    "step3Title": "Anti-Automation & Headless Probe",
+    "step3Running": "Checking automation signals...",
+    "step4Title": "Hardware Entropy & SHA-256 PoW",
+    "step4Running": "Solving SHA-256 micro-challenge...",
+    "turnstileTitle": "Cloudflare Turnstile Attestation",
+    "cleared": "CLEARED",
+    "submitting": "ISSUING",
+    "signed": "SIGNED",
+    "awaiting": "PENDING",
+    "recheck": "Recheck",
+    "retry": "Retry",
+    "probingGpu": "Probing GPU & runtime...",
+    "pipelineError": "Inspection pipeline failed.",
+    "verifyFailed": "Cloudflare Turnstile verification failed.",
+    "statusPass": "PASS",
+    "statusRun": "SCAN",
+    "statusWait": "WAIT",
+    "statusWarn": "FLAG"
+  },
+  "turnstile": {
+    "verifying": "Verifying browser challenge...",
+    "verified": "Cloudflare Turnstile verified",
+    "prompt": "Verify you are human",
+    "checkingSub": "Validating session attestation",
+    "verifiedSub": "Managed challenge passed",
+    "idleSub": "Click to run verification",
+    "reverify": "Re-run verification",
+    "loading": "Loading Cloudflare Turnstile...",
+    "error": "Challenge widget failed to load.",
+    "retry": "Retry"
+  },
+  "adminDdos": {
+    "title": "Anti-DDoS & Edge Rate-Limit Shield",
+    "subtitle": "Live per-IP rate limiting, burst auto-ban, PoW clearance stats, and manual IP blocklist controls.",
+    "refresh": "Refresh Shield",
+    "totalRequests": "Total API Requests",
+    "rateLimited": "Rate-Limited (429)",
+    "blockedRequests": "Blocked Hits (403)",
+    "powVerified": "PoW Cleared",
+    "activeIps": "Active IPs (15m)",
+    "ipPlaceholder": "IPv4 / IPv6 (e.g. 203.0.113.10)",
+    "reasonPlaceholder": "Reason (e.g. manual_block)",
+    "blockBtn": "Block IP",
+    "blocking": "Blocking...",
+    "unblockBtn": "Unblock",
+    "emptyBlocked": "No IPs currently blocked. Tiered sliding-window rate limits and PoW clearance are active.",
+    "colIp": "IP Address",
+    "colReason": "Reason",
+    "colHits": "Hits",
+    "colExpires": "Expires",
+    "colAction": "Action"
+  },
+  "adminTelemetry": {
+    "title": "Backend Engine Telemetry & Watchdog",
+    "subtitle": "Live process health, Discord Gateway latency, active workers, and 60s expiry watchdog.",
+    "refresh": "Refresh",
+    "sweepBtn": "Sweep Expired Plans",
+    "sweeping": "Sweeping...",
+    "uptime": "Uptime",
+    "memory": "Memory (RSS / Heap)",
+    "gateways": "Gateways Online",
+    "avgLatency": "Avg Gateway Latency",
+    "botPing": "Bot Gateway Ping",
+    "workers": "Active Quests / Voice",
+    "dbSize": "Database Size",
+    "watchdog": "Watchdog / Swept",
+    "backupTitle": "Rotating Database Backups",
+    "backupSubtitle": "Automatic 10m snapshots and on-demand exports (max 3 rotating files in server/backups/).",
+    "createBackup": "Create Backup Now",
+    "creatingBackup": "Creating...",
+    "downloadLatest": "Download Latest",
+    "emptyBackups": "No snapshots recorded yet. Click Create Backup Now to capture a snapshot."
+  }
+}

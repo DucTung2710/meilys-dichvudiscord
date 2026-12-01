@@ -1,0 +1,260 @@
+/* React Bits GooeyNav — Fluid SVG Metaball Pill & Droplet Burst for Meilys Dashboard */
+
+:root {
+  --gooey-pill-bg: var(--raised);
+  --gooey-pill-ink: var(--ink);
+  --gooey-drop-warm: #3a3a3a;
+}
+
+:root[data-theme="light"] {
+  --gooey-pill-bg: var(--accent);
+  --gooey-pill-ink: var(--on-accent);
+  --gooey-drop-warm: #26231d;
+}
+
+/* Prevent fleeting particle transforms from ever widening document scrollWidth */
+html {
+  overflow-x: clip;
+}
+
+/* ---------- Container Stacking & Radii ---------- */
+#tabs:not(.mobile-tabs)[data-gooey-ready],
+.deposit-tabs[data-gooey-ready],
+.admin-chips[data-gooey-ready],
+.auto-switch[data-gooey-ready] {
+  position: relative;
+  isolation: isolate;
+}
+
+.topbar.menu-open #tabs:not(.mobile-tabs)[data-gooey-ready] {
+  position: absolute;
+}
+
+.mobile-bottom-dock[data-gooey-ready] {
+  position: fixed;
+  isolation: isolate;
+}
+
+#tabs:not(.mobile-tabs)[data-gooey-ready] {
+  --gooey-radius: 10px;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.mobile-bottom-dock[data-gooey-ready] {
+  --gooey-radius: 13px;
+}
+
+.deposit-tabs[data-gooey-ready],
+.admin-chips[data-gooey-ready],
+.auto-switch[data-gooey-ready] {
+  --gooey-radius: 999px;
+}
+
+/* ---------- Background SVG Metaball Layer (Behind Crisp Text & Icons) ---------- */
+.gooey-fx-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: visible;
+  filter: url(#su-gooey-filter);
+  -webkit-filter: url(#su-gooey-filter);
+  transform: translateZ(0);
+}
+
+#tabs:not(.mobile-tabs) > .gooey-fx-layer {
+  filter: url(#su-gooey-filter-sidebar);
+  -webkit-filter: url(#su-gooey-filter-sidebar);
+}
+
+.gooey-pill,
+.gooey-tail {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-radius: var(--gooey-radius, 999px);
+  background: var(--gooey-pill-bg);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(0, 0, 0);
+  transform-origin: center center;
+  will-change: transform, width, height, opacity;
+}
+
+.gooey-pill[data-visible="true"] {
+  opacity: 1;
+}
+
+.gooey-tail[data-visible="true"] {
+  opacity: 1;
+}
+
+.gooey-particle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  background: var(--gooey-pill-bg);
+  pointer-events: none;
+  transform: translate3d(-9999px, -9999px, 0) scale(0);
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+.gooey-particle--warm {
+  background: var(--gooey-drop-warm);
+}
+
+/* ---------- Foreground Layer (z-index: 2 — Text & Icons Never Blur) ---------- */
+#tabs:not(.mobile-tabs)[data-gooey-ready] > .nav-group {
+  position: relative;
+  z-index: 2;
+}
+
+#tabs:not(.mobile-tabs)[data-gooey-ready] a,
+.deposit-tabs[data-gooey-ready] > button,
+.admin-chips[data-gooey-ready] > button,
+.auto-switch[data-gooey-ready] > a,
+.mobile-bottom-dock[data-gooey-ready] > .dock-btn {
+  position: relative;
+  z-index: 2;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ---------- High-Contrast Active Ink (Dark #08080a on #f4f4f6 / Light #ffffff on #141419) ---------- */
+
+/* 1. Desktop Sidebar & <=1023px Dropdown */
+#tabs:not(.mobile-tabs)[data-gooey-ready] a {
+  transition: color 170ms var(--ease), background-color 150ms var(--ease);
+}
+
+#tabs:not(.mobile-tabs)[data-gooey-ready] a svg {
+  transition: color 170ms var(--ease);
+}
+
+#tabs:not(.mobile-tabs)[data-gooey-ready] a.active,
+#tabs:not(.mobile-tabs)[data-gooey-ready] a.active:hover {
+  background: transparent;
+  box-shadow: none;
+  color: var(--gooey-pill-ink);
+  font-weight: 600;
+}
+
+:root[data-theme="light"] #tabs:not(.mobile-tabs)[data-gooey-ready] a.active,
+:root[data-theme="light"] #tabs:not(.mobile-tabs)[data-gooey-ready] a.active:hover {
+  background: transparent;
+  box-shadow: none;
+  color: var(--gooey-pill-ink);
+}
+
+#tabs:not(.mobile-tabs)[data-gooey-ready] a.active::before {
+  display: none;
+}
+
+#tabs:not(.mobile-tabs)[data-gooey-ready] a.active svg,
+#tabs:not(.mobile-tabs)[data-gooey-ready] a.active:hover svg {
+  color: var(--gooey-pill-ink);
+}
+
+/* 2. Deposit Tabs & Admin Filter Chips */
+.deposit-tabs[data-gooey-ready] > button,
+.admin-chips[data-gooey-ready] > button {
+  transition: color 170ms var(--ease), background-color 150ms var(--ease);
+}
+
+.deposit-tabs[data-gooey-ready] > button[aria-selected="true"],
+.deposit-tabs[data-gooey-ready] > button[aria-selected="true"]:hover,
+.admin-chips[data-gooey-ready] > button.active,
+.admin-chips[data-gooey-ready] > button.active:hover {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  color: var(--gooey-pill-ink);
+  font-weight: 600;
+}
+
+:root[data-theme="light"] :is(
+  .deposit-tabs[data-gooey-ready] > button[aria-selected="true"],
+  .deposit-tabs[data-gooey-ready] > button[aria-selected="true"]:hover,
+  .admin-chips[data-gooey-ready] > button.active,
+  .admin-chips[data-gooey-ready] > button.active:hover
+) {
+  background: transparent;
+  box-shadow: none;
+  color: var(--gooey-pill-ink);
+}
+
+/* 3. Mobile Auto Chat / Auto Reply / Multi Chat Switch */
+.auto-switch[data-gooey-ready] > a {
+  transition: color 170ms var(--ease), background-color 150ms var(--ease);
+}
+
+.auto-switch[data-gooey-ready] > a.active,
+.auto-switch[data-gooey-ready] > a.active:hover,
+#page-chat .auto-switch[data-gooey-ready] > a[data-page="chat"],
+#page-mention .auto-switch[data-gooey-ready] > a[data-page="mention"],
+#page-chatpool .auto-switch[data-gooey-ready] > a[data-page="chatpool"] {
+  background: transparent;
+  box-shadow: none;
+  color: var(--gooey-pill-ink);
+  font-weight: 600;
+}
+
+/* 4. Mobile 5-Tab Bottom Dock */
+.mobile-bottom-dock[data-gooey-ready] > .dock-btn {
+  transition: color 170ms var(--ease), background-color 150ms var(--ease);
+}
+
+.mobile-bottom-dock[data-gooey-ready] > .dock-btn svg {
+  transition: color 170ms var(--ease);
+}
+
+.mobile-bottom-dock[data-gooey-ready] > a.dock-btn.active,
+.mobile-bottom-dock[data-gooey-ready] > a.dock-btn.is-active,
+.mobile-bottom-dock[data-gooey-ready] > a.dock-btn.active:hover,
+.mobile-bottom-dock[data-gooey-ready] > a.dock-btn.is-active:hover {
+  background: transparent;
+  box-shadow: none;
+  color: var(--gooey-pill-ink);
+  font-weight: 600;
+}
+
+.mobile-bottom-dock[data-gooey-ready] > a.dock-btn.active svg,
+.mobile-bottom-dock[data-gooey-ready] > a.dock-btn.is-active svg,
+.mobile-bottom-dock[data-gooey-ready] > a.dock-btn.active:hover svg,
+.mobile-bottom-dock[data-gooey-ready] > a.dock-btn.is-active:hover svg {
+  color: var(--gooey-pill-ink);
+}
+
+/* Keep #dockMenuToggle ("Thêm") drawer trigger clean without stealing active pill */
+.mobile-bottom-dock[data-gooey-ready] > #dockMenuToggle[aria-expanded="true"] {
+  background: var(--hover);
+  color: var(--ink);
+}
+
+/* ---------- Reduced Motion Safeguard ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .gooey-fx-layer {
+    filter: none;
+    -webkit-filter: none;
+  }
+  .gooey-tail,
+  .gooey-particle {
+    display: none !important;
+  }
+  #tabs:not(.mobile-tabs)[data-gooey-ready] a,
+  #tabs:not(.mobile-tabs)[data-gooey-ready] a svg,
+  .deposit-tabs[data-gooey-ready] > button,
+  .admin-chips[data-gooey-ready] > button,
+  .auto-switch[data-gooey-ready] > a,
+  .mobile-bottom-dock[data-gooey-ready] > .dock-btn,
+  .mobile-bottom-dock[data-gooey-ready] > .dock-btn svg {
+    transition: none;
+  }
+}

@@ -1,0 +1,658 @@
+@import "@fontsource-variable/inter";
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Radix primitives expose open/close as `data-state="open|closed"`. The UI
+   components author their enter/exit animations with `data-open:` / `data-closed:`
+   prefixes, so map those variants onto the real attribute — without these the
+   dropdown/popover/dialog/tooltip animations never fire. */
+@custom-variant data-open (&[data-state="open"]);
+@custom-variant data-closed (&[data-state="closed"]);
+
+@theme inline {
+    --font-heading: var(--font-sans);
+    --font-sans: 'Be Vietnam Pro', 'Inter', system-ui, -apple-system, sans-serif;
+    --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+    --background: oklch(1 0 0);
+    --foreground: oklch(0.145 0 0);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.145 0 0);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.145 0 0);
+    --primary: oklch(0.205 0 0);
+    --primary-foreground: oklch(0.985 0 0);
+    --secondary: oklch(0.97 0 0);
+    --secondary-foreground: oklch(0.205 0 0);
+    --muted: oklch(0.97 0 0);
+    --muted-foreground: oklch(0.556 0 0);
+    --accent: oklch(0.97 0 0);
+    --accent-foreground: oklch(0.205 0 0);
+    --destructive: oklch(0.577 0.245 27.325);
+    --border: oklch(0.922 0 0);
+    --input: oklch(0.922 0 0);
+    --ring: oklch(0.708 0 0);
+    --chart-1: oklch(0.87 0 0);
+    --chart-2: oklch(0.556 0 0);
+    --chart-3: oklch(0.439 0 0);
+    --chart-4: oklch(0.371 0 0);
+    --chart-5: oklch(0.269 0 0);
+    --radius: 0.625rem;
+    --sidebar: oklch(0.985 0 0);
+    --sidebar-foreground: oklch(0.145 0 0);
+    --sidebar-primary: oklch(0.205 0 0);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.97 0 0);
+    --sidebar-accent-foreground: oklch(0.205 0 0);
+    --sidebar-border: oklch(0.922 0 0);
+    --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+    --background: oklch(0 0 0);
+    --foreground: oklch(0.985 0 0);
+    --champagne: #e4d4b7;
+    --champagne-soft: rgba(228, 212, 183, 0.12);
+    --champagne-line: rgba(228, 212, 183, 0.30);
+    --signal-live: #34d399;
+    --card: oklch(0.205 0 0);
+    --card-foreground: oklch(0.985 0 0);
+    --popover: oklch(0.205 0 0);
+    --popover-foreground: oklch(0.985 0 0);
+    --primary: oklch(0.922 0 0);
+    --primary-foreground: oklch(0.205 0 0);
+    --secondary: oklch(0.269 0 0);
+    --secondary-foreground: oklch(0.985 0 0);
+    --muted: oklch(0.269 0 0);
+    --muted-foreground: oklch(0.708 0 0);
+    --accent: oklch(0.269 0 0);
+    --accent-foreground: oklch(0.985 0 0);
+    --destructive: oklch(0.704 0.191 22.216);
+    --border: oklch(1 0 0 / 10%);
+    --input: oklch(1 0 0 / 15%);
+    --ring: oklch(0.556 0 0);
+    --chart-1: oklch(0.87 0 0);
+    --chart-2: oklch(0.556 0 0);
+    --chart-3: oklch(0.439 0 0);
+    --chart-4: oklch(0.371 0 0);
+    --chart-5: oklch(0.269 0 0);
+    --sidebar: oklch(0.205 0 0);
+    --sidebar-foreground: oklch(0.985 0 0);
+    --sidebar-primary: oklch(0.488 0.243 264.376);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.269 0 0);
+    --sidebar-accent-foreground: oklch(0.985 0 0);
+    --sidebar-border: oklch(1 0 0 / 10%);
+    --sidebar-ring: oklch(0.556 0 0);
+}
+
+.dashboard-theme {
+    --font-sans: 'Be Vietnam Pro', 'Inter', system-ui, -apple-system, sans-serif;
+    --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-family: var(--font-sans);
+}
+
+/* Meilys Concept B — Obsidian & Champagne Atelier (~12% signature accents) */
+.su-champagne-pill {
+  color: var(--champagne, #e4d4b7);
+  background: var(--champagne-soft, rgba(228, 212, 183, 0.12));
+  border: 1px solid var(--champagne-line, rgba(228, 212, 183, 0.30));
+}
+
+.su-champagne-card {
+  border-color: var(--champagne-line, rgba(228, 212, 183, 0.30)) !important;
+  box-shadow: inset 0 1px 0 rgba(228, 212, 183, 0.16), 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+
+.su-champagne-chip {
+  font-family: var(--font-mono);
+  color: var(--champagne, #e4d4b7);
+  background: rgba(228, 212, 183, 0.09);
+  border: 1px solid rgba(228, 212, 183, 0.24);
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.su-champagne-chip:hover {
+  background: rgba(228, 212, 183, 0.18);
+  border-color: rgba(228, 212, 183, 0.45);
+}
+
+.dashboard-theme [data-sidebar="menu-button"][data-active="true"] {
+  position: relative;
+  background: rgba(228, 212, 183, 0.09);
+  color: #ffffff;
+}
+
+.dashboard-theme [data-sidebar="menu-button"][data-active="true"]::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 20%;
+  bottom: 20%;
+  width: 2px;
+  border-radius: 999px;
+  background: var(--champagne, #e4d4b7);
+  transform-origin: center;
+  animation: su-rail-in 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ── IAM DAI HAI Motion System (Dashboard — GPU transform/opacity only) ── */
+:root {
+  --motion-micro: 140ms;
+  --motion-std: 240ms;
+  --motion-expressive: 360ms;
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes su-page-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes su-card-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes su-rail-in {
+  from {
+    opacity: 0;
+    transform: scaleY(0.25);
+  }
+  to {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+@keyframes su-modal-pop {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -8px, 0) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes su-backdrop-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes rpcMarqueeDown {
+  from { transform: translate3d(0, -50%, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes rpcMarqueeUp {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(0, -50%, 0); }
+}
+
+@keyframes su-island-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0) scaleX(0.9) scaleY(0.86);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes su-shimmer-sweep {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+@keyframes su-beacon-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  50% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+.su-dynamic-island {
+  animation: su-island-enter 440ms cubic-bezier(0.22, 1.32, 0.36, 1) both;
+}
+
+.su-shimmer-line {
+  animation: su-shimmer-sweep 3.4s ease-in-out infinite;
+}
+
+.su-beacon-ring {
+  animation: su-beacon-pulse 2s ease-out infinite;
+}
+
+@keyframes su-tab-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.994);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.dashboard-theme .su-tab-enter {
+  animation: su-tab-enter 320ms var(--ease-out-expo) both;
+}
+
+/* Smooth motion for internal sub-tabs & panels across ALL feature tabs */
+.dashboard-theme [role="tabpanel"][data-state="active"],
+.dashboard-theme [data-slot="tabs-content"][data-state="active"] {
+  animation: su-tab-enter 260ms var(--ease-out-expo) both;
+}
+
+/* Clean tactile spring transition for Selfbot toggle (no flashy color shift) */
+.su-selfbot-switch {
+  transition: background-color 220ms var(--ease-out-expo), transform 140ms var(--ease-out-expo);
+}
+.su-selfbot-switch:active {
+  transform: scale(1.06);
+}
+.su-selfbot-switch [data-slot="switch-thumb"] {
+  transition: transform 240ms cubic-bezier(0.34, 1.45, 0.64, 1), background-color 200ms ease;
+}
+
+.dashboard-theme .animate-page-enter {
+  animation: su-page-enter var(--motion-expressive) var(--ease-out-expo) both;
+}
+
+.dashboard-theme [data-slot="card"] {
+  animation: su-card-rise var(--motion-expressive) var(--ease-out-expo) both;
+  transition:
+    transform var(--motion-std) var(--ease-out-expo),
+    border-color var(--motion-std) var(--ease-out-expo),
+    background-color var(--motion-std) var(--ease-out-expo);
+}
+
+.dashboard-theme [data-slot="card"]:hover {
+  transform: translate3d(0, -1.5px, 0);
+}
+
+.dashboard-theme [data-slot="card"]:nth-child(2) { animation-delay: 35ms; }
+.dashboard-theme [data-slot="card"]:nth-child(3) { animation-delay: 70ms; }
+.dashboard-theme [data-slot="card"]:nth-child(4) { animation-delay: 105ms; }
+.dashboard-theme [data-slot="card"]:nth-child(5) { animation-delay: 140ms; }
+.dashboard-theme [data-slot="card"]:nth-child(6) { animation-delay: 175ms; }
+
+.dashboard-theme button:not(:disabled) {
+  transition:
+    transform var(--motion-micro) var(--ease-out-expo),
+    background-color var(--motion-micro) ease,
+    border-color var(--motion-micro) ease,
+    color var(--motion-micro) ease;
+}
+
+.dashboard-theme button:not(:disabled):active {
+  transform: scale(0.98);
+}
+
+.su-backdrop-fade {
+  animation: su-backdrop-fade var(--motion-micro) ease-out both;
+}
+
+.su-modal-pop {
+  animation: su-modal-pop 200ms var(--ease-out-expo) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-theme .animate-page-enter,
+  .dashboard-theme .su-tab-enter,
+  .dashboard-theme [role="tabpanel"][data-state="active"],
+  .dashboard-theme [data-slot="tabs-content"][data-state="active"],
+  .dashboard-theme [data-slot="card"],
+  .dashboard-theme [data-sidebar="menu-button"][data-active="true"]::before,
+  .su-backdrop-fade,
+  .su-modal-pop {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+.marquee {
+  position: relative;
+  width: 100%;
+  height: 2em;
+  font-size: 5em;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.marquee_text {
+  position: absolute;
+  min-width: 100%;
+  white-space: nowrap;
+  animation: marquee 16s linear infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(70%);
+  }
+
+  to {
+    transform: translateX(-70%);
+  }
+}
+
+.marquee_blur {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background-color: black;
+  background-image:
+    linear-gradient(to right, white, 1rem, transparent 50%),
+    linear-gradient(to left, white, 1rem, transparent 50%);
+  filter: contrast(15);
+}
+
+.marquee_blur p {
+  filter: blur(0.07em);
+}
+
+.marquee_clear {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.marquee_blur p,
+.marquee_clear p {
+  margin: 0;
+  white-space: nowrap;
+}
+
+/* "Sleeping" indicator: little z's that drift up + fade, shown over the user
+   avatar while the tab is backgrounded (requests are paused — see
+   lib/api/client.ts). Three staggered letters loop forever. */
+@keyframes zzz-float {
+  0% {
+    opacity: 0;
+    transform: translateY(2px) translateX(0) scale(0.7);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-9px) translateX(4px) scale(1.15);
+  }
+}
+
+.zzz-letter {
+  animation: zzz-float 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zzz-letter {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+/* Fingerprint-graph edges: one shared "running dash" animation for every link,
+   instead of a per-edge SVG <animate> element (which scales badly with edge
+   count). Applied via className on each <line>. */
+@keyframes fp-dash {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.fp-edge {
+  animation: fp-dash 1s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fp-edge {
+    animation: none;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklab, var(--muted-foreground) 30%, transparent) transparent;
+    }
+  body {
+    @apply bg-background text-foreground;
+    }
+  html {
+    @apply font-sans;
+    }
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  *::-webkit-scrollbar-thumb {
+    background-color: color-mix(in oklab, var(--muted-foreground) 28%, transparent);
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: color-mix(in oklab, var(--muted-foreground) 55%, transparent);
+  }
+  *::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+  *::-webkit-scrollbar-button {
+    display: none;
+    height: 0;
+    width: 0;
+  }
+  input::placeholder,
+  textarea::placeholder {
+    font-size: 0.75rem;
+    opacity: 0.7;
+  }
+}
+
+@layer utilities {
+  .scrollbar-fancy {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklab, var(--muted-foreground) 30%, transparent) transparent;
+  }
+  .scrollbar-fancy::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .scrollbar-fancy::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scrollbar-fancy::-webkit-scrollbar-thumb {
+    background-color: color-mix(in oklab, var(--muted-foreground) 28%, transparent);
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  .scrollbar-fancy::-webkit-scrollbar-thumb:hover {
+    background-color: color-mix(in oklab, var(--muted-foreground) 55%, transparent);
+  }
+}
+
+[data-sonner-toaster] [data-sonner-toast] {
+  background: linear-gradient(135deg, rgba(16, 17, 24, 0.94), rgba(10, 11, 16, 0.96)) !important;
+  backdrop-filter: blur(18px) !important;
+  -webkit-backdrop-filter: blur(18px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+}
+[data-sonner-toaster] [data-sonner-toast] [data-icon],
+[data-sonner-toaster] [data-sonner-toast] [data-title],
+[data-sonner-toaster] [data-sonner-toast] [data-description] {
+  color: white;
+}
+[data-sonner-toaster] [data-sonner-toast][data-type="error"] [data-icon] {
+  color: var(--destructive);
+}
+
+/* ── Neya UI/UX Effects & Animations ── */
+.color-bends-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.profile-showcase-backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.24;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, black 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, black 35%, transparent 100%);
+}
+
+.glass-panel {
+  background: rgba(14, 14, 18, 0.72);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes neya-blur-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dock-enter {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes dock-shake {
+  0%, 100% { transform: translateX(0); }
+  18% { transform: translateX(-7px); }
+  36% { transform: translateX(6px); }
+  54% { transform: translateX(-4px); }
+  72% { transform: translateX(3px); }
+}
+
+.animate-page-enter {
+  animation: page-enter 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-neya-blur-in {
+  animation: neya-blur-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-dock-enter {
+  animation: dock-enter 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-dock-shake {
+  animation: dock-shake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+body.dashboard-theme [data-slot="card"] {
+  background: linear-gradient(180deg, rgba(19, 19, 25, 0.92) 0%, rgba(12, 12, 16, 0.95) 100%);
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  transition: border-color 0.2s ease;
+}
+
+body.dashboard-theme [data-slot="card"]:hover {
+  border-color: rgba(255, 255, 255, 0.14);
+}

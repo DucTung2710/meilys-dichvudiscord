@@ -1,0 +1,356 @@
+/* Desktop Dashboard Layout — Obsidian Studio Sidebar + Inset Stage (~85% Neya + ~15% Meilys) */
+.shell {
+  display: grid;
+  grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+  min-height: 100dvh;
+  background: var(--bg);
+}
+
+/* ---------- Left Studio Sidebar (header.topbar) ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  padding: 12px 10px;
+  background: var(--bg);
+  z-index: 20;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 10px;
+  margin-bottom: 4px;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  text-decoration: none;
+}
+
+.brand:hover { text-decoration: none; }
+
+.brand-mark {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  object-fit: cover;
+  border: 1px solid var(--line-strong);
+}
+
+.brand-badge {
+  margin-left: auto;
+  padding: 2px 7px;
+  border: 1px solid var(--champagne-line);
+  border-radius: var(--r-pill);
+  background: var(--champagne-soft);
+  color: var(--champagne);
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.menu-toggle { display: none; }
+
+.tabs {
+  position: relative;
+  flex: 1;
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  margin-top: var(--s-2);
+  padding: 2px 2px 8px;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.nav-group { display: grid; gap: 2px; }
+.nav-group + .nav-group { margin-top: 12px; }
+.nav-group:not(:has(a:not([hidden]))) { display: none; }
+
+.nav-group-title {
+  padding: 4px 11px 4px;
+  color: var(--ink-3);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tabs a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 36px;
+  padding: 0 11px;
+  border-radius: 10px;
+  color: var(--ink-2);
+  font-size: 13.5px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color var(--t) var(--ease), color var(--t) var(--ease);
+}
+
+.tabs a svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  color: var(--ink-3);
+  stroke-width: 1.85;
+  transition: color var(--t) var(--ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tabs a:hover {
+    background: var(--hover);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .tabs a:hover svg {
+    color: var(--ink-2);
+  }
+}
+
+.tabs a.active {
+  background: var(--raised);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+:root[data-theme="light"] .tabs a.active {
+  box-shadow: inset 0 0 0 1px var(--line-strong), 0 2px 6px rgba(15, 15, 22, 0.06);
+}
+
+.tabs a.active svg {
+  color: var(--accent-text);
+}
+
+.tabs a.active::before {
+  display: none;
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  bottom: 9px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--accent);
+}
+
+/* Docked Account Card at bottom of sidebar */
+.side-footer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: var(--s-2);
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.side-footer .account { flex: 1; min-width: 0; }
+.side-footer .account-menu {
+  left: -8px;
+  right: auto;
+  width: calc(var(--sidebar-w) - 20px);
+}
+.side-credit { padding: 6px 10px 2px; opacity: 0.72; }
+
+/* ---------- Inset Main Studio Stage ---------- */
+main {
+  width: calc(100% - 10px);
+  min-width: 0;
+  margin: 10px 10px 10px 0;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: var(--bg-stage);
+  padding: var(--s-8) clamp(24px, 3.6vw, 44px) var(--s-12);
+  min-height: calc(100dvh - 20px);
+}
+
+main > .page {
+  max-width: var(--content-max);
+  margin-inline: auto;
+}
+
+main > .admin-page {
+  max-width: 1280px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(320px, 388px);
+  gap: var(--s-5);
+  align-items: start;
+}
+
+.grid > .rpc-side {
+  position: sticky;
+  top: var(--s-6);
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.status-layout {
+  grid-template-columns: minmax(240px, 0.92fr) minmax(0, 1.38fr) minmax(256px, 0.92fr);
+}
+
+.status-profile-panel {
+  position: sticky;
+  top: var(--s-6);
+}
+
+.quest-grid {
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: start;
+}
+
+.admin-command-layout {
+  grid-template-columns: 356px minmax(0, 1fr);
+  align-items: start;
+}
+
+.admin-directory {
+  position: sticky;
+  top: var(--s-6);
+}
+
+.admin-action-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 0;
+}
+
+.admin-action-card:first-child {
+  padding-right: var(--s-5);
+}
+
+.admin-action-card + .admin-action-card {
+  padding-left: var(--s-5);
+  border-left: 1px solid var(--line);
+}
+
+#page-deposit .billing-box + .billing-box {
+  margin-top: var(--s-5);
+}
+
+.account-home-profile {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto;
+  align-items: center;
+}
+
+.account-home-profile .home-renew {
+  margin-block: var(--s-3);
+  margin-right: var(--s-5);
+}
+
+/* ---------- <= 1160px ---------- */
+@media (max-width: 1160px) {
+  .status-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
+  .status-profile-panel { display: none; }
+  .admin-command-layout { grid-template-columns: 1fr; }
+  .admin-directory { position: static; }
+}
+
+/* ---------- <= 1023px: Top Appbar + Dropdown Navigation ---------- */
+@media (max-width: 1023px) {
+  .shell { display: block; }
+
+  .topbar {
+    position: sticky;
+    z-index: 40;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--s-2);
+    height: 56px;
+    padding: 0 var(--s-4);
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    background: rgba(10, 10, 14, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  :root[data-theme="light"] .topbar {
+    background: rgba(255, 255, 255, 0.9);
+  }
+
+  .brand { margin-bottom: 0; padding-inline: 0; }
+  .brand-badge { margin-left: var(--s-2); }
+
+  .menu-toggle {
+    display: inline-flex;
+    order: 3;
+    width: 38px;
+    min-height: 38px;
+    height: 38px;
+    padding: 0;
+    margin-left: auto;
+    font-size: 16px;
+  }
+
+  .tabs, .side-footer, .side-credit { display: none; }
+
+  .topbar.menu-open .tabs {
+    display: grid;
+    position: absolute;
+    top: 56px;
+    left: 0;
+    right: 0;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: var(--s-3);
+    max-height: calc(100dvh - 56px);
+    margin: 0;
+    padding: var(--s-4);
+    overflow: auto;
+    border-bottom: 1px solid var(--line-strong);
+    background: var(--surface);
+    box-shadow: var(--shadow-pop);
+    align-items: start;
+  }
+
+  .topbar.menu-open .nav-group { align-content: start; }
+  .topbar.menu-open .nav-group + .nav-group { margin-top: 0; }
+
+  .topbar.menu-open .side-footer {
+    display: flex;
+    order: 2;
+    margin: 0 0 0 auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .topbar.menu-open .side-footer .account { display: none; }
+  .tabs a.active::before { display: none; }
+
+  main {
+    width: 100%;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    padding: var(--s-6) var(--s-5) var(--s-12);
+    min-height: calc(100dvh - 56px);
+  }
+
+  .grid, .quest-grid, .status-layout { grid-template-columns: minmax(0, 1fr); }
+  .grid > .rpc-side { position: static; }
+  .admin-action-grid { grid-template-columns: minmax(0, 1fr); }
+  .admin-action-card:first-child { padding-right: 0; }
+  .admin-action-card + .admin-action-card { padding-left: 0; border-left: 0; }
+
+  .account-home-profile { grid-template-columns: 1fr auto; }
+  .account-home-profile dl { grid-column: 1 / -1; grid-row: 2; border-left: 0; border-top: 1px solid var(--line); }
+  .account-home-profile .home-renew { grid-column: 2; grid-row: 1; }
+}

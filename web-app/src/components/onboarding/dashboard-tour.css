@@ -1,0 +1,64 @@
+.meilys-tour.driver-popover {
+  background-color: var(--popover, var(--card));
+  color: var(--popover-foreground, var(--card-foreground));
+  border: 1px solid var(--border);
+  border-radius: var(--radius, 0.75rem);
+  box-shadow: 0 10px 30px -10px rgb(0 0 0 / 0.5);
+  max-width: 22rem;
+}
+
+.meilys-tour .driver-popover-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.meilys-tour .driver-popover-description {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.meilys-tour .driver-popover-progress-text {
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+
+.meilys-tour .driver-popover-navigation-btns button {
+  background-color: transparent;
+  color: var(--foreground);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius, 0.75rem) - 0.25rem);
+  padding: 0.35rem 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  text-shadow: none;
+  transition: background-color 0.15s ease;
+}
+
+.meilys-tour .driver-popover-navigation-btns button:hover {
+  background-color: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.meilys-tour .driver-popover-navigation-btns button.driver-popover-next-btn {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  border-color: var(--primary);
+}
+
+.meilys-tour .driver-popover-navigation-btns button.driver-popover-next-btn:hover {
+  filter: brightness(1.08);
+}
+
+.meilys-tour .driver-popover-close-btn {
+  color: var(--muted-foreground);
+}
+
+.meilys-tour .driver-popover-close-btn:hover {
+  color: var(--foreground);
+}
+
+.meilys-tour .driver-popover-arrow {
+  color: var(--popover, var(--card));
+}

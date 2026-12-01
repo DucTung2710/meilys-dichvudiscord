@@ -1,0 +1,77 @@
+name: Discord push notification
+on:
+  push:
+permissions: {}
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Notify Discord with GitHub push time
+        env:
+          DISCORD_COMMIT_WEBHOOK: ${{ secrets.DISCORD_COMMIT_WEBHOOK }}
+        run: |
+          python3 - <<'PYTHON'
+          import datetime
+          import json
+          import os
+          import time
+          import urllib.error
+          import urllib.request
+
+          with open(os.environ['GITHUB_EVENT_PATH'], encoding='utf-8') as stream:
+              event = json.load(stream)
+          repository = event['repository']
+          pushed_at = repository.get('pushed_at')
+          if isinstance(pushed_at, (int, float)) or isinstance(pushed_at, str) and pushed_at.isdigit():
+              pushed = datetime.datetime.fromtimestamp(float(pushed_at), datetime.timezone.utc)
+          elif isinstance(pushed_at, str):
+              pushed = datetime.datetime.fromisoformat(pushed_at.replace('Z', '+00:00'))
+              if pushed.tzinfo is None:
+                  raise SystemExit('GitHub push timestamp has no timezone')
+          else:
+              raise SystemExit('GitHub push timestamp is unavailable')
+          local = pushed.astimezone(datetime.timezone(datetime.timedelta(hours=7)))
+          branch = event.get('ref', '').removeprefix('refs/heads/').removeprefix('refs/tags/')
+          commits = event.get('commits') or []
+          lines = []
+          for commit in commits[:10]:
+              subject = str(commit.get('message', '')).splitlines()[0] if commit.get('message') else '(no message)'
+              author = (commit.get('author') or {}).get('name', '')
+              lines.append(f"[`{commit['id'][:7]}`]({commit['url']}) {subject[:220]} — {author[:70]}")
+          if len(commits) > 10:
+              lines.append(f'… và {len(commits) - 10} commit khác')
+          embed = {
+              'title': f"{repository['full_name']} · {len(commits)} commit",
+              'url': event.get('compare') or repository['html_url'],
+              'description': '\n'.join(lines)[:3800] or 'Cập nhật nhánh hoặc tag.',
+              'color': 3447003,
+              'fields': [
+                  {'name': 'Người push', 'value': event.get('pusher', {}).get('name') or os.environ['GITHUB_ACTOR'], 'inline': True},
+                  {'name': 'Nhánh / tag', 'value': branch[:1024] or '(unknown)', 'inline': True},
+                  {'name': 'Thời gian push', 'value': local.strftime('%d/%m/%Y %H:%M:%S') + ' (UTC+7)', 'inline': False},
+              ],
+              'timestamp': pushed.astimezone(datetime.timezone.utc).isoformat(),
+          }
+          payload = json.dumps({'username': 'Meilys · GitHub', 'embeds': [embed], 'allowed_mentions': {'parse': []}}).encode()
+          for attempt in range(4):
+              request = urllib.request.Request(os.environ['DISCORD_COMMIT_WEBHOOK'], data=payload, method='POST', headers={'Content-Type': 'application/json', 'User-Agent': 'Meilys-GitHub-Notifier'})
+              try:
+                  with urllib.request.urlopen(request, timeout=20) as response:
+                      status = response.status
+                  if 200 <= status < 300:
+                      print(f'Discord notification sent: HTTP {status}; push time {local.isoformat()}')
+                      break
+                  raise SystemExit(f'Discord returned HTTP {status}')
+              except urllib.error.HTTPError as error:
+                  if error.code == 429 and attempt < 3:
+                      try:
+                          delay = float(json.loads(error.read()).get('retry_after', 3))
+                      except (ValueError, TypeError):
+                          delay = 3
+                      time.sleep(min(max(delay, 1), 15))
+                      continue
+                  raise SystemExit(f'Discord notification failed: HTTP {error.code}')
+              except urllib.error.URLError:
+                  raise SystemExit('Discord notification failed: network error')
+          PYTHON

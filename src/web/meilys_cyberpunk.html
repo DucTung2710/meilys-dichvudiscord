@@ -1,0 +1,4749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Meilys • Next-Gen Discord Automation Platform</title>
+  <meta name="description" content="Meilys - Nền tảng tự động hóa Discord chuyên nghiệp • Rich Presence, Voice 24/7, Video Stream, Auto Chat, Quest & Badges"/>
+  <meta name="theme-color" content="#8b5cf6"/>
+
+  <!-- Open Graph & Discord Embed -->
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" content="https://discord.gg/bumsito"/>
+  <meta property="og:title" content="Meilys • Next-Gen Discord Automation Platform"/>
+  <meta property="og:description" content="Meilys - Nền tảng tự động hóa Discord chuyên nghiệp • Rich Presence, Voice 24/7, Video Stream, Auto Chat, Quest & Badges"/>
+  <meta property="og:image" content="assets/kaii.png"/>
+
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Meilys • Next-Gen Discord Automation Platform"/>
+  <meta name="twitter:description" content="Meilys - Nền tảng tự động hóa Discord chuyên nghiệp • Rich Presence, Voice 24/7, Video Stream, Auto Chat, Quest & Badges"/>
+  <meta name="twitter:image" content="assets/kaii.png"/>
+  <link rel="shortcut icon" href="/assets/kaii.png" type="image/png"/>
+  <link rel="icon" href="/assets/kaii.png" type="image/png"/>
+
+  <!-- Google Fonts: Anton, Bebas Neue, Space Grotesk, Outfit, Unbounded, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Unbounded:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Local Libraries -->
+  <script src="/js/three.min.js"></script>
+  <script src="/js/lyrics.js"></script>
+
+  <style>
+    :root {
+      /* Nền tảng không gian tối */
+      --bg-deep: #050508;
+      --bg-surface: #0a0a10;
+      --bg-card: rgba(14, 14, 22, 0.72);
+      --bg-card-hover: rgba(20, 20, 32, 0.85);
+
+      /* Màu thương hiệu & Neon Accents */
+      --primary-neon: #8b5cf6;       /* Tím Neon Cyberpunk */
+      --primary-neon-glow: rgba(139, 92, 246, 0.45);
+      --secondary-neon: #00ced1;     /* Cyan Neon Cyberpunk */
+      --secondary-neon-glow: rgba(0, 206, 209, 0.4);
+      --accent-gold: #fbbf24;        /* Vàng kim điểm xuyết */
+      --accent-green: #22c55e;       /* Xanh lá trạng thái Online */
+
+      /* Hệ thống Kính mờ (Glassmorphism) */
+      --glass-border: rgba(255, 255, 255, 0.08);
+      --glass-border-hover: rgba(139, 92, 246, 0.35);
+      --glass-blur: blur(16px);
+      --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.6);
+
+      /* Typography Hierarchy */
+      --font-condensed: 'Anton', 'Bebas Neue', sans-serif;
+      --font-heading: 'Unbounded', 'Space Grotesk', sans-serif;
+      --font-body: 'Outfit', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      /* Cấu trúc Layout */
+      --shell-max-width: 1240px;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 22px;
+      --radius-full: 9999px;
+
+      /* Backwards-compatibility aliases */
+      --bg: var(--bg-deep);
+      --card-bg: var(--bg-card);
+      --card-border: var(--glass-border);
+      --card-hover-border: var(--glass-border-hover);
+      --neon: var(--primary-neon);
+      --neon-glow: var(--primary-neon-glow);
+      --text-main: #f4f4f5;
+      --text-muted: #94949e;
+      --font-main: var(--font-body), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-display: var(--font-heading);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: var(--font-main);
+      overflow-x: hidden;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    
+    /* Section 3.2 Film Grain Overlay */
+    .film-grain-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.035;
+      filter: url(#film-grain-noise);
+    }
+
+    /* Film Grain Noise Texture */
+    .noise-overlay {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      opacity: 0.12;
+      mix-blend-mode: soft-light;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.45'/%3E%3C/svg%3E");
+    }
+
+    /* Cursor Spotlight Glow */
+    .cursor-spotlight {
+      pointer-events: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 40;
+      width: 480px;
+      height: 480px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0) 70%);
+      will-change: transform;
+      display: none;
+    }
+
+    @media (min-width: 768px) {
+      .cursor-spotlight { display: block; }
+    }
+
+    /* Official Three.js Liquid Flow Canvas */
+    #bg-container {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      background: #000000;
+      opacity: 0;
+      transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    #bg-container.loaded {
+      opacity: 1;
+    }
+
+    /* Layout Shell */
+    .shell {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Top Ceiling Horizon Border Line */
+    .top-ceiling-line {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.14);
+      z-index: 999;
+      pointer-events: none;
+      transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .top-ceiling-line.scrolled {
+      opacity: 0;
+    }
+
+    /* Hanging Ceiling Navbar (At top: docked to ceiling with curved wings. Scrolled: floats as pill) */
+    .nav-wrapper {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1000;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      transition: top 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .nav-wing-wrap {
+      position: relative;
+      width: 32px;
+      height: 52px;
+      pointer-events: none;
+      overflow: visible;
+      transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .nav-wing-wrap-left {
+      margin-right: -1px;
+      transform-origin: right top;
+    }
+
+    .nav-wing-wrap-right {
+      margin-left: -1px;
+      transform-origin: left top;
+    }
+
+    .wing-svg {
+      width: 32px;
+      height: 52px;
+      display: block;
+    }
+
+    /* Center Pill Navbar */
+    .nav-pill {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      height: 52px;
+      padding: 0 8px 0 20px;
+      background: rgba(12, 13, 17, 0.72);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      border-top: none;
+      border-left: none;
+      border-right: none;
+      border-radius: 0;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65);
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Seamless scroll transition: detaches smoothly from ceiling without any cut line */
+    .nav-wrapper.scrolled {
+      top: 20px !important;
+    }
+
+    .nav-wrapper.scrolled .nav-wing-wrap {
+      opacity: 0 !important;
+      transform: scaleX(0) !important;
+      width: 0 !important;
+      margin: 0 !important;
+      pointer-events: none !important;
+    }
+
+    .nav-wrapper.scrolled .nav-pill {
+      border: 1px solid rgba(255, 255, 255, 0.16) !important;
+      border-radius: 9999px !important;
+      background: rgba(8, 9, 12, 0.92) !important;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.85), 0 0 20px rgba(255, 255, 255, 0.05) !important;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .nav-brand-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+
+    .nav-brand-text {
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      color: #fff;
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-item {
+      color: rgba(255, 255, 255, 0.65);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s ease, text-shadow 0.2s ease;
+      text-transform: lowercase;
+    }
+
+    .nav-item:hover,
+    .nav-item.active {
+      color: #ffffff;
+      text-shadow: 0 0 12px rgba(255, 255, 255, 0.6);
+    }
+
+    .nav-cta {
+      background: #ffffff;
+      color: #000000;
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 8px 18px;
+      border-radius: 9999px;
+      text-decoration: none;
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-cta:hover {
+      background: #e4e4e7;
+      transform: scale(1.03);
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+    }
+
+    @media (max-width: 640px) {
+      .nav-wing-wrap { display: none !important; }
+      .nav-floating-bar { top: 12px !important; width: 92%; }
+      .nav-pill { width: 100%; justify-content: space-between; gap: 12px; padding: 0 6px 0 14px; border-radius: 9999px !important; border: 1px solid rgba(255, 255, 255, 0.15) !important; }
+      .nav-menu { gap: 14px; }
+      .nav-item { font-size: 0.8rem; }
+    }
+
+    /* HERO SECTION */
+    .hero-section {
+      min-height: 96vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 130px;
+      padding-bottom: 70px;
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 3.5rem;
+      width: 100%;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+    }
+
+    .eyebrow-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #d4d4d8;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 6px 14px;
+      border-radius: 9999px;
+      margin-bottom: 1.5rem;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+
+    /* Giant condensed bold all-caps title matching Image 2 (duxgg.fun) */
+    .hero-title-condensed {
+      font-family: var(--font-condensed);
+      font-size: clamp(3.8rem, 8vw, 7.2rem);
+      font-weight: 400;
+      line-height: 0.92;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #ffffff 0%, #ffffff 35%, #94a3b8 50%, #ffffff 65%, #ffffff 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: heroTitleShine 7s linear infinite;
+      margin-bottom: 1.25rem;
+      text-shadow: 0 4px 30px rgba(255, 255, 255, 0.18);
+      transition: filter 0.3s ease;
+    }
+
+    .hero-title-condensed:hover {
+      filter: drop-shadow(0 0 25px rgba(255, 255, 255, 0.5));
+    }
+
+    @keyframes heroTitleShine {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+
+    .hero-desc {
+      font-size: clamp(1rem, 1.4vw, 1.15rem);
+      line-height: 1.65;
+      color: var(--text-muted);
+      max-width: 580px;
+      margin: 0 0 2rem 0;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      justify-content: flex-start;
+      margin-bottom: 1.8rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      color: #000000;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 12px 26px;
+      border-radius: 9999px;
+      text-decoration: none;
+      box-shadow: 0 0 25px rgba(255, 255, 255, 0.2);
+      transition: all 0.25s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 35px rgba(255, 255, 255, 0.35);
+      background: #e4e4e7;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 12px 26px;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      text-decoration: none;
+      backdrop-filter: blur(10px);
+      transition: all 0.25s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.35);
+      transform: translateY(-2px);
+    }
+
+    /* 6 Social App Icons strip */
+    .hero-apps-strip {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 0.2rem;
+    }
+
+    .app-icon-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      text-decoration: none;
+    }
+
+    .app-icon-link:hover {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.5);
+      transform: translateY(-3px) scale(1.12);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6), 0 0 16px rgba(255, 255, 255, 0.25);
+    }
+
+    .app-icon-img {
+      width: 25px;
+      height: 25px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.5));
+      transition: transform 0.25s ease;
+    }
+
+    .app-icon-link:hover .app-icon-img {
+      transform: scale(1.08);
+      filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.9));
+    }
+
+    /* Authentic 8K Vector Discord Profile Card (Exact Parity with Image 3) */
+    .hero-right {
+      perspective: 1200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .profile-3d-scene {
+      position: relative;
+      width: 360px;
+      max-width: 100%;
+      transform-style: preserve-3d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.25s ease-out;
+    }
+
+    .discord-profile-card {
+      width: 340px;
+      max-width: 95vw;
+      background: #000000 !important;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 35px 85px rgba(0, 0, 0, 0.98), 0 0 45px rgba(255, 255, 255, 0.05);
+      overflow: hidden;
+      position: relative;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #f2f3f5;
+      text-align: left;
+      user-select: text;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+      will-change: transform, box-shadow;
+      animation: floatCard 6s ease-in-out infinite;
+    }
+
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .discord-profile-card:hover {
+      transform: translateY(-14px) scale(1.025) !important;
+      border-color: rgba(255, 255, 255, 0.35);
+      box-shadow: 0 50px 115px rgba(0, 0, 0, 0.98), 0 0 55px rgba(255, 255, 255, 0.18);
+    }
+
+    /* Top Banner */
+    .discord-card-banner {
+      height: 105px;
+      background: #000000 !important;
+      position: relative;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .discord-banner-actions {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      display: flex;
+      gap: 8px;
+      z-index: 2;
+    }
+
+    .discord-action-circle {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #f2f3f5;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .discord-action-circle:hover {
+      background: rgba(255, 255, 255, 0.15);
+      transform: scale(1.08);
+    }
+
+    /* Avatar & Status Badge */
+    .discord-avatar-container {
+      position: relative;
+      width: 82px;
+      height: 82px;
+      margin-top: -46px;
+      margin-left: 16px;
+      border-radius: 50%;
+      background: #000000 !important;
+      padding: 5px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.8);
+    }
+
+    .discord-avatar-circle {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #687280;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.4);
+    }
+
+    .discord-clyde-svg {
+      width: 46px;
+      height: 46px;
+    }
+
+    .discord-vr-status {
+      position: absolute;
+      bottom: -1px;
+      right: -1px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50% !important;
+      background: #000000;
+      border: 2px solid #000000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+      z-index: 5;
+    }
+
+    .discord-vr-img {
+      width: 20px;
+      height: 13px;
+      object-fit: contain;
+      display: block;
+      image-rendering: -webkit-optimize-contrast;
+      image-rendering: crisp-edges;
+      image-rendering: pixelated;
+      filter: none !important;
+    }
+
+    /* Name & Nitro Header */
+    .discord-name-row {
+      padding: 10px 16px 2px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .discord-name-text {
+      font-size: 19px;
+      font-weight: 700;
+      color: #f2f3f5;
+      letter-spacing: -0.01em;
+    }
+
+    .discord-nitro-pill {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Badges Row (The 6 Connected Apps Moved Inside Profile) */
+    .discord-apps-badges-row {
+      padding: 6px 16px 8px 16px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .discord-app-badge-item {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: none;
+      text-decoration: none;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .discord-app-badge-item:hover {
+      transform: translateY(-2px) scale(1.2);
+    }
+
+    .discord-app-badge-item img {
+      width: 20px;
+      height: 20px;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* Mutual Friends & Servers */
+    .discord-mutuals-row {
+      padding: 4px 16px 8px 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: #949ba4;
+    }
+
+    .mutual-avatar-stack {
+      display: flex;
+      align-items: center;
+    }
+
+    .mutual-avatar-stack span {
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      border: 2px solid #111214;
+      margin-left: -5px;
+      display: inline-block;
+    }
+
+    .mutual-avatar-stack span:first-child {
+      margin-left: 0;
+    }
+
+    /* Bio Links */
+    .discord-bio-links-list {
+      padding: 4px 16px 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .discord-bio-link {
+      font-size: 13.5px;
+      line-height: 1.4;
+      color: #00a8fc;
+      text-decoration: none;
+      word-break: break-all;
+      transition: color 0.15s, text-decoration 0.15s;
+    }
+
+    .discord-bio-link:hover {
+      text-decoration: underline;
+      color: #58a6ff;
+    }
+
+    /* Activity Box (YouTube Streaming) */
+    .discord-activity-box {
+      margin: 4px 14px 18px 14px;
+      background: #0e0f12;
+      border-radius: 12px;
+      padding: 13px 14px 14px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .discord-activity-box:hover {
+      border-color: rgba(255, 255, 255, 0.14);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .discord-activity-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: #f2f3f5;
+      margin-bottom: 12px;
+    }
+
+    .discord-activity-title-group {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .discord-stream-tv-icon {
+      width: 17px;
+      height: auto;
+      display: inline-block;
+      vertical-align: middle;
+      image-rendering: pixelated;
+      animation: tvRecDot 2s ease-in-out infinite;
+    }
+
+    @keyframes tvRecDot {
+      0%, 100% { filter: drop-shadow(0 0 1px rgba(255, 60, 60, 0.5)); opacity: 1; }
+      50% { filter: drop-shadow(0 0 6px rgba(255, 60, 60, 1)); opacity: 0.88; }
+    }
+
+    .discord-activity-dots {
+      letter-spacing: 2px;
+      color: #80848e;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+
+    .discord-activity-dots:hover {
+      color: #ffffff;
+    }
+
+    .discord-activity-content {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .discord-mascot-img {
+      width: 44px;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.5));
+    }
+
+    .discord-activity-status-text {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    
+    .discord-yt-badge-img {
+      width: 13px;
+      height: 10px;
+      object-fit: contain;
+      display: inline-block;
+      vertical-align: middle;
+      position: relative;
+      top: 1.5px;
+      image-rendering: pixelated;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .discord-yt-badge-img:hover {
+      transform: scale(1.15);
+    }
+
+    /* 2 Authentic Blank Button Pills (Clickable without custom text, matching Image 3) */
+    .discord-activity-buttons-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .discord-activity-pill-btn {
+      display: block;
+      width: 100%;
+      height: 35px;
+      background: #2b2d31;
+      border-radius: 6px;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+      text-decoration: none;
+    }
+
+    .discord-activity-pill-btn::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+      transition: left 0.6s ease;
+    }
+
+    .discord-activity-pill-btn:hover {
+      background: #35373c;
+      border-color: rgba(255, 255, 255, 0.16);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6), 0 0 12px rgba(255, 255, 255, 0.06);
+    }
+
+    .discord-activity-pill-btn:hover::after {
+      left: 140%;
+    }
+
+    /* Roles Row */
+    .discord-roles-row {
+      padding: 0 14px 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .discord-role-pill {
+      background: #232428;
+      border-radius: 5px;
+      padding: 4px 8px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: #dbdee1;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .role-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+    }
+
+    .role-dot-split {
+      background: linear-gradient(90deg, #fff 50%, #000 50%);
+      border: 1px solid #666;
+    }
+
+    .role-dot-purple {
+      background: #eb459e;
+    }
+
+    .role-add-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 5px;
+      background: #232428;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      color: #949ba4;
+      cursor: pointer;
+    }
+
+    /* Message Input Box */
+    .discord-msg-input-box {
+      margin: 0 14px 14px 14px;
+      background: #232428;
+      border-radius: 8px;
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #80848e;
+      font-size: 13px;
+      border: 1px solid rgba(255, 255, 255, 0.03);
+    }
+
+    @media (max-width: 950px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+        text-align: center;
+      }
+      .hero-left {
+        align-items: center;
+        text-align: center;
+      }
+      .hero-desc {
+        margin: 0 auto 2rem auto;
+      }
+      .hero-actions {
+        justify-content: center;
+      }
+      .profile-3d-scene {
+        width: min(340px, 92vw);
+      }
+    }
+
+    /* SECTION SHARED WRAPPER */
+    .section-wrap {
+      padding: 110px 0;
+      position: relative;
+    }
+
+    .section-header {
+      margin-bottom: 3.5rem;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.8vw, 3.2rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: #fff;
+      margin-top: 0.75rem;
+      max-width: 850px;
+    }
+
+    /* ABOUT SECTION & STAT COUNTERS */
+    .about-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .glass-panel {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .glass-panel:hover {
+      border-color: var(--card-hover-border);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7), 0 0 30px rgba(255, 255, 255, 0.06);
+    }
+
+    .about-card {
+      padding: 1.5rem 1.6rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .about-card-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .about-card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.01em;
+    }
+
+    .about-card-text {
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+    }
+
+    /* STATS BANNER */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.2rem;
+      margin-top: 2rem;
+    }
+
+    .stat-box {
+      padding: 1.6rem;
+      text-align: center;
+      border-radius: 20px;
+      background: rgba(14, 15, 18, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .stat-number {
+      font-family: var(--font-display);
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+      font-family: var(--font-mono);
+    }
+
+    /* =========================================
+       SKILLS: 3D CONSTELLATION + LOGO CARDS
+       ========================================= */
+    .skills-constellation-container {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      align-items: center;
+      margin-bottom: 3.5rem;
+    }
+
+    @media (min-width: 992px) {
+      .skills-constellation-container {
+        grid-template-columns: 1.25fr 0.85fr;
+      }
+    }
+
+    .constellation-canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: 480px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.01) 100%), rgba(10, 11, 15, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    #skills-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* 3D Direct Tech Logo Tokens (Circular Glass Tokens directly in 3D Galaxy) */
+    .node-direct-logo {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(14, 16, 23, 0.6);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65), 0 0 12px rgba(255, 255, 255, 0.08);
+      cursor: pointer;
+      user-select: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      will-change: transform, opacity;
+    }
+
+    .node-direct-logo:hover, .node-direct-logo.active {
+      background: rgba(22, 26, 36, 0.85);
+      border-color: #ffffff !important;
+      box-shadow: 0 0 25px rgba(255, 255, 255, 0.6), 0 8px 25px rgba(0, 0, 0, 0.9);
+      z-index: 999 !important;
+    }
+
+    .node-logo-glyph {
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .node-logo-glyph svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Floating Tooltip Label on Hover / Active */
+    .node-logo-tooltip {
+      position: absolute;
+      bottom: -26px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: rgba(8, 9, 12, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 2px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+      pointer-events: none;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.8);
+      opacity: 0;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .node-direct-logo:hover .node-logo-tooltip,
+    .node-direct-logo.active .node-logo-tooltip {
+      opacity: 1;
+      transform: translateX(-50%) translateY(2px);
+    }
+
+    .node-badge-icon {
+      width: 14px;
+      height: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .constellation-hint {
+      position: absolute;
+      bottom: 14px;
+      left: 18px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: rgba(255, 255, 255, 0.4);
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Right reactive skill info panel (Compact & snug fit with Liquid Glass) */
+    .skill-live-detail-card {
+      padding: 1.6rem 1.8rem !important;
+      border-radius: 20px !important;
+      min-height: auto !important;
+      height: fit-content !important;
+      align-self: center !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: flex-start !important;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 100%), rgba(12, 13, 18, 0.52) !important;
+      border: 1px solid rgba(255, 255, 255, 0.15) !important;
+      backdrop-filter: blur(20px) saturate(160%) !important;
+      -webkit-backdrop-filter: blur(20px) saturate(160%) !important;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    }
+
+    .detail-category-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #a1a1aa;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 4px 12px;
+      border-radius: 9999px;
+      align-self: flex-start;
+    }
+
+    .detail-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 1.5rem 0 1rem 0;
+    }
+
+    .detail-icon-wrap {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+      flex-shrink: 0;
+    }
+
+    .detail-name {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .detail-desc {
+      font-size: 0.96rem;
+      line-height: 1.7;
+      color: #e2e8f0;
+    }
+
+    .detail-footer {
+      margin-top: 1.5rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    /* FULL SKILL LOGO GRID (FROM IMAGE 1) */
+    .skills-logo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 1rem;
+    }
+
+    .skill-logo-card {
+      padding: 1.5rem 1rem;
+      border-radius: 18px;
+      background: rgba(16, 18, 24, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .skill-logo-card:hover {
+      background: rgba(22, 24, 30, 0.8);
+      border-color: rgba(255, 255, 255, 0.35);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6), 0 0 20px rgba(255, 255, 255, 0.08);
+    }
+
+    .skill-logo-icon {
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .skill-logo-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+    }
+
+    /* =========================================
+       PROJECTS SECTION (3D TILT CARDS)
+       ========================================= */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .project-tilt-card {
+      padding: 1.25rem;
+      border-radius: 24px;
+      position: relative;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transform: perspective(1000px);
+      transition: border-color 0.3s ease;
+    }
+
+    .project-mockup {
+      width: 100%;
+      height: 200px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(20, 25, 35, 0.9), rgba(5, 6, 8, 0.95));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1.25rem;
+    }
+
+    .mockup-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .window-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .window-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+    }
+
+    .dot-red { background: rgba(255, 255, 255, 0.28); }
+    .dot-yellow { background: rgba(255, 255, 255, 0.18); }
+    .dot-green { background: rgba(255, 255, 255, 0.12); }
+
+    .project-category {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: #a1a1aa;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .mockup-graphic {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .code-bar-1 { height: 10px; width: 45%; background: rgba(255, 255, 255, 0.25); border-radius: 6px; }
+    .code-bar-2 { height: 8px; width: 85%; background: rgba(255, 255, 255, 0.1); border-radius: 4px; }
+    .code-bar-3 { height: 8px; width: 65%; background: rgba(255, 255, 255, 0.2); border-radius: 4px; }
+
+    .project-info {
+      padding: 1.25rem 0.5rem 0.5rem 0.5rem;
+    }
+
+    .project-name {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.65rem;
+    }
+
+    .project-desc {
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+      min-height: 68px;
+    }
+
+    .project-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 1rem;
+    }
+
+    .stack-pill {
+      font-size: 0.75rem;
+      font-family: var(--font-mono);
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      color: #a1a1aa;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    /* CONTACT SECTION */
+    .contact-card {
+      padding: clamp(2rem, 5vw, 4rem);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 600px;
+      height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(255, 255, 255, 0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .socials-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 2.5rem;
+    }
+
+    .social-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 20px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.25s ease;
+    }
+
+    .social-pill:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.35);
+      transform: translateY(-3px);
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.15);
+    }
+
+    .copy-box {
+      margin: 2rem auto 0 auto;
+      max-width: 440px;
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 10px 16px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+    }
+
+    .btn-copy {
+      background: #ffffff;
+      color: #000;
+      border: none;
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 6px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-copy:hover {
+      background: #e4e4e7;
+      transform: scale(1.05);
+    }
+
+    /* FOOTER */
+    .footer-wrap {
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 30px 0;
+      margin-top: 60px;
+    }
+
+    .footer-content {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Toast Notification */
+    #toast {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: rgba(14, 14, 16, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 9999px;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 25px rgba(255, 255, 255, 0.1);
+      z-index: 9999;
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* Music Player & Volume Bar (from ezz_Menutool + dissing.lol synced lyrics) */
+    .music-player-bar {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 18px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%), rgba(12, 13, 18, 0.48);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 9999px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+      opacity: 0;
+      transform: translateY(20px);
+      pointer-events: none;
+      transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .music-player-bar:hover {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.04) 100%), rgba(14, 15, 22, 0.55);
+      border-color: rgba(255, 255, 255, 0.28);
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 0 20px rgba(255, 255, 255, 0.08);
+    }
+
+    body.portfolio-entered .music-player-bar,
+    .music-player-bar.active {
+      opacity: 1 !important;
+      transform: translateY(0) !important;
+      pointer-events: auto !important;
+    }
+
+    .volume-control {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .volume-icon {
+      width: 20px;
+      height: 20px;
+      cursor: pointer;
+      display: flex;
+      color: white;
+      background: transparent;
+      border: none;
+      padding: 0;
+      outline: none;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .volume-icon:hover {
+      transform: scale(1.12);
+      opacity: 0.9;
+    }
+
+    .volume-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 75px;
+      height: 4px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.2);
+      outline: none;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .volume-slider:hover {
+      background: rgba(255, 255, 255, 0.38);
+    }
+
+    .volume-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.9);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .volume-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.25);
+    }
+
+    .music-divider {
+      width: 1px;
+      height: 16px;
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    /* Dissing / Frail Synced Lyrics Display */
+    .music-lyrics-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      max-width: 280px;
+      overflow: hidden;
+    }
+
+    .music-disc-icon {
+      width: 14px;
+      height: 14px;
+      color: rgba(255, 255, 255, 0.7);
+      flex-shrink: 0;
+      animation: musicPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes musicPulse {
+      0%, 100% { transform: scale(1); opacity: 0.6; }
+      50% { transform: scale(1.2); opacity: 1; }
+    }
+
+    .music-lyrics-text {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: rgba(255, 255, 255, 0.92);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      letter-spacing: 0.02em;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    /* Minimalist Footer */
+    .footer-wrap {
+      padding: 40px 0 60px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      margin-top: 60px;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-logo {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+    }
+
+    .footer-text {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    .footer-back-top {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #fff;
+      padding: 8px 18px;
+      border-radius: 9999px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .footer-back-top:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: rgba(255, 255, 255, 0.25);
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 640px) {
+      .music-player-bar {
+        left: 12px;
+        right: 12px;
+        bottom: 16px;
+        justify-content: space-between;
+      }
+      .volume-slider {
+        width: 55px;
+      }
+      .music-lyrics-wrap {
+        max-width: 160px;
+      }
+    }
+
+    /* SCROLL REVEAL ANIMATIONS */
+    .reveal {
+      opacity: 0;
+      transform: translateY(35px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+
+  /* Anti-Clone UI Protection */
+  body {
+    -webkit-user-select: auto;
+    -moz-user-select: auto;
+    -ms-user-select: auto;
+    user-select: auto;
+  }
+  img {
+    -webkit-user-drag: none;
+    user-drag: none;
+    pointer-events: auto;
+  }
+
+  
+    /* =========================================
+       SCORE CARDS ROW (IMAGE 2 PARITY: WHITE BARS)
+       ========================================= */
+    .score-cards-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+      margin-top: 2.2rem;
+    }
+
+    .score-card-box {
+      padding: 1.4rem 1.6rem;
+      border-radius: 20px;
+      background: rgba(14, 15, 18, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.45);
+      transition: all 0.3s ease;
+    }
+
+    .score-card-box:hover {
+      border-color: rgba(255, 255, 255, 0.25);
+      transform: translateY(-3px);
+    }
+
+    .score-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.9rem;
+    }
+
+    .score-card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+    }
+
+    .score-card-num {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #ffffff;
+      font-family: var(--font-mono);
+    }
+
+    .score-bar-track {
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .score-bar-fill {
+      width: 0%;
+      height: 100%;
+      background: #ffffff;
+      border-radius: 999px;
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.85);
+      transition: width 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .about-card-subnote {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: #a1a1aa;
+      line-height: 1.5;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 10px;
+    }
+
+    /* =========================================
+       SKILLS SECTION: 4 CATEGORIES (WHITE BARS)
+       ========================================= */
+    .skills-filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 2.2rem;
+    }
+
+    .skills-tab-btn {
+      padding: 9px 24px;
+      border-radius: 9999px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.08);
+      color: rgba(255, 255, 255, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(16px);
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      font-family: var(--font-main);
+    }
+
+    .skills-tab-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.28);
+      transform: translateY(-1px);
+    }
+
+    .skills-tab-btn.active {
+      background: #ffffff !important;
+      color: #000000 !important;
+      border-color: #ffffff !important;
+      font-weight: 700;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.35);
+      transform: translateY(0);
+    }
+
+    .skills-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .skill-bar-card {
+      padding: 1.35rem 1.5rem;
+      border-radius: 20px;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .skill-bar-card:hover {
+      border-color: rgba(255, 255, 255, 0.3);
+      transform: translateY(-3px);
+    }
+
+    .skill-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.9rem;
+      gap: 8px;
+    }
+
+    .skill-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .skill-cat-badge {
+      font-size: 0.7rem;
+      font-family: var(--font-mono);
+      padding: 2px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .badge-frontend {
+      background: rgba(255, 255, 255, 0.1);
+      color: #e4e4e7;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .badge-backend {
+      background: rgba(255, 255, 255, 0.1);
+      color: #e4e4e7;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .badge-tools {
+      background: rgba(255, 255, 255, 0.1);
+      color: #e4e4e7;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .badge-design {
+      background: rgba(255, 255, 255, 0.1);
+      color: #e4e4e7;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .skill-percent-val {
+      font-size: 1.05rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      color: #ffffff;
+      margin-left: auto;
+    }
+
+    .skill-track {
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .skill-fill {
+      width: 0%;
+      height: 100%;
+      background: #ffffff;
+      border-radius: 999px;
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.85);
+      transition: width 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* =========================================
+       3D CARDS CASCADE FOR MY PROJECT
+       ========================================= */
+    .cascade-stage {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 3.5rem;
+      align-items: center;
+      position: relative;
+      min-height: 520px;
+      padding: 2rem 0;
+    }
+
+    .cascade-info-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      z-index: 5;
+    }
+
+    .cascade-nav-pills {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 9999px;
+      padding: 4px 8px;
+      backdrop-filter: blur(12px);
+    }
+
+    .cascade-nav-arrow {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .cascade-nav-arrow:hover {
+      background: rgba(255, 255, 255, 0.15);
+      transform: scale(1.08);
+    }
+
+    .cascade-counter-pill {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: #d4d4d8;
+      padding: 0 8px;
+      letter-spacing: 0.08em;
+    }
+
+    /* 3D DECK VIEWPORT */
+    .cascade-deck-col {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      perspective: 1300px;
+      perspective-origin: 50% 35%;
+    }
+
+    .cascade-deck-viewport {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      height: 460px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      transform-style: preserve-3d;
+      cursor: grab;
+    }
+
+    .cascade-cards-stack {
+      position: relative;
+      width: 390px;
+      height: 370px;
+      transform-style: preserve-3d;
+    }
+
+    .cascade-card {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 24px;
+      cursor: pointer;
+      user-select: none;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.2, 0.9, 0.3, 1),
+                  opacity 0.45s ease,
+                  filter 0.45s ease,
+                  box-shadow 0.45s ease;
+      will-change: transform, opacity, filter;
+    }
+
+    .cascade-card-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 24px;
+      background: linear-gradient(145deg, rgba(22, 24, 34, 0.94) 0%, rgba(10, 12, 18, 0.97) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      padding: 2rem 2.2rem 1.8rem 2.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+      overflow: hidden;
+      position: relative;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .cascade-card.is-active .cascade-card-inner {
+      border-color: rgba(255, 255, 255, 0.38);
+      box-shadow: 0 25px 65px rgba(0, 0, 0, 0.8), 0 0 35px rgba(255, 255, 255, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    }
+
+    .cascade-card-shine {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.12), transparent 70%);
+      pointer-events: none;
+      border-radius: 24px;
+    }
+
+    .timeline-card-header {
+      margin-bottom: 0.8rem;
+    }
+
+    .timeline-card-title {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+    }
+
+    .timeline-bullet-list {
+      list-style-type: none;
+      padding: 0;
+      margin-bottom: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .timeline-bullet-list li {
+      position: relative;
+      padding-left: 1.25rem;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+    }
+
+    .timeline-bullet-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: #ffffff;
+      font-size: 1.2rem;
+      line-height: 1;
+    }
+
+    .timeline-stack-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+      margin-bottom: 0.8rem;
+    }
+
+    .timeline-pill {
+      font-size: 0.75rem;
+      font-family: var(--font-mono);
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      color: #e4e4e7;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .cascade-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 0.9rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .cascade-card-action {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #ffffff;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .cascade-card.is-active:hover .cascade-card-action {
+      color: #ffffff;
+      transform: translateX(3px);
+    }
+
+    .cascade-card-id {
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      color: #71717a;
+    }
+
+    /* VERTICAL RAIL SCRUBBER */
+    .cascade-scrubber-rail {
+      position: absolute;
+      right: -50px;
+      top: 10px;
+      bottom: 30px;
+      width: 36px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+    }
+
+    .cascade-rail-number {
+      font-family: var(--font-mono);
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.05em;
+      transition: transform 0.3s cubic-bezier(0.34, 1.5, 0.64, 1);
+    }
+
+    .cascade-rail-track {
+      position: relative;
+      width: 2px;
+      flex: 1;
+      margin: 18px 0;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 9999px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cascade-rail-pip {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 0 14px rgba(255, 255, 255, 0.8), 0 0 25px rgba(255, 255, 255, 0.4);
+      transform: translate(-50%, -50%);
+      transition: top 0.4s cubic-bezier(0.2, 0.9, 0.3, 1);
+      pointer-events: none;
+    }
+
+    .cascade-rail-stop {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.25);
+      cursor: pointer;
+      transform: translate(-50%, -50%);
+      margin-left: 1px;
+      transition: all 0.2s ease;
+    }
+
+    .cascade-rail-stop:hover {
+      background: #ffffff;
+      transform: translate(-50%, -50%) scale(1.4);
+    }
+
+    .cascade-rail-label {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      color: #71717a;
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      transform: rotate(180deg);
+      transition: color 0.3s ease;
+    }
+
+    /* Mobile Responsive Cascade */
+    @media (max-width: 860px) {
+      .cascade-stage {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+      .cascade-deck-viewport {
+        max-width: 100%;
+        height: 420px;
+      }
+      .cascade-cards-stack {
+        width: 100%;
+        max-width: 340px;
+        height: 360px;
+      }
+      .cascade-scrubber-rail {
+        right: 0;
+      }
+    }
+
+  
+    /* =========================================
+       SPIDER WEB ENTRANCE & FRAIL/LZPHAN SHUTTER SPLIT
+       ========================================= */
+    #page-loader-screen {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 999999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      user-select: none;
+      cursor: pointer;
+      background: #000000;
+    }
+
+    .loader-radial-backdrop {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, transparent 0%, transparent 26%, rgba(0,0,0,0.55) 58%, #000000 100%);
+      pointer-events: none;
+      z-index: 5;
+      transition: opacity 0.6s ease;
+    }
+
+    /* Curved Split Morph SVG (dissing.lol/phan / frail.lol Parity) */
+    .loader-curtain-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 10;
+      display: block;
+    }
+
+    .loader-curtain-svg path {
+      will-change: d;
+    }
+
+    /* Main Page Parallax Reveal */
+    .main-portfolio-wrapper {
+      transform: scale(1.05);
+      filter: blur(14px);
+      opacity: 0.65;
+      transition: transform 1.25s cubic-bezier(0.16, 1, 0.3, 1), filter 1.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.9s ease;
+      will-change: transform, filter;
+    }
+
+    .main-portfolio-wrapper.revealed {
+      transform: none !important;
+      filter: none !important;
+      opacity: 1;
+      will-change: auto !important;
+    }
+
+    /* Silk Thread Canvas SVG (Full Viewport, Exact Pixel Attachment) */
+    .spider-silk-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 20;
+      pointer-events: none;
+      overflow: visible;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+
+    #spider-silk-line {
+      stroke: #ffffff;
+      stroke-width: 2.5px;
+      stroke-linecap: round;
+      filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.95));
+      transition: stroke-dashoffset 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    /* Loader Center Stage (NO GREY BOX! Fully transparent!) */
+    .loader-center-stage {
+      position: relative;
+      z-index: 25;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+    }
+
+    /* Spider actor wrap (climbs up) */
+    .spider-actor-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: transform 0.75s cubic-bezier(0.3, 0, 0.1, 1), opacity 0.5s ease;
+      will-change: transform;
+    }
+
+    .spider-loading-logo {
+      width: 140px;
+      height: 140px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 25px rgba(255, 255, 255, 0.45));
+      animation: spiderHover 2.8s ease-in-out infinite;
+      cursor: pointer;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), filter 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .spider-loading-logo:hover {
+      transform: scale(1.08);
+      filter: drop-shadow(0 0 45px rgba(255, 255, 255, 0.95));
+    }
+
+    @keyframes spiderHover {
+      0%, 100% {
+        transform: translateY(0px) scale(1);
+        filter: drop-shadow(0 0 20px rgba(255,255,255,0.35));
+      }
+      50% {
+        transform: translateY(-8px) scale(1.03);
+        filter: drop-shadow(0 0 35px rgba(255,255,255,0.7));
+      }
+    }
+
+    /* Spider pulls thread taut (recoil anticipation) */
+    .spider-actor-wrap.spider-recoil {
+      transform: translateY(8px) rotate(-3deg) scale(0.98);
+      transition: transform 0.15s ease-out;
+    }
+
+    /* Spider shoots up into ceiling along the silk */
+    .spider-actor-wrap.spider-zipped-up {
+      transform: translateY(-120vh) rotate(0deg) scale(0.6) !important;
+      opacity: 0.9;
+      transition: transform 0.65s cubic-bezier(0.4, 0, 0.1, 1), opacity 0.4s 0.2s ease;
+    }
+
+    /* Loader UI Controls */
+    .loader-ui-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 24px;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .loader-ui-controls.fade-out {
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+    }
+
+    .loading-bar-track {
+      width: 220px;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    }
+
+    .loading-bar-progress {
+      width: 0%;
+      height: 100%;
+      background: #ffffff;
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.95);
+      border-radius: 999px;
+      transition: width 0.1s ease-out;
+    }
+
+    .loading-hint-enter {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.45);
+      margin-top: 14px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.3s ease;
+    }
+
+    .loading-hint-enter.ready {
+      color: rgba(255, 255, 255, 0.85);
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+      animation: pulseHint 1.8s ease-in-out infinite;
+    }
+
+    @keyframes pulseHint {
+      0%, 100% { opacity: 0.7; }
+      50% { opacity: 1; }
+    }
+
+    /* =========================================================================
+       CUSTOM CURSOR & 20-LAYER ELASTIC RIBBON TRAIL (quynhanh.top)
+       ========================================================================= */
+    #custom-cursor-pointer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 32px;
+      height: 32px;
+      pointer-events: none;
+      z-index: 99999999;
+      transform: translate3d(-100px, -100px, 0);
+      will-change: transform;
+      display: none;
+    }
+    #custom-cursor-pointer-icon {
+      width: 100%;
+      height: 100%;
+      background-image: url("/assets/cursor-ByS1TGtY.webp');
+      background-size: contain;
+      background-repeat: no-repeat;
+      transform-origin: 2px 2px;
+      filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.6));
+      transition: transform 0.12s ease-out, filter 0.15s ease;
+      will-change: transform;
+    }
+    /* Only activate custom cursor & ribbon effect AFTER entering portfolio */
+    @media (hover: hover) and (pointer: fine) {
+      body.portfolio-entered, body.portfolio-entered * {
+        cursor: none !important;
+      }
+      body.portfolio-entered #custom-cursor-pointer {
+        display: block;
+      }
+      body.portfolio-entered #fx-canvas {
+        display: block;
+      }
+    }
+    body:not(.portfolio-entered) #custom-cursor-pointer {
+      display: none !important;
+    }
+    body:not(.portfolio-entered) #fx-canvas {
+      display: none !important;
+    }
+    body:not(.portfolio-entered) #page-loader-screen {
+      cursor: pointer !important;
+    }
+    body.cursor-hover #custom-cursor-pointer-icon {
+      transform: scale(1.25) rotate(-6deg);
+      filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.95));
+    }
+    body.cursor-active #custom-cursor-pointer-icon {
+      transform: scale(0.92);
+    }
+
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 9999999;
+      pointer-events: none;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- Custom Pointer Element -->
+  <div id="custom-cursor-pointer"><div id="custom-cursor-pointer-icon"></div></div>
+
+  <!-- Elastic Ribbon Trail Canvas (20 layers from quynhanh.top) -->
+  <canvas id="fx-canvas"></canvas>
+
+  <!-- Initial Spider Web Loading Screen (dissing.lol/phan Shutter Entrance Style) -->
+  <div id="page-loader-screen">
+    <!-- Radial Vignette Backdrop -->
+    <div class="loader-radial-backdrop" id="loader-radial-backdrop"></div>
+
+    <!-- Curved Split Morph SVG (dissing.lol/phan / frail.lol Parity) -->
+    <svg class="loader-curtain-svg" id="curtain-split-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+      <!-- Top Black Morph Curtain Path -->
+      <path id="curtain-path-top" fill="#000000" d="M 0 0 L 100 0 L 100 50.5 L 0 50.5 Z"></path>
+      <!-- Bottom Black Morph Curtain Path -->
+      <path id="curtain-path-bottom" fill="#000000" d="M 0 49.5 L 100 49.5 L 100 100 L 0 100 Z"></path>
+      <!-- Top Glowing Arc Boundary Stroke (Starts hidden, appears when split begins) -->
+      <path id="curtain-stroke-top" fill="none" stroke="rgba(139,92,246,0.85)" stroke-linecap="round" stroke-width="0.25" d="" style="opacity: 0;"></path>
+      <!-- Bottom Glowing Arc Boundary Stroke (Starts hidden, appears when split begins) -->
+      <path id="curtain-stroke-bottom" fill="none" stroke="rgba(0,206,209,0.75)" stroke-linecap="round" stroke-width="0.2" d="" style="opacity: 0;"></path>
+    </svg>
+
+    <!-- Silk Thread Full-Screen Canvas (Shoots down from ceiling directly to spider on click) -->
+    <svg class="spider-silk-canvas" id="spider-silk-canvas" style="position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 20; opacity: 0; overflow: visible;">
+      <line id="spider-silk-line" x1="0" y1="0" x2="0" y2="0" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+
+    <!-- Center Stage (ONLY the spider logo in center) -->
+    <div class="loader-center-stage" id="loader-center-stage">
+      <div class="spider-actor-wrap" id="spider-actor-wrap">
+        <img src="/assets/kaii.png" alt="Spider Logo" class="spider-loading-logo" id="spider-loading-img"/>
+      </div>
+    </div>
+  </div>
+
+    <!-- SVG Film Grain Filter (feTurbulence) -->
+  <svg class="film-grain-filter" aria-hidden="true" style="position:fixed;width:0;height:0;">
+    <filter id="film-grain-noise">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </svg>
+  <div class="film-grain-overlay"></div>
+
+  <!-- Cinematic Film Grain Noise Texture -->
+  <div class="noise-overlay"></div>
+
+  <!-- Interactive Cursor Spotlight Glow -->
+  <div class="cursor-spotlight" id="cursor-spotlight"></div>
+
+  <!-- Official Liquid Flow Three.js WebGL Engine (Viewport-Fixed Direct Child of Body) -->
+  <div id="bg-container"></div>
+
+  <!-- Toast Notification -->
+  <div id="toast">
+    <span>✓</span>
+    <span id="toast-msg">Copied Discord ID to clipboard!</span>
+  </div>
+
+  <!-- Audio Engine (Kanye West & Travis Scott - FATHER from dissing.lol / frail.lol) -->
+  <audio id="bg-audio" loop preload="auto">
+    <source src="/assets/background_music.mp3" type="audio/mp3">
+  </audio>
+
+  <!-- Floating Music & Volume Control (from ezz_Menutool with Synced Lyrics) -->
+  <div class="music-player-bar" id="music-player-bar">
+    <div class="volume-control">
+      <button class="volume-icon" id="volume-icon-btn" aria-label="Mute / Unmute" type="button">
+        <svg id="volume-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path>
+        </svg>
+      </button>
+      <input id="volume-slider" class="volume-slider" type="range" min="0" max="1" step="0.01" value="0.35" aria-label="Volume Slider">
+    </div>
+    <div class="music-divider"></div>
+    <div class="music-lyrics-wrap">
+      <svg class="music-disc-icon" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 14.5c-2.49 0-4.5-2.01-4.5-4.5S9.51 7.5 12 7.5s4.5 2.01 4.5 4.5-2.01 4.5-4.5 4.5zm0-5.5c-.55 0-1 .45-1 1s.45 1 1 1 1-.45 1-1-.45-1-1-1z"/>
+      </svg>
+      <span class="music-lyrics-text" id="music-lyrics-text">FATHER (feat. Travis Scott)</span>
+    </div>
+  </div>
+
+  <!-- Ceiling Border Line across Top Edge -->
+  <div class="top-ceiling-line" id="top-ceiling-line"></div>
+
+  <!-- Hanging Ceiling Navbar with Wings (Seamless Floating Pill on Scroll) -->
+  <header class="nav-wrapper" id="nav">
+    <!-- Left Wing (Concave curve from ceiling down to nav-pill) -->
+    <div class="nav-wing-wrap nav-wing-wrap-left">
+      <svg class="wing-svg" viewBox="0 0 32 52" fill="none">
+        <defs>
+          <linearGradient id="left-wing-grad" x1="0" y1="0" x2="32" y2="0" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="rgba(12,13,17,0)" />
+            <stop offset="100%" stop-color="rgba(12,13,17,0.85)" />
+          </linearGradient>
+        </defs>
+        <path d="M 0 0 L 32 0 L 32 52 C 16 52, 16 0, 0 0 Z" fill="url(#left-wing-grad)"/>
+        <path d="M 0 0.5 C 16 0.5, 16 51.5, 32 51.5" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+      </svg>
+    </div>
+
+    <!-- Center Navbar Pill -->
+    <div class="nav-pill">
+      <a href="#hero" class="nav-brand" aria-label="home">
+        <img src="/assets/kaii.png" alt="home" class="nav-brand-avatar" style="object-fit: contain; background: transparent; border: none;"/>
+      </a>
+
+      <nav class="nav-menu">
+        <a href="#about" class="nav-item">about</a>
+        <a href="#features" class="nav-item">skills</a>
+        <a href="/dashboard" class="nav-item">projects</a>
+      </nav>
+
+      <a href="https://discord.gg/bumsito" target="_blank" rel="noopener noreferrer" class="nav-cta">contact</a>
+    </div>
+
+    <!-- Right Wing (Concave curve from nav-pill up to ceiling) -->
+    <div class="nav-wing-wrap nav-wing-wrap-right">
+      <svg class="wing-svg" viewBox="0 0 32 52" fill="none">
+        <defs>
+          <linearGradient id="right-wing-grad" x1="0" y1="0" x2="32" y2="0" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="rgba(12,13,17,0.85)" />
+            <stop offset="100%" stop-color="rgba(12,13,17,0)" />
+          </linearGradient>
+        </defs>
+        <path d="M 0 0 L 0 52 C 16 52, 16 0, 32 0 Z" fill="url(#right-wing-grad)"/>
+        <path d="M 0 51.5 C 16 51.5, 16 0.5, 32 0.5" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+      </svg>
+    </div>
+  </header>
+
+  <!-- Main Gói Sol • 80.000đ/tháng (Phổ biến) Wrapper (Parallax Unblur & Zoom on Entrance) -->
+  <div class="main-portfolio-wrapper" id="main-portfolio-wrapper">
+  <!-- HERO SECTION -->
+  <main>
+    <section class="hero-section" id="hero">
+      <div class="shell">
+        <div class="hero-grid">
+          <!-- Left Column: Title & Actions -->
+          <div class="hero-left">
+            <h1 class="hero-title-condensed reveal">MEILYS</h1>
+
+            <p class="hero-desc reveal">
+              Meilys - Nền tảng tự động hóa Discord chuyên nghiệp • Rich Presence, Voice 24/7, Video Stream, Auto Chat, Quest & Badges
+            </p>
+
+            <div class="hero-actions reveal">
+              <a href="/dashboard" class="btn-primary">
+                Explore Projects <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+              </a>
+              <a href="https://discord.gg/bumsito" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+                Connect Directly
+              </a>
+            </div>
+
+            </div>
+
+          <!-- Right Column: Discord Profile Card (Exact Parity with Image 3) -->
+          <div class="hero-right reveal">
+            <div class="profile-3d-scene" id="profile-3d-scene">
+              <div class="discord-profile-card" id="discord-profile-card">
+                <!-- Top Banner with Action Buttons -->
+                <div class="discord-card-banner">
+                  <div class="discord-banner-actions">
+                    <button class="discord-action-circle" title="Activity" type="button">
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14.5 17.5L3 6V3h3l11.5 11.5M13 19l2 2 4-4-2-2M19 5l-2.5 2.5M16 8l-2 2"/>
+                      </svg>
+                    </button>
+                    <button class="discord-action-circle" title="Add Friend" type="button">
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                        <circle cx="9" cy="7" r="4"/>
+                        <line x1="19" y1="8" x2="19" y2="14"/>
+                        <line x1="22" y1="11" x2="16" y2="11"/>
+                      </svg>
+                    </button>
+                    <button class="discord-action-circle" title="More" type="button">
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                        <circle cx="5" cy="12" r="2.2"/>
+                        <circle cx="12" cy="12" r="2.2"/>
+                        <circle cx="19" cy="12" r="2.2"/>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Avatar with Clyde Logo & Quest/VR Green Headset Badge -->
+                <div class="discord-avatar-container">
+                  <div class="discord-avatar-circle" style="background: rgba(0,0,0,0.4);"><img src="/assets/kaii.png" alt="Kaii" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;"></div>
+                  <div class="discord-vr-status" title="Playing on Meta Quest">
+                    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAAAsCAYAAADGiP4LAAAB2UlEQVR4nO2avyuFURjHnyujpBiU8SiTDIx3UCiFMhh03sVgIMnCoNgMBoOBMlrOG6NQBkWxqDtcWQzejf9CsZ77Ve/3vt1fpe9n+z7vOee5fXt6OueeU7IGccFXIDRuneUL9HEssiQ9KrJYV1N+0j9GBhFkEKFkBXHBf0JoCPQVaOxR39ZcBkAvgnag12ORJelZ3uKqIIIMIsggQjcb4II/Jz1nJhZZkt5bZ9mOhQv+Br7vgVYPagQZRJBBhJILvgyxJzLnNhZZks7H2gVfhfFjML7w3qsRXPCTEHogU05joQoiyCCCDKpjH7RkxajmfZxYGK3pOZXrt5qzT7vJkvQx1i54NmU5FqogggwiyKBGz2JFuezdbes+pwX0x0IVRJBBBBlEkEEEGUSQQQQZVMc+qOasYmZbZE6PNREXPN5jDRa5t2oBL7FQBRFkEEEGEf6cm1zw0xA6BN0XiyxJh1kSWB/vzaYKvvdZhfx3JN8JhDZA7+S9H1IFEWQQQQa14H3QD4ReQWOPWcn7v8XMNmORJWlNz3DBv8P4EdAhr0ea2Rzofch3YDmogggyiCCDWtCDyhBaAz0L+jkWWZLi2atoftyX4b3eB+gLyI/vnXJRBRFkEEEGWT6/sgxZR5kmRscAAAAASUVORK5CYII=" alt="Meta Quest" class="discord-vr-img" />
+                  </div>
+                </div>
+
+                <!-- Username Row -->
+                <div class="discord-name-row">
+                  <div class="discord-name-text">Meilys</div>
+                </div>
+
+                <!-- 6 Connected App Badges Row (Replaces Discord Badges) -->
+                <div class="discord-apps-badges-row">
+                  <a href="https://discord.gg/bumsito" target="_blank" rel="noopener noreferrer" class="discord-app-badge-item" title="Discord Server (Bum Store)">
+                    <img src="/assets/kaii.png" alt="Bum Store" />
+                  </a>
+                  <a href="https://www.tiktok.com/@_haze_11" target="_blank" rel="noopener noreferrer" class="discord-app-badge-item" title="TikTok (@_haze_11)">
+                    <img src="/assets/tiktok-C0uo0JwV.gif" alt="TikTok" />
+                  </a>
+                </div>
+
+
+
+                <!-- 3 Clickable Bio Links -->
+                <div class="discord-bio-links-list">
+                  <a href="https://discord.gg/bumsito" target="_blank" rel="noopener noreferrer" class="discord-bio-link">https://discord.gg/bumsito</a>
+                  <a href="https://www.tiktok.com/@_haze_11" target="_blank" rel="noopener noreferrer" class="discord-bio-link">https://www.tiktok.com/@_haze_11</a>
+                </div>
+
+                <!-- Activity Box: Streaming YouTube (Exact Parity with Image 3 & Image 4) -->
+                <div class="discord-activity-box">
+                  <div class="discord-activity-header">
+                    <div class="discord-activity-title-group">
+                      <span>MEILYS AUTOMATION SUITE // V2.0</span>
+                      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA0AAAAKCAYAAABv7tTEAAAAoElEQVR4nGNgIAMwwhhTZi8JZmBgiGdgYOBCU/OXgYFhW05qzERsmr4yMDAw47HAKic15hyIwQTVoIamoYyBgeEbmiYpGAOsiYGBgQNNwXkGBgZjBgaGFUhinDAGC5T+hqbpPwMDwywGBgZbJLFPKDblpMbcQdO0G00DCLxDtwkEJjEwMJgzMDDoMDAwcEPFQCF3gYGB4VFOasxpNEPoAABlKB2iRLusJgAAAABJRU5ErkJggg==" alt="YouTube" class="discord-yt-badge-img" title="YouTube" />
+                    </div>
+                    <span class="discord-activity-dots" title="Options">•••</span>
+                  </div>
+                  <div class="discord-activity-content">
+                    <img src="/assets/mascot_stream_clean-CVHXvINw.png" alt="Stream Mascot" class="discord-mascot-img" />
+                    <div class="discord-activity-status-text">Đang vận hành Discord 24/7 • Uptime 99.9%</div>
+                  </div>
+                  <!-- 2 Blank Dark Button Bars: Clickable without custom text, matching Image 3 -->
+                  <div class="discord-activity-buttons-col">
+                    <a href="https://discord.gg/bumsito" target="_blank" rel="noopener noreferrer" class="discord-activity-pill-btn" aria-label="Link 3 in bio"></a>
+                    <a href="https://discord.gg/bumsito" target="_blank" rel="noopener noreferrer" class="discord-activity-pill-btn" aria-label="Link 1 in bio"></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="section-wrap" id="about">
+      <div class="shell">
+        <div class="section-header reveal">
+          <h2 class="section-title">
+            Rich Presence 3.0
+          </h2>
+        </div>
+
+        <div class="about-cards-grid">
+          <div class="glass-panel about-card reveal">
+            <div class="about-card-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg>
+            </div>
+            <h3 class="about-card-title">Voice 24/7 & Video Stream</h3>
+            <p class="about-card-text">
+              Bot làm bằng Python/Node.js tối ưu worker độc lập với Rust & Golang.
+            </p>
+          </div>
+
+          <div class="glass-panel about-card reveal" style="transition-delay: 0.12s;">
+            <div class="about-card-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            </div>
+            <h3 class="about-card-title">Auto Chat & Chat Pool</h3>
+            <p class="about-card-text">
+              Thiết kế hiện đại với Three.js 3D WebGL, Tailwind CSS mang lại trải nghiệm mượt mà.
+            </p>
+          </div>
+
+          <div class="glass-panel about-card reveal" style="transition-delay: 0.24s;">
+            <div class="about-card-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3 class="about-card-title">Auto Quest & Playtime Badges</h3>
+            <p class="about-card-text">
+              Mã hóa aes-256, database phân tán sử dụng Redis, PostgreSQL & MySQL.
+            </p>
+          </div>
+        </div>
+
+        <!-- Animated Score Cards Row (Image 2 Parity: White Animated Progress Bars) -->
+        <div class="score-cards-row reveal">
+          <div class="score-card-box">
+            <div class="score-card-header">
+              <span class="score-card-title">Python</span>
+              <span class="score-card-num" data-target="82">0%</span>
+            </div>
+            <div class="score-bar-track">
+              <div class="score-bar-fill" data-progress="82"></div>
+            </div>
+          </div>
+
+          <div class="score-card-box">
+            <div class="score-card-header">
+              <span class="score-card-title">discord.py</span>
+              <span class="score-card-num" data-target="82">0%</span>
+            </div>
+            <div class="score-bar-track">
+              <div class="score-bar-fill" data-progress="82"></div>
+            </div>
+          </div>
+
+          <div class="score-card-box">
+            <div class="score-card-header">
+              <span class="score-card-title">Node.js</span>
+              <span class="score-card-num" data-target="73">0%</span>
+            </div>
+            <div class="score-bar-track">
+              <div class="score-bar-fill" data-progress="73"></div>
+            </div>
+          </div>
+
+          <div class="score-card-box">
+            <div class="score-card-header">
+              <span class="score-card-title">Html/css</span>
+              <span class="score-card-num" data-target="70">0%</span>
+            </div>
+            <div class="score-bar-track">
+              <div class="score-bar-fill" data-progress="70"></div>
+            </div>
+          </div>
+
+          <div class="score-card-box">
+            <div class="score-card-header">
+              <span class="score-card-title">Gamer</span>
+              <span class="score-card-num" data-target="62">0%</span>
+            </div>
+            <div class="score-bar-track">
+              <div class="score-bar-fill" data-progress="62"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS SECTION: 3D Constellation Galaxy + 4 Categories + Live Score Bars -->
+    <section class="section-wrap" id="skills">
+      <div class="shell">
+        <div class="section-header reveal">
+          <h2 class="section-title">
+            My Skills
+          </h2>
+        </div>
+
+        <!-- 4 Category Filter Tabs -->
+        <div class="skills-filter-tabs reveal">
+          <button class="skills-tab-btn active" data-filter="all">Tất cả</button>
+          <button class="skills-tab-btn" data-filter="Frontend">Frontend</button>
+          <button class="skills-tab-btn" data-filter="Backend">Backend</button>
+          <button class="skills-tab-btn" data-filter="Tools">Tools</button>
+          <button class="skills-tab-btn" data-filter="Design">Design</button>
+        </div>
+
+        <!-- 3D Constellation Viewport + Live Score Detail Card -->
+        <div class="skills-constellation-container reveal">
+          <div class="constellation-canvas-wrap" id="constellation-wrap">
+            <canvas id="skills-canvas"></canvas>
+            <div id="node-overlay-container"></div>
+          </div>
+
+          <!-- Reactive Skill Score Detail Card -->
+          <div class="glass-panel skill-live-detail-card" id="skill-detail-card">
+            <div>
+              <div class="detail-category-tag" id="detail-tag">BACKEND</div>
+              <div class="detail-header" style="margin-top: 14px; display: flex; align-items: center; gap: 12px;">
+                <div class="detail-icon-wrap" id="detail-icon-wrap" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px;"></div>
+                <div>
+                  <h3 class="detail-name" id="detail-name" style="font-size: 1.4rem; font-weight: 700; color: #ffffff; margin: 0;">Node.js</h3>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Animated Score Bar for Selected Skill (WHITE BAR) -->
+            <div class="detail-score-box" style="margin: 20px 0 0 0; padding: 16px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px;">
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+                <span style="font-family: var(--font-mono); font-size: 0.78rem; text-transform: uppercase; color: #a1a1aa; letter-spacing: 0.06em;">PROFICIENCY SCORE</span>
+                <span id="detail-score-val" style="font-family: var(--font-mono); font-size: 1.2rem; font-weight: 700; color: #ffffff;">73%</span>
+              </div>
+              <div style="width: 100%; height: 7px; background: rgba(255,255,255,0.1); border-radius: 999px; overflow: hidden;">
+                <div id="detail-score-fill" style="width: 73%; height: 100%; background: #ffffff; border-radius: 999px; box-shadow: 0 0 10px rgba(255,255,255,0.6); transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PROJECTS SECTION: 3D Cards Cascade -->
+    <section class="section-wrap" id="projects">
+      <div class="shell">
+        <div class="cascade-stage">
+          <!-- Left Column: Typography & Controls -->
+          <div class="cascade-info-col reveal">
+            <h2 class="section-title">Các Gói Dịch Vụ & Modules</h2>
+
+            <div class="cascade-nav-pills" style="margin-top: 1.5rem;">
+              <button type="button" class="cascade-nav-arrow" id="cascade-prev-btn" aria-label="Previous card">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+              </button>
+              <span class="cascade-counter-pill" id="cascade-counter-pill">01 / 03</span>
+              <button type="button" class="cascade-nav-arrow" id="cascade-next-btn" aria-label="Next card">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Column: 3D Cascading Stack & Vertical Scrubber -->
+          <div class="cascade-deck-col reveal">
+            <div class="cascade-deck-viewport" id="cascade-deck-viewport">
+              <div class="cascade-cards-stack" id="cascade-cards-stack">
+                <!-- Card 01 -->
+                <div class="cascade-card" data-index="0" data-link="https://discord.gg/bumsitoserver" data-label="SELFBOT">
+                  <div class="cascade-card-inner">
+                    <div class="cascade-card-shine"></div>
+                    <div class="timeline-card-header">
+                      <h3 class="timeline-card-title">Gói Luna • 35.000đ/tháng</h3>
+                    </div>
+                    <ul class="timeline-bullet-list">
+                      <li>Rich Presence Voice Auto System ,...</li>
+                    </ul>
+                    <div class="timeline-stack-row">
+                      <span class="timeline-pill">Node.js</span>
+                      <span class="timeline-pill">Rust Worker</span>
+                    </div>
+                    <div class="cascade-card-footer">
+                      <span class="cascade-card-action">View Project ↗</span>
+                      <span class="cascade-card-id">#01</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Card 02 -->
+                <div class="cascade-card" data-index="1" data-link="https://discord.gg/bumsitoserver" data-label="AUTOQUEST">
+                  <div class="cascade-card-inner">
+                    <div class="cascade-card-shine"></div>
+                    <div class="timeline-card-header">
+                      <h3 class="timeline-card-title">Gói Terra • 55.000đ/tháng</h3>
+                    </div>
+                    <ul class="timeline-bullet-list">
+                      <li>Tự động làm quest discord</li>
+                    </ul>
+                    <div class="timeline-stack-row">
+                      <span class="timeline-pill">Worker Rust/Golang</span>
+                      <span class="timeline-pill">Python</span>
+                    </div>
+                    <div class="cascade-card-footer">
+                      <span class="cascade-card-action">View Project ↗</span>
+                      <span class="cascade-card-id">#02</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Card 03 -->
+                <div class="cascade-card" data-index="2" data-link="#top" data-label="PORTFOLIO">
+                  <div class="cascade-card-inner">
+                    <div class="cascade-card-shine"></div>
+                    <div class="timeline-card-header">
+                      <h3 class="timeline-card-title">Gói Sol • 80.000đ/tháng (Phổ biến)</h3>
+                    </div>
+                    <ul class="timeline-bullet-list">
+                      <li>cái bạn đang xem</li>
+                      <li>Thiết kế với 3js ,Tailwind CSS, nền liquid flow từ frail.lol,...</li>
+                    </ul>
+                    <div class="timeline-stack-row">
+                      <span class="timeline-pill">Three.js</span>
+                      <span class="timeline-pill">Vite</span>
+                      <span class="timeline-pill">Tailwind CSS</span>
+                      <span class="timeline-pill">HTML5 / CSS3</span>
+                    </div>
+                    <div class="cascade-card-footer">
+                      <span class="cascade-card-action">Scroll Top ↑</span>
+                      <span class="cascade-card-id">#03</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Vertical Rail Scrubber & Counter -->
+              <div class="cascade-scrubber-rail" id="cascade-scrubber-rail">
+                <div class="cascade-rail-number" id="cascade-rail-num">01</div>
+                <div class="cascade-rail-track">
+                  <div class="cascade-rail-pip" id="cascade-rail-pip"></div>
+                  <div class="cascade-rail-stop" data-idx="0"></div>
+                  <div class="cascade-rail-stop" data-idx="1"></div>
+                  <div class="cascade-rail-stop" data-idx="2"></div>
+                </div>
+                <div class="cascade-rail-label" id="cascade-rail-label">SELFBOT</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    </main>
+
+  <!-- FOOTER -->
+  <footer class="footer-wrap">
+    <div class="shell">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <img src="/assets/kaii.png" alt="Duc Tung (Kaii)" class="footer-logo" />
+          <span class="footer-text">© 2026 Duc Tung (Kaii)</span>
+        </div>
+        <button class="footer-back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">
+          Back to top ↑
+        </button>
+      </div>
+    </div>
+  </footer>
+  </div><!-- /main-portfolio-wrapper -->
+
+  <!-- JAVASCRIPT: Background Silk Wave, 3D Skills Constellation, Scroll Reveal & Cursor Glow -->
+  <script>
+    // 1. Cursor Spotlight Tracking
+    const spotlight = document.getElementById('cursor-spotlight');
+    let mouseX = window.innerWidth / 2;
+    let mouseY = window.innerHeight / 2;
+    let currentX = mouseX;
+    let currentY = mouseY;
+
+    let spotlightRunning = false;
+    function updateCursor() {
+      const dx = mouseX - currentX;
+      const dy = mouseY - currentY;
+      if (Math.abs(dx) > 0.1 || Math.abs(dy) > 0.1) {
+        currentX += dx * 0.12;
+        currentY += dy * 0.12;
+        if (spotlight) {
+          spotlight.style.transform = `translate3d(${currentX - 240}px, ${currentY - 240}px, 0)`;
+        }
+        requestAnimationFrame(updateCursor);
+      } else {
+        spotlightRunning = false;
+      }
+    }
+
+    window.addEventListener('pointermove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      if (!spotlightRunning) {
+        spotlightRunning = true;
+        requestAnimationFrame(updateCursor);
+      }
+    }, { passive: true });
+
+    // 2. 3D Project Card Tilt Effect
+    document.querySelectorAll('.project-tilt-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+        const rotateX = -(y / rect.height) * 16;
+        const rotateY = (x / rect.width) * 16;
+        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+      });
+
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+      });
+    });
+
+    // 3. Copy Discord ID Helper
+    function copyDiscord() {
+      navigator.clipboard.writeText('1401433935485079557').then(() => {
+        const toast = document.getElementById('toast');
+        toast.classList.add('show');
+        setTimeout(() => {
+          toast.classList.remove('show');
+        }, 2800);
+      });
+    }
+
+    // 4. Scroll Reveal & Animated Number Counter
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          // If stat box, animate number count-up
+          const statNumber = entry.target.querySelector('.stat-number');
+          if (statNumber && !statNumber.dataset.counted) {
+            statNumber.dataset.counted = 'true';
+            animateCount(statNumber);
+          }
+          // If score cards row in about section, animate score bars and numbers from 0%
+          const scoreBoxes = entry.target.querySelectorAll ? entry.target.querySelectorAll('.score-card-box') : [];
+          if (scoreBoxes && scoreBoxes.length > 0) {
+            scoreBoxes.forEach(box => animateScoreCard(box));
+          }
+        }
+      });
+    }, { threshold: 0.12 });
+
+    reveals.forEach(el => observer.observe(el));
+
+    function animateCount(el) {
+      const target = parseFloat(el.dataset.target);
+      const suffix = el.dataset.suffix || '';
+      const duration = 1800;
+      const start = performance.now();
+      const isDecimal = target % 1 !== 0;
+
+      function update(now) {
+        const elapsed = now - start;
+        const progress = Math.min(elapsed / duration, 1);
+        const ease = 1 - Math.pow(1 - progress, 3); // ease-out cubic
+        const current = target * ease;
+        el.textContent = (isDecimal ? current.toFixed(1) : Math.floor(current)) + suffix;
+        if (progress < 1) requestAnimationFrame(update);
+      }
+      requestAnimationFrame(update);
+    }
+
+    // About Section Score Card Count-up & Progress Animation (0% -> target%)
+    function animateScoreCard(box) {
+      const numEl = box.querySelector('.score-card-num');
+      const fillEl = box.querySelector('.score-bar-fill');
+      if (!numEl || box.dataset.counted) return;
+      box.dataset.counted = 'true';
+
+      const target = parseInt(numEl.dataset.target || '60', 10);
+      const duration = 1400;
+      const startTime = performance.now();
+
+      if (fillEl) {
+        fillEl.style.width = '0%';
+        setTimeout(() => {
+          fillEl.style.transition = 'width 1.3s cubic-bezier(0.16, 1, 0.3, 1)';
+          fillEl.style.width = target + '%';
+        }, 50);
+      }
+
+      function updateNumber(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const ease = 1 - Math.pow(1 - progress, 3);
+        const current = Math.floor(target * ease);
+        numEl.textContent = current + '%';
+        if (progress < 1) {
+          requestAnimationFrame(updateNumber);
+        } else {
+          numEl.textContent = target + '%';
+        }
+      }
+      requestAnimationFrame(updateNumber);
+    }
+
+    // Projects Timeline Scroll Stomp Pop-in Observer (advance-codex Parity)
+    const timelineItems = document.querySelectorAll('.timeline-item');
+    const timelineObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    timelineItems.forEach(item => timelineObserver.observe(item));
+
+    // =========================================================================
+    // 5. Skills Data & SVG Logos (From Image 1 & 2)
+    // =========================================================================
+    
+    // =========================================================================
+    // 5. Skills Data: 4 Categories (Frontend, Backend, Tools, Design) with 50-70% Score Bars
+    // =========================================================================
+    const SKILLS_DATA = [
+      // Frontend
+      {
+        id: 'html5',
+        name: 'HTML5 / CSS3',
+        cat: 'Frontend',
+        sub: 'Web Standards & Responsive Motion',
+        score: 70,
+        color: '#E34F26',
+        desc: 'Semantic element markup, accessible DOM hierarchies, canvas APIs, 3D CSS transforms, and fluid typography.',
+        svg: `<svg viewBox="0 0 24 24" width="28" height="28" fill="#E34F26"><path d="M4 3l1.5 17L12 22l6.5-2L20 3H4zm13.8 5.2h-7.6l.2 2.1h7.2l-.6 6.3-4.6 1.3-4.6-1.3-.3-3.3h2.1l.1 1.6 2.7.7 2.7-.7.3-3H7.6l-.6-6.4h11.2l-.4 2.7z"/></svg>`
+      },
+      {
+        id: 'tailwind',
+        name: 'Tailwind CSS',
+        cat: 'Frontend',
+        sub: 'Utility Design System',
+        score: 69,
+        color: '#06B6D4',
+        desc: 'Rapid crafting of modern glassmorphism layouts, responsive breakpoint grids, and dark-mode aesthetic systems.',
+        svg: `<svg viewBox="0 0 24 24" width="28" height="28" fill="#06B6D4"><path d="M12.001 4.8c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624C13.666 10.618 15.027 12 18.001 12c3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C16.336 6.182 14.975 4.8 12.001 4.8zm-6 7.2c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624 1.177 1.194 2.538 2.576 5.512 2.576 3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C10.336 13.382 8.975 12 6.001 12z"/></svg>`
+      },
+      {
+        id: 'javascript',
+        name: 'JavaScript',
+        cat: 'Frontend',
+        sub: 'Modern ESNext Standards',
+        score: 67,
+        color: '#F7DF1E',
+        desc: 'Modern ECMAScript features, promise chains, asynchronous event loops, and WebSocket client dispatchers.',
+        svg: `<svg viewBox="0 0 24 24" width="28" height="28"><rect width="24" height="24" rx="4" fill="#F7DF1E"/><path d="M12.5 17.5c.5.8 1.2 1.3 2.3 1.3 1.2 0 1.8-.6 1.8-1.5 0-1-.7-1.4-1.9-1.9l-.7-.3c-1.9-.8-3.1-1.8-3.1-3.9 0-2 1.5-3.5 3.8-3.5 1.7 0 2.8.6 3.6 2l-1.6 1c-.4-.8-1-1.1-2-1.1-.9 0-1.5.6-1.5 1.3 0 .8.6 1.2 1.7 1.7l.7.3c2.2.9 3.4 1.9 3.4 4.1 0 2.4-1.8 3.7-4.2 3.7-2.3 0-3.7-1.1-4.4-2.5l2.1-1.1zm-6 .1c.3.5.7.9 1.5.9.8 0 1.3-.3 1.3-1.6V8h2.3v8.8c0 2.4-1.4 3.5-3.5 3.5-1.9 0-3-1-3.6-2.2l2-1z" fill="#000"/></svg>`
+      },
+      {
+        id: 'react',
+        name: 'React',
+        cat: 'Frontend',
+        sub: 'Component Reactivity',
+        score: 62,
+        color: '#61DAFB',
+        desc: 'Responsive component hierarchies, hooks-driven state machines, and performant web application flows.',
+        svg: `<svg viewBox="0 0 24 24" width="28" height="28" fill="#61DAFB"><ellipse cx="12" cy="12" rx="10" ry="4" fill="none" stroke="#61DAFB" stroke-width="1.5"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)" fill="none" stroke="#61DAFB" stroke-width="1.5"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)" fill="none" stroke="#61DAFB" stroke-width="1.5"/><circle cx="12" cy="12" r="2" fill="#61DAFB"/></svg>`
+      },
+      {
+        id: 'nextjs',
+        name: 'Next.js',
+        cat: 'Frontend',
+        sub: 'Full-Stack Web SSR',
+        score: 60,
+        color: '#ffffff',
+        desc: 'Server-side rendering, App Router architecture, route handlers, API endpoints, and edge deployments.',
+        svg: `<svg viewBox="0 0 24 24" width="28" height="28"><circle cx="12" cy="12" r="11" fill="#000" stroke="#fff" stroke-width="1.5"/><path d="M8 8v8l8-9.5V8" fill="none" stroke="#fff" stroke-width="1.5"/><path d="M15.5 11.5v4.5" stroke="#fff" stroke-width="1.5"/></svg>`
+      },
+      {
+        id: 'threejs',
+        name: 'Three.js',
+        cat: 'Frontend',
+        sub: 'WebGL Render Loops & Shaders',
+        score: 56,
+        color: '#ffffff',
+        desc: 'Custom GLSL shaders, procedural silk waves, scene graphs, lighting models, and real-time interactive 3D visualizations.',
+        svg: `<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#fff" stroke-width="1.5"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>`
+      },
+
+      // Backend
+      {
+        id: 'python',
+        name: 'Python',
+        cat: 'Backend',
+        sub: 'Asyncio & Protocol Automations',
+        score: 82,
+        color: '#3776AB',
+        desc: 'Asyncio event loops, protocol reverse-engineering, Discord userbot cores, and high-concurrency CLI toolsets.',
+        svg: `<svg viewBox="0 0 24 24" width="28" height="28" fill="#3776AB"><path d="M12 2c-4 0-4.5 1.5-4.5 3v2h6v1H5c-2 0-3 1.5-3 4s1 4 3 4h2v-2.5c0-1.5 1-2.5 2.5-2.5h5c1.5 0 2.5-1 2.5-2.5V5c0-1.5-.5-3-5-3zm-2 2a1 1 0 110 2 1 1 0 010-2zm2 18c4 0 4.5-1.5 4.5-3v-2h-6v-1h8.5c2 0 3-1.5 3-4s-1-4-3-4h-2v2.5c0 1.5-1 2.5-2.5 2.5h-5c-1.5 0-2.5 1-2.5 2.5V19c0 1.5.5 3 5 3zm2-2a1 1 0 110-2 1 1 0 010 2z"/></svg>`
+      },
+      {
+        id: 'discordpy',
+        name: 'discord.py',
+        cat: 'Backend',
+        sub: 'Discord Bot Framework',
+        score: 82,
+        color: '#5865F2',
+        desc: 'Asyncio cogs, Discord Gateway dispatching, custom bot state machines, slash command trees, and voice workers.',
+        svg: `<svg viewBox="0 0 24 24" width="28" height="28" fill="#5865F2"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.929 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.894.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>`
+      },
+      {
+        id: 'nodejs',
+        name: 'Node.js',
+        cat: 'Backend',
+        sub: 'High-Concurrency Runtime',
+        score: 73,
+        color: '#339933',
+        desc: 'Server-side runtime, stream pipelines, event-driven microservices, and bot engines built for high-throughput concurrency.',
+        svg: `<svg viewBox="0 0 24 24" width="28" height="28" fill="#339933"><path d="M12 2l10 5.77v11.55L12 25.09 2 19.32V7.77L12 2zm0 2.31L4 8.92v9.23l8 4.62 8-4.62V8.92L12 4.31z"/></svg>`
+      },
+      {
+        id: 'discordjs',
+        name: 'discord.js',
+        cat: 'Backend',
+        sub: 'WebSocket Bot API',
+        score: 65,
+        color: '#5865F2',
+        desc: 'Discord.js v14 client, interaction handlers, REST cache managers, voice connections, and webhook pipelines.',
+        svg: `<svg viewBox="0 0 24 24" width="28" height="28" fill="#5865F2"><circle cx="12" cy="12" r="10" fill="none" stroke="#5865F2" stroke-width="1.8"/><path d="M16 11l-3 3-3-3" stroke="#5865F2" stroke-width="2" stroke-linecap="round"/></svg>`
+      },
+      {
+        id: 'golang',
+        name: 'Golang',
+        cat: 'Backend',
+        sub: 'Goroutines & Microservices',
+        score: 58,
+        color: '#00ADD8',
+        desc: 'Lightweight goroutines, channel synchronization, ultra-fast compiled binary execution, microservices, and network automation.',
+        svg: `<svg viewBox="0 0 24 24" width="28" height="28" fill="#00ADD8"><path d="M1.81 10.37c-.06.27-.12.54-.15.82a5.27 5.27 0 0 0 0 1.58c.07.4.2.8.38 1.17.27.53.64.99 1.1 1.34.58.44 1.27.72 2 .81.82.09 1.66-.02 2.42-.33.72-.29 1.35-.77 1.83-1.39l-1.38-1.02c-.34.42-.77.74-1.26.93-.53.21-1.11.27-1.68.18-.5-.07-.97-.28-1.36-.61-.31-.26-.54-.6-.67-.98a3.1 3.1 0 0 1-.16-1.08c.02-.44.14-.88.35-1.27.23-.42.57-.77.98-1 .46-.26.98-.39 1.51-.38.56.01 1.11.18 1.58.49l1.24-1.21C9.6 8.87 8.79 8.44 7.9 8.23a6.1 6.1 0 0 0-2.31-.05c-.8.13-1.57.47-2.22.97-.6.46-1.07 1.07-1.37 1.77l-.19.45zm12.92-2.14a5.9 5.9 0 0 0-3.32.99 5.8 5.8 0 0 0-2.15 2.66 5.7 5.7 0 0 0-.21 2.5c.16.83.54 1.6 1.11 2.23.59.64 1.34 1.11 2.18 1.37.9.27 1.86.29 2.77.06.84-.22 1.61-.67 2.23-1.3.62-.64 1.05-1.44 1.25-2.32.21-.92.16-1.88-.13-2.77a5.7 5.7 0 0 0-1.43-2.18 5.8 5.8 0 0 0-2.3-1.24zm.44 1.89c.53.03 1.05.2 1.48.51.42.3.74.72.94 1.2.2.49.25 1.03.16 1.55a3.44 3.44 0 0 1-.74 1.45 3.3 3.3 0 0 1-1.36.91 3.4 3.4 0 0 1-1.66.07 3.3 3.3 0 0 1-1.42-.72 3.4 3.4 0 0 1-.89-1.37 3.5 3.5 0 0 1-.05-1.67c.12-.53.4-1.01.79-1.39.42-.38.95-.62 1.52-.66l.23.12zm7.4 3.37h-3.41v1.65h1.76a2.03 2.03 0 0 1-.84 1.14 2.6 2.6 0 0 1-1.55.43c-.49 0-.97-.13-1.38-.38l-.94 1.45c.7.46 1.51.71 2.35.71 1.03 0 2.02-.37 2.78-1.04.75-.68 1.23-1.62 1.23-2.65v-1.31z"/></svg>`
+      },
+      {
+        id: 'rust',
+        name: 'Rust',
+        cat: 'Backend',
+        sub: 'Memory-Safe Worker Engine',
+        score: 54,
+        color: '#DEA584',
+        desc: 'Zero-cost abstractions, fearless concurrency, memory safety, high-performance packet processing, and native worker binaries.',
+        svg: `<svg viewBox="0 0 24 24" width="28" height="28" fill="#DEA584"><path d="M21.56 12.35l-1.07-.36.25-1.1c.09-.39-.08-.79-.43-.97l-.98-.52.56-1c.19-.34.12-.77-.18-1.03l-.84-.73.84-.77c.3-.28.36-.71.16-1.05l-.58-.98 1.05-.44c.36-.15.58-.53.53-.92l-.14-1.12 1.13-.11c.39-.04.7-.31.76-.7l.18-1.12-1.11-.23c-.39-.08-.66-.4-.66-.8V.75c0-.4-.3-.74-.7-.78l-1.12-.13-.23 1.11c-.08.39-.4.66-.8.66H17.8c-.4 0-.74-.3-.78-.7L16.89.78l-1.11.23c-.39.08-.7.39-.76.78l-.18 1.12 1.11.23c.39.08.66.4.66.8v.01c0 .4-.3.74-.7.78l-1.12.13.23-1.11c.08-.39-.18-.76-.58-.84l-1.1-.22-.37 1.07c-.13.38-.49.63-.89.61l-1.13-.06-.06 1.13c-.02.4-.27.76-.65.89l-1.07.37.22 1.1c.08.4-.18.78-.58.85l-1.1.22-.37-1.07a.9.9 0 0 0-.89-.61l-1.13.06.06-1.13a.9.9 0 0 0-.65-.89l-1.07-.37.22-1.1a.9.9 0 0 0-.58-.85l-1.1-.22-.37 1.07zM12 17.5a5.5 5.5 0 1 1 0-11 5.5 5.5 0 0 1 0 11zm-2.2-8.5h2.4c1.1 0 1.8.6 1.8 1.5 0 .7-.4 1.2-1.1 1.4l1.3 2.1h-1.4l-1.1-1.9H11v1.9H9.8V9zm1.2 2.1h1.1c.4 0 .7-.2.7-.6s-.3-.6-.7-.6H11v1.2z"/></svg>`
+      },
+
+      // Tools
+      {
+        id: 'git',
+        name: 'Git / GitHub',
+        cat: 'Tools',
+        sub: 'Version Control & Workflows',
+        score: 67,
+        color: '#F05032',
+        desc: 'Advanced branching strategies, commit histories, CI/CD pipeline automation, and multi-repo orchestration.',
+        svg: `<svg viewBox="0 0 24 24" width="28" height="28" fill="#F05032"><circle cx="12" cy="12" r="10" fill="none" stroke="#F05032" stroke-width="1.8"/><path d="M8 8a2 2 0 100 4 2 2 0 000-4zm8 0a2 2 0 100 4 2 2 0 000-4zm-4 4a2 2 0 100 4 2 2 0 000-4z"/></svg>`
+      },
+      {
+        id: 'linux',
+        name: 'Linux / CLI',
+        cat: 'Tools',
+        sub: 'VPS & Shell Automation',
+        score: 64,
+        color: '#FCC624',
+        desc: 'Bash scripting, systemd daemon management, reverse proxying, network diagnostics, and production server upkeep.',
+        svg: `<svg viewBox="0 0 24 24" width="28" height="28" fill="#FCC624"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15h-2v-6h2v6zm4 0h-2v-4h2v4z"/></svg>`
+      },
+      {
+        id: 'mongodb',
+        name: 'MongoDB',
+        cat: 'Tools',
+        sub: 'NoSQL Document Database',
+        score: 60,
+        color: '#47A248',
+        desc: 'High-speed NoSQL document collections, aggregation pipelines, user state schemas, and bot cache persistence.',
+        svg: `<svg viewBox="0 0 24 24" width="28" height="28" fill="#47A248"><path d="M12 2C11.5 4 8 8 8 13c0 3.5 2 6 4 9 2-3 4-5.5 4-9 0-5-3.5-9-4-11zm0 16c-.8 0-1.5-.7-1.5-1.5S11.2 15 12 15s1.5.7 1.5 1.5S12.8 18 12 18z"/></svg>`
+      },
+      {
+        id: 'docker',
+        name: 'Docker',
+        cat: 'Tools',
+        sub: 'Containerization & VPS',
+        score: 57,
+        color: '#2496ED',
+        desc: 'Containerizing bot instances, microservice network isolation, multi-stage lightweight builds, and VPS deployments.',
+        svg: `<svg viewBox="0 0 24 24" width="28" height="28" fill="#2496ED"><path d="M13 8h2v2h-2zm-3 0h2v2h-2zm-3 0h2v2H7zm6-3h2v2h-2zm-3 0h2v2h-2zM4 14c.5-2 3-3 5-3 1 0 4 0 5 1 2-1 4-1 6 0 1.5 1 2 3 1.5 4.5C20.5 19 16 20 12 20c-5 0-8.5-2.5-8-6z"/></svg>`
+      },
+
+      // Design
+      {
+        id: 'webdesign',
+        name: 'Web Design',
+        cat: 'Design',
+        sub: 'Cinematic Visual Systems',
+        score: 68,
+        color: '#ffffff',
+        desc: 'Dark mode cyber aesthetics, modern typography pairings, component spacing hierarchies, and intuitive layouts.',
+        svg: `<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#fff" stroke-width="1.8"><rect width="18" height="14" x="3" y="5" rx="3"/><path d="M7 9h4M7 13h10"/></svg>`
+      },
+      {
+        id: 'uiux',
+        name: 'UI / UX Design',
+        cat: 'Design',
+        sub: 'User Experience & Touch',
+        score: 65,
+        color: '#A259FF',
+        desc: 'Intuitive micro-interactions, responsive touch ergonomics, visual feedback states, and clear action hierarchies.',
+        svg: `<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#A259FF" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>`
+      },
+      {
+        id: 'figma',
+        name: 'Figma',
+        cat: 'Design',
+        sub: 'Vector Tokens & Layout Wireframes',
+        score: 63,
+        color: '#F24E1E',
+        desc: 'UI/UX wireframing, layout component tokens, vector icon design, and design-to-code design system workflows.',
+        svg: `<svg viewBox="0 0 24 24" width="28" height="28"><circle cx="8" cy="6" r="3" fill="#F24E1E"/><circle cx="14" cy="6" r="3" fill="#FF7262"/><circle cx="8" cy="12" r="3" fill="#A259FF"/><circle cx="14" cy="12" r="3" fill="#1ABCFE"/><circle cx="8" cy="18" r="3" fill="#0ACF83"/></svg>`
+      },
+      {
+        id: 'motion3d',
+        name: 'Motion & 3D',
+        cat: 'Design',
+        sub: 'Physics & Shader Aesthetics',
+        score: 58,
+        color: '#00F0FF',
+        desc: 'Fluid silk simulation shaders, 3D card tilt physics, smooth hover lift easing curves, and organic motion choreography.',
+        svg: `<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#00F0FF" stroke-width="1.8"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>`
+      }
+    ];
+
+    // Animate skill detail score (0% -> targetScore%) with ease-out cubic
+    let detailScoreAnimId = null;
+    function animateDetailScore(targetScore) {
+      const scoreVal = document.getElementById('detail-score-val');
+      const scoreFill = document.getElementById('detail-score-fill');
+      if (!scoreVal) return;
+
+      if (detailScoreAnimId) cancelAnimationFrame(detailScoreAnimId);
+
+      if (scoreFill) {
+        scoreFill.style.transition = 'none';
+        scoreFill.style.width = '0%';
+        requestAnimationFrame(() => {
+          scoreFill.style.transition = 'width 0.85s cubic-bezier(0.16, 1, 0.3, 1)';
+          scoreFill.style.width = targetScore + '%';
+        });
+      }
+
+      const duration = 850;
+      const startTime = performance.now();
+
+      function step(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const ease = 1 - Math.pow(1 - progress, 3);
+        const current = Math.floor(targetScore * ease);
+        scoreVal.textContent = current + '%';
+        if (progress < 1) {
+          detailScoreAnimId = requestAnimationFrame(step);
+        } else {
+          scoreVal.textContent = targetScore + '%';
+        }
+      }
+      detailScoreAnimId = requestAnimationFrame(step);
+    }
+
+    // Helper to select and animate skill detail
+    function selectSkillDetail(skill) {
+      const tag = document.getElementById('detail-tag');
+      const iconWrap = document.getElementById('detail-icon-wrap');
+      const name = document.getElementById('detail-name');
+
+      if (tag) tag.textContent = skill.cat.toUpperCase();
+      if (iconWrap) iconWrap.innerHTML = skill.svg;
+      if (name) name.textContent = skill.name;
+
+      animateDetailScore(skill.score);
+
+      // Highlight active badge in 3D canvas
+      document.querySelectorAll('.node-direct-logo').forEach(b => {
+        if (b.dataset.id === skill.id) b.classList.add('active');
+        else b.classList.remove('active');
+      });
+    }
+
+    let currentSkillCategory = 'all';
+
+    // Category Tabs Filter (All / Frontend / Backend / Tools / Design)
+    document.querySelectorAll('.skills-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.skills-tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentSkillCategory = btn.dataset.filter;
+
+        // Select the prominent skill in the chosen category
+        if (currentSkillCategory === 'all') {
+          selectSkillDetail(SKILLS_DATA[7]); // Node.js default
+        } else {
+          const match = SKILLS_DATA.find(s => s.cat.toLowerCase() === currentSkillCategory.toLowerCase());
+          if (match) selectSkillDetail(match);
+        }
+      });
+    });
+
+    // Default select Node.js
+    selectSkillDetail(SKILLS_DATA[7]); // Node.js
+
+
+    // Navbar Scroll Spy & Active State Tracking
+    const navSections = document.querySelectorAll('section[id], header[id]');
+    const navLinks = document.querySelectorAll('.nav-menu .nav-item');
+    window.addEventListener('scroll', () => {
+      let currentSection = '';
+      const scrollPos = window.scrollY + 160;
+
+      navSections.forEach(sec => {
+        const top = sec.offsetTop;
+        const height = sec.offsetHeight;
+        if (scrollPos >= top && scrollPos < top + height) {
+          currentSection = sec.getAttribute('id');
+        }
+      });
+
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${currentSection}`) {
+          link.classList.add('active');
+        }
+      });
+    }, { passive: true });
+
+
+    // =========================================================================
+    // 6. Interactive 3D Three.js Skills Constellation Galaxy (Exact Style of Image 2)
+    // =========================================================================
+    (function initSkills3DConstellation() {
+      const wrap = document.getElementById('constellation-wrap');
+      const canvas = document.getElementById('skills-canvas');
+      const overlayContainer = document.getElementById('node-overlay-container');
+      if (!window.THREE || !canvas || !wrap) return;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(50, wrap.clientWidth / wrap.clientHeight, 0.1, 100);
+      camera.position.z = 5.2;
+
+      const renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+
+      const constellationGroup = new THREE.Group();
+      scene.add(constellationGroup);
+
+      // Light
+      const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+      scene.add(ambientLight);
+      const pointLight = new THREE.PointLight(0xffffff, 1.5, 20);
+      pointLight.position.set(0, 0, 4);
+      scene.add(pointLight);
+
+      // Distribute nodes on Fibonacci sphere
+      const N = SKILLS_DATA.length;
+      const radius = 2.0;
+      const nodeMeshes = [];
+      const badgeElements = [];
+
+      SKILLS_DATA.forEach((skill, i) => {
+        const phi = Math.acos(1 - (2 * (i + 0.5)) / N);
+        const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+
+        const x = radius * Math.sin(phi) * Math.cos(theta);
+        const y = radius * Math.sin(phi) * Math.sin(theta) * 0.82;
+        const z = radius * Math.cos(phi);
+
+        // Position vector for constellation line connecting segments
+        const pos = new THREE.Vector3(x, y, z);
+
+        // DIRECT TECH LOGO TOKEN (Direct circular logo token instead of colored balls)
+        const badge = document.createElement('div');
+        badge.className = 'node-direct-logo';
+        badge.dataset.id = skill.id;
+        badge.style.borderColor = `${skill.color}55`;
+        badge.innerHTML = `
+          <div class="node-logo-glyph">${skill.svg}</div>
+          <div class="node-logo-tooltip">${skill.name}</div>
+        `;
+        badge.addEventListener('mouseenter', () => selectSkillDetail(skill));
+        badge.addEventListener('click', () => selectSkillDetail(skill));
+        overlayContainer.appendChild(badge);
+
+        nodeMeshes.push({ pos, skill });
+        badgeElements.push(badge);
+      });
+
+      // Connecting lines between nearby nodes
+      const linePositions = [];
+      for (let i = 0; i < N; i++) {
+        for (let j = i + 1; j < N; j++) {
+          const dist = nodeMeshes[i].pos.distanceTo(nodeMeshes[j].pos);
+          if (dist < 1.7) {
+            linePositions.push(nodeMeshes[i].pos.x, nodeMeshes[i].pos.y, nodeMeshes[i].pos.z);
+            linePositions.push(nodeMeshes[j].pos.x, nodeMeshes[j].pos.y, nodeMeshes[j].pos.z);
+          }
+        }
+      }
+      const lineGeom = new THREE.BufferGeometry();
+      lineGeom.setAttribute('position', new THREE.Float32BufferAttribute(linePositions, 3));
+      const lineMat = new THREE.LineBasicMaterial({
+        color: 0xffffff,
+        transparent: true,
+        opacity: 0.55
+      });
+      const lines = new THREE.LineSegments(lineGeom, lineMat);
+      constellationGroup.add(lines);
+
+      // Mouse drag rotation controls
+      let isDragging = false;
+      let prevMouseX = 0;
+      let prevMouseY = 0;
+      let rotSpeedX = 0;
+      let rotSpeedY = 0.003;
+
+      wrap.addEventListener('mousedown', (e) => {
+        isDragging = true;
+        prevMouseX = e.clientX;
+        prevMouseY = e.clientY;
+      });
+      window.addEventListener('mouseup', () => { isDragging = false; });
+      wrap.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        const deltaX = e.clientX - prevMouseX;
+        const deltaY = e.clientY - prevMouseY;
+        constellationGroup.rotation.y += deltaX * 0.006;
+        constellationGroup.rotation.x += deltaY * 0.006;
+        prevMouseX = e.clientX;
+        prevMouseY = e.clientY;
+      });
+
+      // Touch drag for mobile
+      wrap.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) {
+          isDragging = true;
+          prevMouseX = e.touches[0].clientX;
+          prevMouseY = e.touches[0].clientY;
+        }
+      });
+      window.addEventListener('touchend', () => { isDragging = false; });
+      wrap.addEventListener('touchmove', (e) => {
+        if (!isDragging || e.touches.length !== 1) return;
+        const deltaX = e.touches[0].clientX - prevMouseX;
+        const deltaY = e.touches[0].clientY - prevMouseY;
+        constellationGroup.rotation.y += deltaX * 0.008;
+        constellationGroup.rotation.x += deltaY * 0.008;
+        prevMouseX = e.touches[0].clientX;
+        prevMouseY = e.touches[0].clientY;
+      });
+
+      function onResizeConstellation() {
+        if (!wrap || !canvas) return;
+        camera.aspect = wrap.clientWidth / wrap.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+      }
+      window.addEventListener('resize', onResizeConstellation);
+
+      const tempVec = new THREE.Vector3();
+      function animateConstellation() {
+        requestAnimationFrame(animateConstellation);
+
+        if (!isDragging) {
+          constellationGroup.rotation.y += 0.0035;
+          constellationGroup.rotation.x = Math.sin(Date.now() * 0.0008) * 0.12;
+        }
+
+        // Project 3D nodes to 2D HTML direct logo tokens
+        const w = wrap.clientWidth;
+        const h = wrap.clientHeight;
+
+        for (let i = 0; i < N; i++) {
+          const item = nodeMeshes[i];
+          const badge = badgeElements[i];
+
+          // Transform node pos by constellation world matrix
+          tempVec.copy(item.pos).applyMatrix4(constellationGroup.matrixWorld);
+          tempVec.project(camera);
+
+          // All 15 tech logos in 3D orbit
+          if (Math.abs(tempVec.x) <= 1.35 && Math.abs(tempVec.y) <= 1.35) {
+            badge.style.display = 'flex';
+            const screenX = (tempVec.x * 0.5 + 0.5) * w;
+            const screenY = (-tempVec.y * 0.5 + 0.5) * h;
+
+            // 3D Depth Scaling & Opacity
+            const depthFactor = (1 - tempVec.z) * 0.5; // ~0 (back) to ~1 (front)
+            const scale = 0.75 + Math.max(0, depthFactor) * 0.38;
+            let opacity = Math.min(1.0, Math.max(0.48, 0.42 + depthFactor * 0.7));
+
+            // Category filter highlight/dimming
+            if (currentSkillCategory !== 'all') {
+              if (item.skill.cat.toLowerCase() === currentSkillCategory.toLowerCase()) {
+                badge.style.opacity = '1.0';
+                badge.style.borderColor = '#ffffff';
+                badge.style.boxShadow = '0 0 16px rgba(255, 255, 255, 0.7)';
+              } else {
+                badge.style.opacity = '0.2';
+                badge.style.borderColor = 'rgba(255, 255, 255, 0.08)';
+                badge.style.boxShadow = 'none';
+              }
+            } else {
+              badge.style.opacity = opacity.toFixed(2);
+              badge.style.borderColor = `${item.skill.color}55`;
+              badge.style.boxShadow = 'none';
+            }
+
+            badge.style.transform = `translate3d(${screenX}px, ${screenY}px, 0) translate(-50%, -50%) scale(${scale.toFixed(2)})`;
+            badge.style.zIndex = Math.round((1 - tempVec.z) * 50) + 10;
+          } else {
+            badge.style.display = 'none';
+          }
+        }
+
+        renderer.render(scene, camera);
+      }
+      animateConstellation();
+    })();
+
+    // =========================================================================
+    // 7. Official frail.lol Three.js Liquid Flow Shader Engine (Scroll-Responsive)
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      const container = document.getElementById('bg-container');
+      if (!window.THREE || !container) return;
+
+      const vertShader = `varying vec2 vUv;
+void main() {
+  vUv = uv;
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+}`;
+      const fragShader = `uniform float uTime;
+uniform vec2 uResolution;
+uniform float uSpeed;
+uniform float uScale;
+uniform float uDistortion;
+uniform float uCurve;
+uniform float uContrast;
+uniform float uRotation;
+uniform float uOffsetX;
+uniform float uOffsetY;
+uniform float uBrightness;
+uniform float uOpacity;
+uniform float uComplexity;
+uniform float uFrequency;
+uniform vec3 uC1;
+uniform vec3 uC2;
+uniform vec3 uC3;
+uniform vec3 uC4;
+uniform vec3 uC5;
+uniform vec3 uC6;
+uniform vec3 uC7;
+uniform vec3 uC8;
+
+varying vec2 vUv;
+
+vec2 rotate2D(vec2 p, float angle) {
+  float s = sin(angle);
+  float c = cos(angle);
+  return vec2(p.x * c - p.y * s, p.x * s + p.y * c);
+}
+
+void main() {
+  vec2 pos = vUv * uScale;
+  float aspect = uResolution.x / uResolution.y;
+  pos.x *= aspect;
+
+  pos.x += uOffsetX;
+  pos.y += uOffsetY;
+
+  vec2 center = vec2(aspect * 0.5 * uScale, 0.5 * uScale);
+  pos = rotate2D(pos - center, uRotation) + center;
+
+  float iterations = 10.0 + uComplexity * 10.0;
+
+  for (float i = 1.0; i < 30.0; i++) {
+      if (i > iterations) break;
+      float timeOffset = uTime * uSpeed * 0.1 * i;
+      float amp = 0.8 * uDistortion;
+      float shift = 0.3 * uCurve;
+
+      pos.x += amp / i * sin(i * pos.y + timeOffset + shift * i) + 1.6;
+      pos.y += (amp * 2.0) / i * sin(pos.x + timeOffset + shift * i + 1.6) - 0.8;
+  }
+
+  float wave = cos((pos.x + pos.y) * uFrequency) * 0.5 + 0.5;
+
+  vec3 finalColor = vec3(0.0);
+
+  if (wave < 0.15) {
+      finalColor = mix(uC1, uC2, wave * 6.667);
+  } else if (wave < 0.35) {
+      finalColor = mix(uC2, uC3, (wave - 0.15) * 5.0);
+  } else if (wave < 0.55) {
+      finalColor = mix(uC3, uC4, (wave - 0.35) * 5.0);
+  } else if (wave < 0.7) {
+      finalColor = mix(uC4, uC5, (wave - 0.55) * 6.667);
+  } else if (wave < 0.82) {
+      finalColor = mix(uC5, uC6, (wave - 0.7) * 8.333);
+  } else if (wave < 0.92) {
+      finalColor = mix(uC6, uC7, (wave - 0.82) * 10.0);
+  } else {
+      finalColor = mix(uC7, uC8, (wave - 0.92) * 12.5);
+  }
+
+  finalColor *= uBrightness;
+
+  float alpha = smoothstep(0.01, 1.0, pow(wave, 2.5 * uContrast)) * uOpacity;
+  gl_FragColor = vec4(finalColor, alpha);
+}`;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+      const geometry = new THREE.PlaneGeometry(2, 2);
+
+      // Exact frail.lol palette for Base: #000000, Glow: #ffffff, Highlight: #000000
+      const colors = [
+        "#020202", "#010101", "#000000", "#808080", 
+        "#ffffff", "#808080", "#000000", "#333333"
+      ];
+
+      const material = new THREE.ShaderMaterial({
+        vertexShader: vertShader,
+        fragmentShader: fragShader,
+        transparent: true,
+        uniforms: {
+          uBrightness: { value: 1.35 },
+          uC1: { value: new THREE.Color(colors[0]) },
+          uC2: { value: new THREE.Color(colors[1]) },
+          uC3: { value: new THREE.Color(colors[2]) },
+          uC4: { value: new THREE.Color(colors[3]) },
+          uC5: { value: new THREE.Color(colors[4]) },
+          uC6: { value: new THREE.Color(colors[5]) },
+          uC7: { value: new THREE.Color(colors[6]) },
+          uC8: { value: new THREE.Color(colors[7]) },
+          uComplexity: { value: 1.0 },
+          uContrast: { value: 1.05 },
+          uCurve: { value: 1.0 },
+          uDistortion: { value: 1.0 },
+          uFrequency: { value: 1.25 },
+          uOffsetX: { value: 0.0 },
+          uOffsetY: { value: 0.0 },
+          uOpacity: { value: 1.0 },
+          uResolution: { value: new THREE.Vector2(window.innerWidth, window.innerHeight) },
+          uRotation: { value: 0.0 },
+          uScale: { value: 2.2 },
+          uSpeed: { value: 1.0 },
+          uTime: { value: 0.0 }
+        }
+      });
+
+      const mesh = new THREE.Mesh(geometry, material);
+      scene.add(mesh);
+
+      const renderer = new THREE.WebGLRenderer({
+        alpha: true,
+        antialias: true,
+        powerPreference: "high-performance"
+      });
+      renderer.setClearColor(0x000000, 1);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      container.appendChild(renderer.domElement);
+
+      function onResize() {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        renderer.setSize(w, h);
+        material.uniforms.uResolution.value.set(w, h);
+      }
+      window.addEventListener('resize', onResize);
+
+      // Scroll-driven wave rotation & continuous downward liquid flow
+      let targetRotation = 0;
+      let currentRotation = 0;
+      let targetDistortion = 1.0;
+      let currentDistortion = 1.0;
+      let targetOffsetX = 0;
+      let targetOffsetY = 0;
+      let currentOffsetX = 0;
+      let currentOffsetY = 0;
+      let mouseOffsetX = 0;
+      let mouseOffsetY = 0;
+      let scrollOffsetY = 0;
+      let scrollRotation = 0;
+      let scrollDistortion = 1.0;
+
+      window.addEventListener('pointermove', (e) => {
+        const normX = (e.clientX / window.innerWidth) - 0.5;
+        const normY = (e.clientY / window.innerHeight) - 0.5;
+        mouseOffsetX = normX * 0.35;
+        mouseOffsetY = normY * 0.35;
+      });
+
+      window.addEventListener('scroll', () => {
+        const nav = document.getElementById('nav');
+        const ceilingLine = document.getElementById('top-ceiling-line');
+        if (window.scrollY > 20) {
+          if (nav) nav.classList.add('scrolled');
+          if (ceilingLine) ceilingLine.classList.add('scrolled');
+        } else {
+          if (nav) nav.classList.remove('scrolled');
+          if (ceilingLine) ceilingLine.classList.remove('scrolled');
+        }
+
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = maxScroll > 0 ? window.scrollY / maxScroll : 0;
+        scrollRotation = progress * 0.35;
+        scrollDistortion = 1.0 + progress * 0.25;
+        scrollOffsetY = progress * 0.65;
+      });
+
+      const clock = new THREE.Clock();
+      function animate() {
+        material.uniforms.uTime.value = clock.getElapsedTime() * 1.15;
+
+        // Smooth mouse parallax & scroll flow for silk background
+        targetRotation = scrollRotation;
+        targetDistortion = scrollDistortion;
+        targetOffsetX = mouseOffsetX;
+        targetOffsetY = mouseOffsetY + scrollOffsetY;
+
+        currentRotation += (targetRotation - currentRotation) * 0.05;
+        currentDistortion += (targetDistortion - currentDistortion) * 0.05;
+        currentOffsetX += (targetOffsetX - currentOffsetX) * 0.035;
+        currentOffsetY += (targetOffsetY - currentOffsetY) * 0.035;
+
+        material.uniforms.uRotation.value = currentRotation;
+        material.uniforms.uDistortion.value = currentDistortion;
+        material.uniforms.uOffsetX.value = currentOffsetX;
+        material.uniforms.uOffsetY.value = currentOffsetY;
+
+        renderer.render(scene, camera);
+        requestAnimationFrame(animate);
+      }
+      animate();
+
+      // Interactive 3D Parallax Tilt for Discord Profile Scene (From Kaii Web & ezz_Menutool)
+      const scene3D = document.getElementById('profile-3d-scene');
+      if (scene3D) {
+        scene3D.addEventListener('mousemove', (e) => {
+          const rect = scene3D.getBoundingClientRect();
+          const x = e.clientX - rect.left - rect.width / 2;
+          const y = e.clientY - rect.top - rect.height / 2;
+          const rotX = -(y / (rect.height / 2)) * 12;
+          const rotY = (x / (rect.width / 2)) * 14;
+          scene3D.style.transform = `perspective(1000px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+        });
+
+        scene3D.addEventListener('mouseleave', () => {
+          scene3D.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)';
+        });
+
+        const discordCard = scene3D.querySelector('.discord-profile-card');
+        if (discordCard) {
+          discordCard.addEventListener('mouseenter', () => {
+            discordCard.classList.add('is-hovered');
+          });
+          discordCard.addEventListener('mouseleave', () => {
+            discordCard.classList.remove('is-hovered');
+          });
+        }
+      }
+
+      // Smooth fade-in
+      setTimeout(() => {
+        container.classList.add('loaded');
+      }, 200);
+    });
+  </script>
+
+  <script>
+    // =========================================================================
+    // Independent Global Navbar Scroll Transition (Docked Ceiling <-> Floating Pill)
+    // =========================================================================
+    (function initNavScroll() {
+      function checkNav() {
+        const nav = document.getElementById('nav');
+        const ceilingLine = document.getElementById('top-ceiling-line');
+        const scrollY = window.pageYOffset || document.documentElement.scrollTop || window.scrollY || 0;
+        if (scrollY > 15) {
+          if (nav) nav.classList.add('scrolled');
+          if (ceilingLine) ceilingLine.classList.add('scrolled');
+        } else {
+          if (nav) nav.classList.remove('scrolled');
+          if (ceilingLine) ceilingLine.classList.remove('scrolled');
+        }
+      }
+      window.addEventListener('scroll', checkNav, { passive: true });
+      window.addEventListener('resize', checkNav);
+      document.addEventListener('DOMContentLoaded', checkNav);
+      checkNav();
+    })();
+  </script>
+
+  <script>
+    // =========================================================================
+    // Initial Spider Web Loading (dissing.lol/phan Entrance Style with Silk Drop)
+    // =========================================================================
+    (function initSpiderEntrance() {
+      const loader = document.getElementById('page-loader-screen');
+      const spiderWrap = document.getElementById('spider-actor-wrap');
+      const silkLine = document.getElementById('spider-silk-line');
+      const silkSvg = document.getElementById('spider-silk-canvas');
+      const mainApp = document.getElementById('main-portfolio-wrapper');
+      if (!loader) return;
+
+      if (true) {
+        loader.style.display = 'none';
+        loader.style.pointerEvents = 'none';
+        if (mainApp) mainApp.classList.add('revealed');
+        document.body.classList.add('portfolio-entered');
+        return;
+      }
+
+      let completed = false;
+
+      // Connect silk thread from window ceiling (y=0) all the way down to spider top body
+      function syncSilkToSpider() {
+        if (!spiderWrap || !silkLine || !silkSvg) return;
+        const rect = spiderWrap.getBoundingClientRect();
+        const spiderX = Math.round(rect.left + rect.width / 2);
+        const spiderY = Math.round(rect.top + 32);
+
+        silkLine.setAttribute('x1', spiderX);
+        silkLine.setAttribute('y1', 0);
+        silkLine.setAttribute('x2', spiderX);
+        silkLine.setAttribute('y2', spiderY);
+
+        silkLine.style.strokeDasharray = spiderY;
+        if (!completed) {
+          silkLine.style.strokeDashoffset = spiderY; // hidden initially
+        }
+      }
+
+      window.addEventListener('resize', syncSilkToSpider);
+      setTimeout(syncSilkToSpider, 50);
+
+      function animateCurtainSplit(onComplete) {
+        const pathTop = document.getElementById('curtain-path-top');
+        const pathBot = document.getElementById('curtain-path-bottom');
+        const strokeTop = document.getElementById('curtain-stroke-top');
+        const strokeBot = document.getElementById('curtain-stroke-bottom');
+        const backdrop = document.getElementById('loader-radial-backdrop');
+
+        if (!pathTop || !pathBot) {
+          if (onComplete) onComplete();
+          return;
+        }
+
+        const duration = 850;
+        const startTime = performance.now();
+
+        function frame(now) {
+          const elapsed = now - startTime;
+          const raw = Math.min(elapsed / duration, 1);
+          // Easing: cubic bezier smooth arch
+          const ease = raw < 0.5 
+            ? 4 * raw * raw * raw 
+            : 1 - Math.pow(-2 * raw + 2, 3) / 2;
+
+          // Arched slit: center arches apart faster than corners, creating the signature curved organic eye/slit
+          const topCenterY = 50 - 75 * ease;
+          const topEdgeY = 50 - 54 * ease;
+
+          const botCenterY = 50 + 75 * ease;
+          const botEdgeY = 50 + 54 * ease;
+
+          // Top Curtain Path (from ceiling to curved boundary)
+          pathTop.setAttribute('d', `M 0 0 L 100 0 L 100 ${topEdgeY.toFixed(2)} Q 50 ${topCenterY.toFixed(2)} 0 ${topEdgeY.toFixed(2)} Z`);
+
+          // Bottom Curtain Path
+          pathBot.setAttribute('d', `M 0 ${botEdgeY.toFixed(2)} Q 50 ${botCenterY.toFixed(2)} 100 ${botEdgeY.toFixed(2)} L 100 100 L 0 100 Z`);
+
+          // Glowing Top Boundary Stroke
+          if (strokeTop) {
+            strokeTop.setAttribute('d', `M 0 ${topEdgeY.toFixed(2)} Q 50 ${topCenterY.toFixed(2)} 100 ${topEdgeY.toFixed(2)}`);
+            strokeTop.style.opacity = Math.max(0, 1 - raw * 1.1).toFixed(2);
+          }
+
+          // Glowing Bottom Boundary Stroke
+          if (strokeBot) {
+            strokeBot.setAttribute('d', `M 0 ${botEdgeY.toFixed(2)} Q 50 ${botCenterY.toFixed(2)} 100 ${botEdgeY.toFixed(2)}`);
+            strokeBot.style.opacity = Math.max(0, 0.7 - raw * 0.8).toFixed(2);
+          }
+
+          if (backdrop) {
+            backdrop.style.opacity = Math.max(0, 1 - raw * 1.2).toFixed(2);
+          }
+
+          if (raw < 1) {
+            requestAnimationFrame(frame);
+          } else {
+            if (onComplete) onComplete();
+          }
+        }
+
+        requestAnimationFrame(frame);
+      }
+
+      function triggerOpening() {
+        if (completed) return;
+        completed = true;
+
+        document.body.classList.add('portfolio-entered');
+
+        if (window.startBackgroundMusic) {
+          window.startBackgroundMusic();
+        }
+
+        syncSilkToSpider();
+
+        // 1. SỢI TƠ BẮN XUỐNG TỪ TRẦN NHÀ TỚI CON NHỆN (Silk drops down on click)
+        if (silkSvg && silkLine) {
+          silkSvg.style.opacity = '1';
+          silkLine.style.strokeDashoffset = '0';
+        }
+
+        // 2. Con nhện giật tơ / gồng mình (recoil anticipation at 200ms)
+        setTimeout(() => {
+          if (spiderWrap) spiderWrap.classList.add('spider-recoil');
+        }, 200);
+
+        // 3. CON NHỆN ĐU VỌT LÊN TRẦN NHÀ THEO SỢI TƠ (Spider climbs/zips up along silk at 350ms)
+        setTimeout(() => {
+          if (spiderWrap) {
+            spiderWrap.classList.remove('spider-recoil');
+            spiderWrap.classList.add('spider-zipped-up');
+          }
+          if (silkSvg) {
+            silkSvg.style.transition = 'transform 0.65s cubic-bezier(0.4, 0, 0.1, 1), opacity 0.4s 0.25s';
+            silkSvg.style.transform = 'translateY(-120vh)';
+          }
+        }, 350);
+
+        // 4. RỒI MỚI CÓ VẠCH NGANG XUẤT HIỆN VÀ TẼ RA (Curved SVG morph split at 480ms)
+        setTimeout(() => {
+          if (loader) loader.style.background = 'transparent';
+          // Reveal main content smoothly
+          if (mainApp) mainApp.classList.add('revealed');
+
+          const strokeTop = document.getElementById('curtain-stroke-top');
+          const strokeBot = document.getElementById('curtain-stroke-bottom');
+          if (strokeTop) {
+            strokeTop.setAttribute('d', 'M 0 50 Q 50 50 100 50');
+            strokeTop.style.opacity = '1';
+          }
+          if (strokeBot) {
+            strokeBot.setAttribute('d', 'M 0 50 Q 50 50 100 50');
+            strokeBot.style.opacity = '0.7';
+          }
+
+          animateCurtainSplit(() => {
+            if (loader) {
+              loader.style.transition = 'opacity 0.4s ease';
+              loader.style.opacity = '0';
+              setTimeout(() => {
+                loader.style.display = 'none';
+                loader.style.pointerEvents = 'none';
+              }, 400);
+            }
+          });
+        }, 480);
+      }
+
+      // Click anywhere or on spider to enter
+      loader.addEventListener('click', triggerOpening);
+      if (spiderWrap) spiderWrap.addEventListener('click', (e) => { e.stopPropagation(); triggerOpening(); });
+      document.addEventListener('keydown', (e) => {
+        if (!completed && (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape')) {
+          triggerOpening();
+        }
+      });
+    })();
+  </script>
+
+  <script>
+    // =========================================================================
+    // Music Player & Synced Lyrics Engine (ezz_Menutool Volume + dissing.lol Lyrics)
+    // =========================================================================
+    (function initMusicPlayer() {
+      const audio = document.getElementById('bg-audio');
+      const playerBar = document.getElementById('music-player-bar');
+      const volumeBtn = document.getElementById('volume-icon-btn');
+      const volumeIcon = document.getElementById('volume-icon');
+      const volumeSlider = document.getElementById('volume-slider');
+      const lyricsText = document.getElementById('music-lyrics-text');
+
+      if (!audio) return;
+
+      const HIGH_VOLUME_SVG = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path>`;
+      const MUTED_VOLUME_SVG = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"></path>`;
+
+      let previousVolume = 0.35;
+      audio.volume = previousVolume;
+
+      window.startBackgroundMusic = function() {
+        if (playerBar) playerBar.classList.add('active');
+        audio.play().catch(err => {
+          console.log("Audio waiting for user gesture:", err);
+        });
+      };
+
+      // Mute / Unmute Toggle (from ezz_Menutool)
+      if (volumeBtn && volumeIcon) {
+        volumeBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (audio.muted || audio.volume === 0) {
+            audio.muted = false;
+            audio.volume = previousVolume > 0 ? previousVolume : 0.35;
+            if (volumeSlider) volumeSlider.value = audio.volume;
+            volumeIcon.innerHTML = HIGH_VOLUME_SVG;
+          } else {
+            previousVolume = audio.volume;
+            audio.muted = true;
+            if (volumeSlider) volumeSlider.value = 0;
+            volumeIcon.innerHTML = MUTED_VOLUME_SVG;
+          }
+        });
+      }
+
+      // Volume Slider Drag / Input (from ezz_Menutool)
+      if (volumeSlider) {
+        volumeSlider.addEventListener('input', (e) => {
+          e.stopPropagation();
+          const val = parseFloat(volumeSlider.value);
+          audio.volume = val;
+          audio.muted = (val === 0);
+          if (val === 0) {
+            if (volumeIcon) volumeIcon.innerHTML = MUTED_VOLUME_SVG;
+          } else {
+            previousVolume = val;
+            if (volumeIcon) volumeIcon.innerHTML = HIGH_VOLUME_SVG;
+          }
+        });
+      }
+
+      // Synced Lyrics Karaoke updater (dissing.lol / frail.lol Parity)
+      let currentLyricIndex = -1;
+      audio.addEventListener('timeupdate', () => {
+        if (!lyricsText || !window.LYRICS_DATA || window.LYRICS_DATA.length === 0) return;
+        const curTime = audio.currentTime;
+        let index = -1;
+        for (let i = 0; i < window.LYRICS_DATA.length; i++) {
+          if (curTime >= window.LYRICS_DATA[i].t) {
+            index = i;
+          } else {
+            break;
+          }
+        }
+        if (index !== -1 && index !== currentLyricIndex) {
+          currentLyricIndex = index;
+          const text = window.LYRICS_DATA[index].text;
+          lyricsText.style.opacity = '0';
+          lyricsText.style.transform = 'translateY(3px)';
+          setTimeout(() => {
+            lyricsText.textContent = text;
+            lyricsText.style.opacity = '1';
+            lyricsText.style.transform = 'translateY(0)';
+          }, 120);
+        }
+      });
+
+      // Auto start if user clicked anywhere or opened with skipLoader
+      if (true) {
+        const startOnGesture = () => {
+          window.startBackgroundMusic();
+          document.removeEventListener('click', startOnGesture);
+          document.removeEventListener('keydown', startOnGesture);
+        };
+        document.addEventListener('click', startOnGesture);
+        document.addEventListener('keydown', startOnGesture);
+      }
+    })();
+  </script>
+
+  <!-- Custom Cursor & 20-Layer Physics Ribbon Trail (quynhanh.top) -->
+  <script>
+    (function initCustomCursorAndRibbon() {
+      // 1. Custom Pointer Tracking & Interactive Hover States
+      const cursorPointer = document.getElementById('custom-cursor-pointer');
+      let mouseX = null;
+      let mouseY = null;
+      let lastClientX = null;
+      let lastClientY = null;
+      let isMoving = false;
+      let moveTimeout = null;
+
+      function isEntered() {
+        return document.body.classList.contains('portfolio-entered');
+      }
+
+      if (cursorPointer) {
+        window.addEventListener('pointermove', (e) => {
+          if (!isEntered()) return;
+          cursorPointer.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
+        }, { passive: true });
+
+        document.addEventListener('mouseover', (e) => {
+          if (!isEntered()) return;
+          if (e.target.closest('a, button, input, textarea, select, [role="button"], .project-tilt-card, .clickable, .glass-card, .nav-item, #results-theme')) {
+            document.body.classList.add('cursor-hover');
+          }
+        }, { passive: true });
+
+        document.addEventListener('mouseout', (e) => {
+          if (!isEntered()) return;
+          if (e.target.closest('a, button, input, textarea, select, [role="button"], .project-tilt-card, .clickable, .glass-card, .nav-item, #results-theme')) {
+            document.body.classList.remove('cursor-hover');
+          }
+        }, { passive: true });
+
+        document.addEventListener('mousedown', () => {
+          if (isEntered()) document.body.classList.add('cursor-active');
+        });
+        document.addEventListener('mouseup', () => {
+          if (isEntered()) document.body.classList.remove('cursor-active');
+        });
+      }
+
+      // 2. 20-Layer Physics Ribbon Trail (quynhanh.top)
+      const canvas = document.getElementById('fx-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      let width = window.innerWidth;
+      let height = window.innerHeight;
+
+      function resize() {
+        const dpr = window.devicePixelRatio || 1;
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.scale(dpr, dpr);
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      let fade = 0;
+      let firstMove = true;
+      let isAnimRunning = false;
+
+      function startAnim() {
+        if (!isEntered()) return;
+        if (!isAnimRunning) {
+          isAnimRunning = true;
+          requestAnimationFrame(render);
+        }
+      }
+
+      function onMouseMove(e) {
+        if (!isEntered()) return;
+        if (e.clientX === lastClientX && e.clientY === lastClientY) return;
+        lastClientX = e.clientX;
+        lastClientY = e.clientY;
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        isMoving = true;
+        clearTimeout(moveTimeout);
+        moveTimeout = setTimeout(() => {
+          isMoving = false;
+        }, 800);
+        startAnim();
+      }
+
+      document.addEventListener('click', (e) => {
+        if (isEntered()) {
+          mouseX = e.clientX;
+          mouseY = e.clientY;
+          if (cursorPointer) {
+            cursorPointer.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
+          }
+          startAnim();
+        }
+      });
+
+      window.addEventListener('mousemove', onMouseMove, { passive: true, capture: true });
+      window.addEventListener('touchmove', (e) => {
+        if (e.touches && e.touches.length > 0) {
+          onMouseMove({
+            clientX: e.touches[0].clientX,
+            clientY: e.touches[0].clientY
+          });
+        }
+      }, { passive: true, capture: true });
+
+      const config = {
+        friction: 0.5,
+        trails: 20,
+        size: 50,
+        dampening: 0.2,
+        tension: 0.98
+      };
+
+      const cursor = {
+        x: width / 2,
+        y: height / 2
+      };
+
+      class Node {
+        constructor() {
+          this.x = cursor.x;
+          this.y = cursor.y;
+          this.vx = 0;
+          this.vy = 0;
+        }
+      }
+
+      class Trail {
+        constructor(springOffset) {
+          this.spring = springOffset + (Math.random() * 0.1 - 0.02);
+          this.friction = config.friction + (Math.random() * 0.01 - 0.002);
+          this.nodes = Array.from({ length: config.size }, () => new Node());
+        }
+
+        update() {
+          let spring = this.spring;
+          let node = this.nodes[0];
+          node.vx += (cursor.x - node.x) * spring;
+          node.vy += (cursor.y - node.y) * spring;
+
+          for (let i = 0; i < this.nodes.length; i++) {
+            node = this.nodes[i];
+            if (i > 0) {
+              const prev = this.nodes[i - 1];
+              node.vx += (prev.x - node.x) * spring;
+              node.vy += (prev.y - node.y) * spring;
+              node.vx += prev.vx * config.dampening;
+              node.vy += prev.vy * config.dampening;
+            }
+            node.vx *= this.friction;
+            node.vy *= this.friction;
+            node.x += node.vx;
+            node.y += node.vy;
+            spring *= config.tension;
+          }
+        }
+
+        draw() {
+          let currX = this.nodes[0].x;
+          let currY = this.nodes[0].y;
+          let midX, midY, i;
+
+          ctx.beginPath();
+          ctx.moveTo(currX, currY);
+
+          for (i = 1; i < this.nodes.length - 2; i++) {
+            const curr = this.nodes[i];
+            const next = this.nodes[i + 1];
+            midX = 0.5 * (curr.x + next.x);
+            midY = 0.5 * (curr.y + next.y);
+            ctx.quadraticCurveTo(curr.x, curr.y, midX, midY);
+          }
+
+          const penultimate = this.nodes[i];
+          const ultimate = this.nodes[i + 1];
+          ctx.quadraticCurveTo(penultimate.x, penultimate.y, ultimate.x, ultimate.y);
+          ctx.stroke();
+          ctx.closePath();
+        }
+      }
+
+      const trails = Array.from({ length: config.trails }, (_, index) => {
+        return new Trail(0.45 + (index / config.trails) * 0.025);
+      });
+
+      function render() {
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.clearRect(0, 0, width, height);
+
+        fade += ((isMoving && mouseX !== null ? 1 : 0) - fade) * (isMoving ? 0.15 : 0.08);
+
+        if (fade > 0.005 && mouseX !== null) {
+          if (firstMove) {
+            for (const trail of trails) {
+              for (const node of trail.nodes) {
+                node.x = mouseX;
+                node.y = mouseY;
+              }
+            }
+            firstMove = false;
+          }
+
+          cursor.x = mouseX;
+          cursor.y = mouseY;
+
+          ctx.globalCompositeOperation = 'lighter';
+          ctx.strokeStyle = `rgba(139, 92, 246, ${0.42 * fade})`;
+          ctx.shadowColor = '#8b5cf6';
+          ctx.shadowBlur = 10;
+          ctx.lineWidth = 1.5;
+
+          for (const trail of trails) {
+            trail.update();
+            trail.draw();
+          }
+          requestAnimationFrame(render);
+        } else {
+          isAnimRunning = false;
+        }
+      }
+    })();
+  </script>
+
+  <!-- 3D INTERACTIVE CARDS CASCADE CONTROLLER -->
+  <script>
+    (function init3DCardsCascade() {
+      const deckViewport = document.getElementById('cascade-deck-viewport');
+      const cardsStack = document.getElementById('cascade-cards-stack');
+      const cards = Array.from(document.querySelectorAll('.cascade-card'));
+      const prevBtn = document.getElementById('cascade-prev-btn');
+      const nextBtn = document.getElementById('cascade-next-btn');
+      const counterPill = document.getElementById('cascade-counter-pill');
+      const railNum = document.getElementById('cascade-rail-num');
+      const railPip = document.getElementById('cascade-rail-pip');
+      const railLabel = document.getElementById('cascade-rail-label');
+      const railStops = document.querySelectorAll('.cascade-rail-stop');
+
+      if (cards.length > 0) {
+        let activeIdx = 0;
+        const totalCards = cards.length;
+        let isTransitioning = false;
+
+        function updateDeck(direction = 0) {
+          cards.forEach((card, i) => {
+            const offset = (i - activeIdx + totalCards) % totalCards;
+            card.classList.remove('is-active');
+
+            if (offset === 0) {
+              card.classList.add('is-active');
+              card.style.transform = 'translate3d(0, 0, 0) rotateX(0deg) scale(1)';
+              card.style.zIndex = '10';
+              card.style.opacity = '1';
+              card.style.filter = 'none';
+              card.style.pointerEvents = 'auto';
+
+              // Update rail label
+              const label = card.getAttribute('data-label') || `PROJECT 0${i + 1}`;
+              if (railLabel) railLabel.textContent = label;
+            } else if (offset === 1) {
+              card.style.transform = 'translate3d(0, 75px, -70px) rotateX(12deg) scale(0.92)';
+              card.style.zIndex = '9';
+              card.style.opacity = '0.85';
+              card.style.filter = 'brightness(0.7)';
+              card.style.pointerEvents = 'auto';
+            } else if (offset === 2) {
+              card.style.transform = 'translate3d(0, 150px, -140px) rotateX(20deg) scale(0.84)';
+              card.style.zIndex = '8';
+              card.style.opacity = '0.6';
+              card.style.filter = 'brightness(0.5)';
+              card.style.pointerEvents = 'auto';
+            } else {
+              card.style.transform = 'translate3d(0, 220px, -200px) rotateX(26deg) scale(0.76)';
+              card.style.zIndex = '7';
+              card.style.opacity = '0.35';
+              card.style.filter = 'brightness(0.35)';
+              card.style.pointerEvents = 'auto';
+            }
+          });
+
+          // Update Counter
+          const currentDisplay = String(activeIdx + 1).padStart(2, '0');
+          const totalDisplay = String(totalCards).padStart(2, '0');
+          if (counterPill) counterPill.textContent = `${currentDisplay} / ${totalDisplay}`;
+          if (railNum) {
+            railNum.style.transform = 'scale(0.8)';
+            setTimeout(() => {
+              railNum.textContent = currentDisplay;
+              railNum.style.transform = 'scale(1)';
+            }, 120);
+          }
+
+          // Update Rail Pip
+          if (railPip) {
+            const percent = totalCards > 1 ? (activeIdx / (totalCards - 1)) * 100 : 0;
+            railPip.style.top = `${percent}%`;
+          }
+        }
+
+        function cycleNext() {
+          if (isTransitioning) return;
+          isTransitioning = true;
+          const currentCard = cards[activeIdx];
+          // 3D Cascade drop into void
+          currentCard.style.transform = 'translate3d(0, 290px, 40px) rotateX(-40deg) scale(1.05)';
+          currentCard.style.opacity = '0';
+          setTimeout(() => {
+            activeIdx = (activeIdx + 1) % totalCards;
+            updateDeck(1);
+            setTimeout(() => { isTransitioning = false; }, 320);
+          }, 220);
+        }
+
+        function cyclePrev() {
+          if (isTransitioning) return;
+          isTransitioning = true;
+          activeIdx = (activeIdx - 1 + totalCards) % totalCards;
+          updateDeck(-1);
+          setTimeout(() => { isTransitioning = false; }, 360);
+        }
+
+        if (nextBtn) nextBtn.addEventListener('click', cycleNext);
+        if (prevBtn) prevBtn.addEventListener('click', cyclePrev);
+
+        // Click on background card jumps to it, active card clicks link
+        cards.forEach((card, idx) => {
+          card.addEventListener('click', (e) => {
+            if (idx !== activeIdx) {
+              e.stopPropagation();
+              activeIdx = idx;
+              updateDeck();
+            } else {
+              // Active card click visits link or scrolls
+              const link = card.getAttribute('data-link');
+              if (link === '#top') {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              } else if (link) {
+                window.open(link, '_blank');
+              }
+            }
+          });
+
+          // 3D Interactive Mouse Tilt on Front Card
+          card.addEventListener('mousemove', (e) => {
+            if (!card.classList.contains('is-active')) return;
+            const rect = card.getBoundingClientRect();
+            const x = (e.clientX - rect.left) / rect.width - 0.5;
+            const y = (e.clientY - rect.top) / rect.height - 0.5;
+            const rotateY = x * 16;
+            const rotateX = -y * 16;
+            card.style.transform = `translate3d(0, 0, 30px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+
+            const shine = card.querySelector('.cascade-card-shine');
+            if (shine) {
+              const shineX = ((e.clientX - rect.left) / rect.width) * 100;
+              const shineY = ((e.clientY - rect.top) / rect.height) * 100;
+              shine.style.background = `radial-gradient(circle at ${shineX}% ${shineY}%, rgba(255,255,255,0.18), transparent 60%)`;
+            }
+          });
+
+          card.addEventListener('mouseleave', () => {
+            if (card.classList.contains('is-active')) {
+              card.style.transform = 'translate3d(0, 0, 0) rotateX(0deg) scale(1)';
+              const shine = card.querySelector('.cascade-card-shine');
+              if (shine) {
+                shine.style.background = 'radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.12), transparent 70%)';
+              }
+            }
+          });
+        });
+
+        // Rail stop clicks
+        railStops.forEach(stop => {
+          stop.addEventListener('click', () => {
+            const targetIdx = parseInt(stop.getAttribute('data-idx'), 10);
+            if (!isNaN(targetIdx) && targetIdx !== activeIdx) {
+              activeIdx = targetIdx;
+              updateDeck();
+            }
+          });
+        });
+
+        // Wheel gesture on deck: "scroll để nhìn card là scroll ở trong cái card chứ"
+        if (deckViewport) {
+          let wheelCooldown = false;
+          deckViewport.addEventListener('wheel', (e) => {
+            if (Math.abs(e.deltaY) < 15) return;
+
+            if (e.deltaY > 0) {
+              // Scrolling down inside the card
+              if (activeIdx < totalCards - 1) {
+                e.preventDefault();
+                if (!wheelCooldown && !isTransitioning) {
+                  wheelCooldown = true;
+                  cycleNext();
+                  setTimeout(() => { wheelCooldown = false; }, 360);
+                }
+              }
+              // If already on the last card, default scroll continues page downwards
+            } else if (e.deltaY < 0) {
+              // Scrolling up inside the card
+              if (activeIdx > 0) {
+                e.preventDefault();
+                if (!wheelCooldown && !isTransitioning) {
+                  wheelCooldown = true;
+                  cyclePrev();
+                  setTimeout(() => { wheelCooldown = false; }, 360);
+                }
+              }
+              // If already on the first card, default scroll continues page upwards
+            }
+          }, { passive: false });
+        }
+
+        // Initialize deck
+        updateDeck();
+      }
+    })();
+  </script>
+</body>
+</html>

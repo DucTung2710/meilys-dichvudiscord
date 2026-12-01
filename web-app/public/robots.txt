@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+Disallow: /auth/
+Disallow: /register/
+Disallow: /dashboard
+Disallow: /select
+Disallow: /admin
+Disallow: /presence/
+Disallow: /voice/
+Disallow: /responsive/
+Disallow: /miscellaneous/
+Disallow: /assets
+
+Sitemap: https://dichvudiscord.xyz/sitemap.xml

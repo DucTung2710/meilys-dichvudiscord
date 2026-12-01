@@ -1,0 +1,350 @@
+@font-face { font-family: "Be Vietnam Pro"; src: url("/font-be-vietnam-pro-400.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Be Vietnam Pro"; src: url("/font-be-vietnam-pro-500.ttf") format("truetype"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Be Vietnam Pro"; src: url("/font-be-vietnam-pro-600.ttf") format("truetype"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Be Vietnam Pro"; src: url("/font-be-vietnam-pro-700.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: var(--fs-14);
+}
+
+h1, h2, h3, p, dl, dd, figure, pre { margin: 0; }
+
+h1 {
+  font-size: clamp(1.35rem, 2vw, 1.625rem);
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: -0.03em;
+  margin-bottom: var(--s-5);
+}
+
+h2 {
+  font-size: var(--fs-16);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.018em;
+}
+
+h3 {
+  font-size: var(--fs-14);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+code, pre, textarea[id$="Output"], #output {
+  font-family: var(--mono);
+  font-size: var(--fs-12);
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* ---------- Tactile Form Controls ---------- */
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+
+input, select, textarea {
+  min-width: 0;
+  max-width: 100%;
+}
+
+label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  min-width: 0;
+  color: var(--ink-2);
+  font-size: var(--fs-13);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]),
+select,
+textarea {
+  width: 100%;
+  min-height: 38px;
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--inset);
+  color: var(--ink);
+  font-size: var(--fs-14);
+  font-weight: 400;
+  line-height: 1.4;
+  transition: border-color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]),
+select:not([multiple]) {
+  height: 38px;
+}
+
+input[type="datetime-local"],
+input[type="date"],
+input[type="time"] {
+  padding-right: 10px;
+  overflow: hidden;
+}
+
+input[type="datetime-local"]::-webkit-datetime-edit,
+input[type="date"]::-webkit-datetime-edit,
+input[type="time"]::-webkit-datetime-edit {
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+input[type="datetime-local"]::-webkit-calendar-picker-indicator,
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator {
+  flex: none;
+  margin-left: 4px;
+  cursor: pointer;
+  opacity: 0.75;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--ink-3);
+}
+
+textarea {
+  min-height: 96px;
+  padding-block: 10px;
+  resize: vertical;
+  line-height: 1.55;
+}
+
+select {
+  appearance: none;
+  padding-right: 34px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238a8a98' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 11px center;
+}
+
+input[readonly] {
+  color: var(--ink-2);
+  background: transparent;
+}
+
+input:hover:not(:disabled):not([readonly]),
+select:hover:not(:disabled),
+textarea:hover:not(:disabled) {
+  border-color: var(--line-strong);
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: none;
+  border-color: var(--ink-2);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Buttons ---------- */
+button,
+.login,
+.home-renew {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  min-height: 38px;
+  padding: 0 15px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--raised);
+  color: var(--ink);
+  font-size: var(--fs-13);
+  font-weight: 500;
+  line-height: 1.35;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  text-decoration: none;
+  transition: background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), transform 120ms var(--ease);
+}
+
+button:active:not(:disabled),
+.login:active {
+  transform: scale(0.985);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  button:hover:not(:disabled),
+  .login:hover {
+    background: var(--hover);
+    border-color: var(--line-strong);
+  }
+}
+
+button:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled {
+  opacity: 0.44;
+  cursor: not-allowed;
+}
+
+/* Primary Action Button */
+.save-control,
+.login,
+.plan-buy,
+#depositCreateBtn,
+#cardSubmitBtn,
+#saveJson,
+#saveImageConfig,
+#saveImageLink,
+#questEnable,
+#badgeRunPlaytime,
+#badgeRunVariety {
+  border-color: transparent;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.35) inset;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .save-control:hover:not(:disabled),
+  .login:hover,
+  .plan-buy:hover:not(:disabled),
+  #depositCreateBtn:hover:not(:disabled),
+  #cardSubmitBtn:hover:not(:disabled),
+  #saveJson:hover:not(:disabled),
+  #saveImageConfig:hover:not(:disabled),
+  #saveImageLink:hover:not(:disabled),
+  #questEnable:hover:not(:disabled),
+  #badgeRunPlaytime:hover:not(:disabled),
+  #badgeRunVariety:hover:not(:disabled) {
+    background: var(--accent-hover);
+    border-color: transparent;
+  }
+}
+
+/* Destructive Controls */
+#deleteScene,
+#confirmTokenUnbind,
+#mentionDeleteSelected,
+#mentionDeleteAll,
+.media-gallery-delete,
+#badgeStop {
+  color: var(--err);
+  border-color: var(--err-line);
+  background: var(--err-soft);
+}
+
+:root[data-theme="light"] :is(.save-control, .login, .plan-buy, #depositCreateBtn, #cardSubmitBtn, #saveJson, #saveImageConfig, #saveImageLink, #questEnable, #badgeRunPlaytime, #badgeRunVariety) {
+  box-shadow: 0 1px 2px rgba(9, 9, 11, 0.12);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #deleteScene:hover:not(:disabled),
+  #confirmTokenUnbind:hover:not(:disabled),
+  #mentionDeleteSelected:hover:not(:disabled),
+  #mentionDeleteAll:hover:not(:disabled),
+  .media-gallery-delete:hover:not(:disabled),
+  #badgeStop:hover:not(:disabled) {
+    border-color: var(--err);
+    background: rgba(248, 113, 113, 0.2);
+  }
+}
+
+input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+/* ---------- Modal Dialogs ---------- */
+dialog {
+  width: min(460px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: var(--s-6);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-pop);
+  overflow: auto;
+}
+
+dialog:not([open]) { display: none; }
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.68);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.dialog-close {
+  float: right;
+  width: 32px;
+  min-height: 32px;
+  height: 32px;
+  padding: 0;
+  border-color: var(--line);
+  border-radius: var(--r-pill);
+  background: var(--raised);
+  color: var(--ink-2);
+  font-size: 18px;
+  line-height: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open] { animation: dialog-in var(--t-fast) var(--ease); }
+  @keyframes dialog-in {
+    from { opacity: 0; transform: translateY(6px) scale(0.985); }
+  }
+}
+
+/* Subtle Custom Scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgba(140, 140, 156, 0.22);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(140, 140, 156, 0.38);
+}
