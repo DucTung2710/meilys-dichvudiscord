@@ -95,6 +95,7 @@ let terminating = false
 let syncTimer: ReturnType<typeof setTimeout>|undefined
 let expiryTimer: ReturnType<typeof setTimeout>|undefined
 let tokenHealthTimer: ReturnType<typeof setInterval>|undefined
+let pollTimer: ReturnType<typeof setInterval>|undefined
 let nextExpiryAt = Infinity
 let startupTokenNotice = true
 const watchers: FSWatcher[] = []
@@ -437,43 +438,50 @@ async function cacheDirectRpcImages(user: string, root: string, configPath: stri
   const raw = await readFile(configPath, 'utf8').catch(() => '')
   let config: any
   try { config = JSON.parse(raw) } catch { return }
-  if (!config?.config || typeof config.config !== 'object') return
+  const sceneConfigs = Array.isArray(config?.configs)
+    ? config.configs.map((s: any) => s?.config).filter((c: any) => c && typeof c === 'object')
+    : config?.config && typeof config.config === 'object'
+      ? [config.config]
+      : []
+  if (!sceneConfigs.length) return
   const mapPath = join(root, 'media.json')
   const media = JSON.parse(await readFile(mapPath, 'utf8').catch(() => '{}')) as Record<string, string>
   const ownerMediaRoot = join(mediaRootDir, user.split('/')[0])
   const prefix = `${mediaBaseUrl}/media/${encodeURIComponent(user.split('/')[0])}/`
   const mediaFiles: string[] = await readdir(ownerMediaRoot).catch(() => [])
   let changed = false
-  for (const key of ['bigimg', 'smallimg']) {
-    const list = Array.isArray(config.config[key]) ? config.config[key] : []
-    for (let index = 0; index < list.length; index++) {
-      const source = list[index]
-      if (typeof source !== 'string' || !/^https?:\/\//.test(source)) continue
-      const reusable = reusableRpcMediaFile(source, prefix, media, mediaFiles)
-      if (reusable) {
-        const target = prefix + encodeURIComponent(reusable)
-        if (list[index] !== target) { list[index] = target; changed = true }
-        if (!source.startsWith(prefix) && media[source] !== reusable) { media[source] = reusable; changed = true }
-        continue
+  for (const sceneCfg of sceneConfigs) {
+    for (const key of ['bigimg', 'smallimg']) {
+      const list = Array.isArray(sceneCfg[key]) ? sceneCfg[key] : []
+      for (let index = 0; index < list.length; index++) {
+        const source = list[index]
+        if (typeof source !== 'string' || !/^https?:\/\//.test(source)) continue
+        const reusable = reusableRpcMediaFile(source, prefix, media, mediaFiles)
+        if (reusable) {
+          const target = prefix + encodeURIComponent(reusable)
+          if (list[index] !== target) { list[index] = target; changed = true }
+          if (!source.startsWith(prefix) && media[source] !== reusable) { media[source] = reusable; changed = true }
+          continue
+        }
+        if (source.startsWith(prefix)) continue
+        try {
+          const response = await fetch(source, { signal: AbortSignal.timeout(20000) })
+          const contentType = response.headers.get('content-type') || ''
+          if (!response.ok || !contentType.startsWith('image/')) continue
+          const buffer = Buffer.from(await response.arrayBuffer())
+          if (!buffer.length || buffer.length > 8 * 1024 * 1024) continue
+          const nameBase = key === 'smallimg' ? (index === 0 ? 'smallimg' : `smallimg-${index + 1}`) : `${index + 1}`
+          const name = `${nameBase}-${createHash('sha256').update(buffer).digest('hex').slice(0, 12)}${imageExt(source, contentType)}`
+          await mkdir(ownerMediaRoot, { recursive: true })
+          await writeFile(join(ownerMediaRoot, name), buffer)
+          mediaFiles.push(name)
+          media[source] = name
+          list[index] = prefix + encodeURIComponent(name)
+          changed = true
+        } catch {}
       }
-      if (source.startsWith(prefix)) continue
-      try {
-        const response = await fetch(source, { signal: AbortSignal.timeout(20000) })
-        const contentType = response.headers.get('content-type') || ''
-        if (!response.ok || !contentType.startsWith('image/')) continue
-        const buffer = Buffer.from(await response.arrayBuffer())
-        if (!buffer.length || buffer.length > 8 * 1024 * 1024) continue
-        const nameBase = key === 'smallimg' ? (index === 0 ? 'smallimg' : `smallimg-${index + 1}`) : `${index + 1}`
-        const name = `${nameBase}-${createHash('sha256').update(buffer).digest('hex').slice(0, 12)}${imageExt(source, contentType)}`
-        await mkdir(ownerMediaRoot, { recursive: true })
-        await writeFile(join(ownerMediaRoot, name), buffer)
-        mediaFiles.push(name)
-        media[source] = name
-        list[index] = prefix + encodeURIComponent(name)
-        changed = true
-      } catch {}
+      sceneCfg[key] = list
     }
-    config.config[key] = list
   }
   if (changed) {
     await writeFile(mapPath, JSON.stringify(media, null, 2) + '\n')
@@ -854,6 +862,9 @@ async function sync() {
   }
 }
 
+await mkdir(dir,{recursive:true})
+await mkdir(disabledDir,{recursive:true})
+await mkdir(mediaRootDir,{recursive:true})
 await mkdir(streamDir,{recursive:true})
 if (ownsIdentitySync && process.env.BOT_TOKEN) {
   botPresence = await startBotPresence(process.env.BOT_TOKEN).catch(error => {
@@ -872,6 +883,7 @@ function queueSync(reason: string, delay = 150) {
 }
 
 if(ownsIdentitySync)tokenHealthTimer=setInterval(()=>queueSync('token health check',0),TOKEN_HEALTH_INTERVAL_MS)
+pollTimer=setInterval(()=>queueSync('periodic poll',0),10_000)
 
 function scheduleExpiry(at: number) {
   clearTimeout(expiryTimer)
@@ -909,6 +921,7 @@ async function shutdown(exitCode = 0) {
   clearTimeout(syncTimer)
   clearTimeout(expiryTimer)
   clearInterval(tokenHealthTimer)
+  clearInterval(pollTimer)
   for (const watcher of watchers) watcher.close()
   for(const key of children.keys())stopping.add(key)
   for(const key of embeddedSessions.keys())stopping.add(key)

@@ -51,7 +51,7 @@ let spotifyTokenCache:{value:string;expires:number}|null=null
 await loadExternalImageCache()
 const defaultApplicationId = DISCORD_CLIENT_ID?.trim() || '123456789012345678'
 // ponytail: five IDs cover the largest plan; extend the pool if plans allow more scenes.
-const sceneApplicationIds = [DISCORD_CLIENT_ID?.trim(), ...(DISCORD_SCENE_APPLICATION_IDS || '').split(',').map(id => id.trim())]
+const sceneApplicationIds = [DISCORD_CLIENT_ID?.trim(), ...(DISCORD_SCENE_APPLICATION_IDS || '').split(',').map(id => id.trim())].filter((id): id is string => Boolean(id))
 let config = (rawConfig as any).config ? { APPLICATION_ID: (rawConfig as any).APPLICATION_ID || defaultApplicationId } as Config : rawConfig
 let tickTimer: NodeJS.Timeout | undefined
 let shuttingDown = false
@@ -147,8 +147,8 @@ const client = new Client({
 
 {
   const _scenes = getScenes(rawConfig as any)
-  const _firstMode = (_scenes[0]?.setup?.mode) || (rawConfig as any).mode || 'RICH_PRESENCE'
-  if (_firstMode === 'META_QUEST') {
+  const _hasMetaQuest = _scenes.some(s => s?.setup?.mode === 'META_QUEST') || (rawConfig as any).mode === 'META_QUEST'
+  if (_hasMetaQuest) {
     // ponytail: Discord currently maps this fingerprint to VR; use headless sessions if OAuth support opens.
     Object.assign(client.options.ws!.properties!, {
       os: 'Android',
@@ -335,14 +335,37 @@ function pick<T>(values: T[] | undefined, index: number): T | undefined {
   return values && values.length ? values[index % values.length] : undefined
 }
 
+function formatShortUptime(ms: number): string {
+  const sec = Math.max(0, Math.floor(ms / 1000))
+  const h = Math.floor(sec / 3600)
+  const m = Math.floor((sec % 3600) / 60)
+  return h > 0 ? `${h}h ${m}m` : `${m}m`
+}
+
+function formatFullUptime(ms: number): string {
+  const sec = Math.max(0, Math.floor(ms / 1000))
+  const d = Math.floor(sec / 86400)
+  const h = Math.floor((sec % 86400) / 3600)
+  const m = Math.floor((sec % 3600) / 60)
+  const s = sec % 60
+  const pad = (n: number) => String(n).padStart(2, '0')
+  return d > 0 ? `${d}d ${pad(h)}:${pad(m)}:${pad(s)}` : `${pad(h)}:${pad(m)}:${pad(s)}`
+}
+
 function renderText(value: string | undefined, city: string | undefined, metrics: Metrics): string | undefined {
   if (!value) return value
   const now = dayjs()
+  const uptimeMs = Date.now() - startedAt
   const replacements: Record<string, string> = {
     'hour:1': now.format('HH'), 'hour:2': now.format('hh'), 'min:1': now.format('mm'), 'min:2': now.format('mm A'),
-    'en=date': now.format('Do'), 'th=date': now.format('D'), 'en=week:1': now.format('ddd'), 'en=week:2': now.format('dddd'),
+    time: now.format('HH:mm'), 'time:12': now.format('hh:mm A'), date: now.format('DD/MM/YYYY'),
+    'en=date': now.format('Do'), 'en=date:1': now.format('Do'), 'th=date': now.format('D'), 'en=week:1': now.format('ddd'), 'en=week:2': now.format('dddd'),
     'en=month:1': now.format('MM'), 'th=month:1': now.format('M'), 'en=month:2': now.format('MMM'), 'en=month:3': now.format('MMMM'),
-    'en=year:1': now.format('YY'), 'en=year:2': now.format('YYYY'), city: city || metrics.city || '', region: metrics.region, country: metrics.country,
+    'en=year:1': now.format('YY'), 'en=year:2': now.format('YYYY'),
+    uptime: formatShortUptime(uptimeMs), 'uptime:full': formatFullUptime(uptimeMs),
+    servers: String(client.guilds.cache.size || 0),
+    user: metrics.userName, username: metrics.userName, userid: client.user?.id || NA,
+    city: city || metrics.city || '', region: metrics.region, country: metrics.country,
     'temp:c': metrics.tempC, 'temp:f': metrics.tempF, 'wind:kph': metrics.windKph, 'wind:mph': metrics.windMph, 'wind:degree': metrics.windDegree, 'wind:dir': metrics.windDir,
     'pressure:mb': metrics.pressureMb, 'pressure:in': metrics.pressureIn, 'precip:mm': metrics.precipMm, 'precip:in': metrics.precipIn,
     'gust:kph': metrics.gustKph, 'gust:mph': metrics.gustMph, 'feelslike:c': metrics.feelslikeC, 'feelslike:f': metrics.feelslikeF,
@@ -709,7 +732,8 @@ async function toRuntimeScene(raw: Config | any, scene: SceneInput, index: numbe
     (mode === 'YOUTUBE' && setup.youtubeMode !== 'buttons')
   const selectedButtons = suppressButtons ? [] : rotatingButtons(source,index)
   const metrics = await getMetrics(setup.city)
-  const startTimestamp = parseTimestamp(setup.startTimeStamp ?? raw.startTimeStamp ?? source.options?.startTimeStamp)
+  const offsetSec = typeof setup.offsetSeconds === 'number' && Number.isFinite(setup.offsetSeconds) && setup.offsetSeconds > 0 ? setup.offsetSeconds : undefined
+  const startTimestamp = offsetSec !== undefined ? (startedAt - offsetSec * 1000) : parseTimestamp(setup.startTimeStamp ?? raw.startTimeStamp ?? source.options?.startTimeStamp)
   const endTimestamp = parseTimestamp(setup.endTimeStamp ?? raw.endTimeStamp ?? source.options?.endTimeStamp)
   const timestampMode = setup.timestamp ?? source.options?.timestamp
   // XBOX/PLAYSTATION/YOUTUBE ép cứng type để hiện badge, đè cả config cũ đã lưu type khác.
@@ -717,6 +741,13 @@ async function toRuntimeScene(raw: Config | any, scene: SceneInput, index: numbe
   const text1 = renderText(pick(source['text-1'], index), setup.city, metrics)
   const text2 = renderText(pick(source['text-2'], index), setup.city, metrics)
   const text3 = renderText(pick(source['text-3'], index), setup.city, metrics)
+  const smallText = renderText(pick(source['small-text'], index), setup.city, metrics)
+  const rawParty = setup.party || source.party
+  const partyCur = Number(rawParty?.current ?? rawParty?.size?.[0])
+  const partyMax = Number(rawParty?.max ?? rawParty?.size?.[1])
+  const party = Number.isFinite(partyCur) && Number.isFinite(partyMax) && partyCur > 0 && partyMax >= partyCur
+    ? { size: { current: Math.floor(partyCur), max: Math.floor(partyMax) } }
+    : undefined
   const spotifyDuration=Math.max(0,Number(spotifyTrack?.durationMs)||0)
   const spotifyFallbackStart=spotifyDuration>0?spotifyCurrent?.startedAt:undefined
   let spotifyStart:number|undefined
@@ -731,7 +762,7 @@ async function toRuntimeScene(raw: Config | any, scene: SceneInput, index: numbe
   const lyric=[...lyrics].reverse().find(line=>line.at<=elapsed)?.text
 
   return {
-    APPLICATION_ID: sceneApplicationIds[sceneIndex] || raw.APPLICATION_ID || defaultApplicationId,
+    APPLICATION_ID: setup.applicationId || sceneApplicationIds[sceneIndex] || raw.APPLICATION_ID || defaultApplicationId,
     mode,
     type,
     noPlatform: false,
@@ -744,13 +775,14 @@ async function toRuntimeScene(raw: Config | any, scene: SceneInput, index: numbe
       : (typeof setup.streamURL === 'string' && setup.streamURL.trim() ? setup.streamURL : undefined),
     details: spotifyTrack?.name||text1,
     state: spotifyTrack?spotifyTrack.artists:text2,
+    ...(party ? { party } : {}),
     startTimestamp: spotifyStart??startTimestamp??(timestampMode === '{start}' ? startedAt : undefined),
     endTimestamp: spotifyTrack?spotifyEnd:endTimestamp,
     assets: {
       large_image: validImage(pick(source.bigimg, index))||validImage(spotifyTrack?.image),
-      large_text: spotifyTrack?(lyric||spotifyTrack.album):(['PLAYING', 'WATCHING'].includes(type) ? undefined : text3),
+      large_text: spotifyTrack?(lyric||spotifyTrack.album):(text3 || undefined),
       small_image: validImage(pick(source.smallimg, index)),
-      small_text: setup.city
+      small_text: smallText || setup.city || undefined
     },
     buttons: selectedButtons.length ? selectedButtons.map((button: { name: string; url: string }) => ({
       label: button.name,

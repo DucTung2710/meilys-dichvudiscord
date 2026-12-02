@@ -4,7 +4,7 @@ import { ensureDiscordActivityDisplay } from './discord-activity-display.js'
 import 'dotenv/config'
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http'
 import { createHash, randomBytes, timingSafeEqual } from 'node:crypto'
-import { createReadStream, watch } from 'node:fs'
+import { createReadStream, mkdirSync, watch } from 'node:fs'
 import { mkdir, readFile, readdir, rename, rm, rmdir, stat, writeFile } from 'node:fs/promises'
 import { basename, dirname, extname, isAbsolute, join, relative } from 'node:path'
 import { setDefaultResultOrder } from 'node:dns'
@@ -261,6 +261,7 @@ watch(WEB_ASSET_DIR,{persistent:false},(_event,fileName)=>{
   if(file!=='reload'&&!/\.(html|css|js)$/i.test(file))return
   queueWebEvent(file)
 }).on('error',error=>console.error('Web live reload watch failed:',error.message))
+for(const dir of [MULTI_CONFIG_DIR,DISABLED_CONFIG_DIR,MEDIA_ROOT_DIR,STREAM_CONFIG_DIR]){try{mkdirSync(dir,{recursive:true})}catch{}}
 for(const root of [MULTI_CONFIG_DIR,DISABLED_CONFIG_DIR]){
   watch(root,{recursive:true,persistent:false},(_event,fileName)=>{
     const file=basename(String(fileName||''))
@@ -1091,6 +1092,7 @@ if(req.method==='POST'&&u.pathname==='/api/billing/bind'){
   const folder=existingRoot&&slot.folder?slot.folder:ownerFolder+'/'+tokenFolder,root=existingRoot||join(MULTI_CONFIG_DIR,folder)
   let moved=false,created=false
   if(!existingRoot){if(sourceRoot){await mkdir(dirname(root),{recursive:true});await rename(sourceRoot,root);moved=true}else{await mkdir(root,{recursive:true});created=true}}
+  else{await mkdir(root,{recursive:true})}
   const tokenPath=join(root,'token.json'),licensePath=join(root,'license.json'),identityPath=join(root,IDENTITY_FILE)
   const previousToken=await readFile(tokenPath,'utf8').catch(()=>null),previousLicense=await readFile(licensePath,'utf8').catch(()=>null),previousIdentity=await readFile(identityPath,'utf8').catch(()=>null)
   const previousFolder=slot.folder,previousTokenState=slot.tokenState,previousNoticeSentAt=slot.invalidNoticeSentAt
@@ -1351,13 +1353,51 @@ if(req.method==='GET'&&u.pathname==='/api/discord/profile'){
   const configs=await slotConfigs(slot)
   if(!configs?.exists){out(res,409,{error:'Slot chưa gắn token.'});return}
   const token=await readSingleToken(configs.root);if(!token){out(res,409,{error:'Slot chưa gắn token.'});return}
-  const response=await discordGet('https://discord.com/api/v10/users/@me',{Authorization:token})
-  const value=await response?.json().catch(()=>null) as {id?:unknown;username?:unknown;global_name?:unknown;avatar?:unknown;banner?:unknown;accent_color?:unknown}|null
+  const [response,guildsRes]=await Promise.all([
+    discordGet('https://discord.com/api/v10/users/@me',{Authorization:token}),
+    discordGet('https://discord.com/api/v10/users/@me/guilds',{Authorization:token})
+  ])
+  const value=await response?.json().catch(()=>null) as {id?:unknown;username?:unknown;global_name?:unknown;avatar?:unknown;banner?:unknown;accent_color?:unknown;premium_type?:unknown;public_flags?:unknown;bio?:unknown;avatar_decoration_data?:{asset?:unknown}|null}|null
+  const guildsList=await guildsRes?.json().catch(()=>null) as unknown
   if(!response?.ok||typeof value?.id!=='string'||typeof value.username!=='string'){out(res,502,{error:'Token sai hoặc đã hết hiệu lực.'});return}
-  const avatar=typeof value.avatar==='string'&&value.avatar?'https://cdn.discordapp.com/avatars/'+value.id+'/'+value.avatar+'.'+(value.avatar.startsWith('a_')?'gif':'webp')+'?size=128':null
-  const banner=typeof value.banner==='string'&&value.banner?'https://cdn.discordapp.com/banners/'+value.id+'/'+value.banner+'.'+(value.banner.startsWith('a_')?'gif':'webp')+'?size=600':null
-  const accent=Number.isInteger(value.accent_color)&&Number(value.accent_color)>=0?'#'+Number(value.accent_color).toString(16).padStart(6,'0'):null
-  out(res,200,{profile:{id:value.id,username:value.username,globalName:typeof value.global_name==='string'&&value.global_name?value.global_name:null,avatarUrl:avatar,bannerUrl:banner,accentColor:accent}});return
+  const avatarHash=typeof value.avatar==='string'&&value.avatar?value.avatar:null
+  const bannerHash=typeof value.banner==='string'&&value.banner?value.banner:null
+  const avatar=avatarHash?'https://cdn.discordapp.com/avatars/'+value.id+'/'+avatarHash+'.'+(avatarHash.startsWith('a_')?'gif':'webp')+'?size=128':null
+  const banner=bannerHash?'https://cdn.discordapp.com/banners/'+value.id+'/'+bannerHash+'.'+(bannerHash.startsWith('a_')?'gif':'webp')+'?size=600':null
+  const accentNum=Number.isInteger(value.accent_color)&&Number(value.accent_color)>=0?Number(value.accent_color):null
+  const accent=accentNum!==null?'#'+accentNum.toString(16).padStart(6,'0'):null
+  const premiumType=typeof value.premium_type==='number'?value.premium_type:null
+  const publicFlags=typeof value.public_flags==='number'?value.public_flags:0
+  const bio=typeof value.bio==='string'?value.bio:null
+  const decorationAsset=typeof value.avatar_decoration_data?.asset==='string'&&value.avatar_decoration_data.asset?value.avatar_decoration_data.asset:null
+  const serverCount=Array.isArray(guildsList)?guildsList.length:0
+  out(res,200,{profile:{id:value.id,username:value.username,globalName:typeof value.global_name==='string'&&value.global_name?value.global_name:null,avatarHash,bannerHash,avatarUrl:avatar,bannerUrl:banner,accentColor:accent,accentColorInt:accentNum,premiumType,publicFlags,bio,decorationAsset,serverCount}});return
+}
+if(req.method==='GET'&&u.pathname==='/api/discord/emojis'){
+  const x=session(req);if(!x){out(res,401,{error:'Login required'});return}
+  const billing=await loadBilling(),owner=billingUser(billing,x.id,x.username)
+  if(owner.disabled&&!admin(x)){out(res,403,{error:'Tài khoản đã bị khóa.'});return}
+  const slotId=u.searchParams.get('slotId')||'',selected=slotId?billingOwner(billing,x,u.searchParams.get('ownerId')||''):null
+  const slot=selected?.owner.slots.find(item=>item.id===slotId)
+  if(!slotId||!selected||!slot||!slotBound(slot)){out(res,200,{groups:[]});return}
+  const configs=await slotConfigs(slot)
+  const token=configs?.exists?await readSingleToken(configs.root):null
+  if(!token){out(res,200,{groups:[]});return}
+  try{
+    const guildsRes=await discordGet('https://discord.com/api/v10/users/@me/guilds',{Authorization:token})
+    const guilds=await guildsRes?.json().catch(()=>null) as {id?:string;name?:string;icon?:string|null}[]|null
+    if(!Array.isArray(guilds)){out(res,200,{groups:[]});return}
+    const groups:( {id:string;name:string;iconUrl:string|null;emojis:{id:string;name:string;animated:boolean;url:string}[]} )[]=[]
+    await Promise.all(guilds.slice(0,25).map(async g=>{
+      if(!g?.id)return
+      const er=await discordGet(`https://discord.com/api/v10/guilds/${g.id}/emojis`,{Authorization:token})
+      const list=await er?.json().catch(()=>null) as {id?:string;name?:string;animated?:boolean;available?:boolean}[]|null
+      if(!Array.isArray(list)||!list.length)return
+      const emojis=list.filter(e=>e?.id&&e?.name&&e.available!==false).map(e=>({id:String(e.id),name:String(e.name),animated:Boolean(e.animated),url:`https://cdn.discordapp.com/emojis/${e.id}.${e.animated?'gif':'webp'}?size=64`}))
+      if(emojis.length)groups.push({id:g.id,name:g.name||g.id,iconUrl:g.icon?`https://cdn.discordapp.com/icons/${g.id}/${g.icon}.webp?size=64`:null,emojis})
+    }))
+    out(res,200,{groups});return
+  }catch{out(res,200,{groups:[]});return}
 }
 if(req.method==='GET'&&u.pathname==='/api/discord/channels'){
   const x=session(req);if(!x){out(res,401,{error:'Login required'});return}
