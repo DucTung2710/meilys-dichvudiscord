@@ -4,8 +4,6 @@ import { Navigate, Outlet, useLocation, useParams } from "react-router-dom"
 import { AppSidebar } from "@/components/app-sidebar"
 import { ObsidianAuroraBackdrop } from "@/components/obsidian-aurora-backdrop"
 import { LoadingSpinner } from "@/components/loading-spinner"
-import { TourProvider } from "@/components/onboarding/tour"
-import { DashboardTour } from "@/components/onboarding/dashboard-tour"
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar"
 import { ApiError } from "@/lib/api/client"
 import { groupApi } from "@/lib/api/group"
@@ -36,9 +34,7 @@ function ScopeShell({ scope }: { scope: Scope }) {
 
   return (
     <ScopeProvider scope={scope}>
-      <TourProvider>
         <SidebarProvider style={SIDEBAR_STYLE}>
-          <DashboardTour />
           <AppSidebar variant="inset" />
           <SidebarInset className="relative overflow-hidden">
             <div className="pointer-events-none absolute inset-0 z-0 opacity-55" aria-hidden="true">
@@ -52,7 +48,6 @@ function ScopeShell({ scope }: { scope: Scope }) {
             </div>
           </SidebarInset>
         </SidebarProvider>
-      </TourProvider>
     </ScopeProvider>
   )
 }

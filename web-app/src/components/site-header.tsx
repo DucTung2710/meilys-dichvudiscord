@@ -4,7 +4,6 @@ import { Search, ShieldCheck } from "lucide-react"
 import { Separator } from "@/components/ui/separator"
 import { SidebarTrigger } from "@/components/ui/sidebar"
 import { LanguageSwitcher } from "@/components/language-switcher"
-import { TourButton } from "@/components/onboarding/tour-button"
 import { openCommandPalette } from "@/components/command-palette"
 import { useAuth } from "@/lib/auth/context"
 
@@ -51,7 +50,6 @@ export function SiteHeader({ title = "Overview" }: SiteHeaderProps) {
               <span className="hidden sm:inline">Admin</span>
             </Link>
           )}
-          <TourButton />
           <LanguageSwitcher />
         </div>
       </div>

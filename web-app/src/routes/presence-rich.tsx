@@ -5,7 +5,6 @@ import { ShareImportDialog } from "@/components/presence/share-import-dialog"
 import { ConfirmDialog } from "@/components/ui/confirm-dialog"
 
 import { SiteHeader } from "@/components/site-header"
-import { RpcTour } from "@/components/onboarding/rpc-tour"
 import { ConfigGrid } from "@/components/presence/config-grid"
 import { GeneralOptions } from "@/components/presence/general-options"
 import {
@@ -548,47 +547,10 @@ export function RichPresencePage({
         [settings.status_mode, settings.status_schedule, ownerTz]
     )
 
-    // Tour demo: on the editor step, drop a read-only sample config into the
-    // editor so the user sees a populated form. Never saved; the selection
-    // that was active before the tour is restored on exit.
-    const preTourSelection = React.useRef<EditorSelection>(null)
-    const seedTourDemo = React.useCallback(() => {
-        preTourSelection.current = selection
-        setSelection({
-            kind: "rich",
-            mode: "edit",
-            config: {
-                id: -1,
-                kind: "rich",
-                name: "dichvudiscord.xyz",
-                data: {
-                    assets: {
-                        large_image:
-                            "/assets/meilys.png",
-                        large_text: "own your presence, command the night.",
-                    },
-                    details: "Meilys",
-                    name: "Meilys",
-                    type: 1,
-                },
-                created_at: "",
-                updated_at: "",
-            },
-        })
-    }, [selection])
-    const clearTourDemo = React.useCallback(() => {
-        setSelection((cur) =>
-            cur?.mode === "edit" && cur.config.id === -1
-                ? preTourSelection.current
-                : cur,
-        )
-    }, [])
-
     const [showAdvanced, setShowAdvanced] = React.useState(false)
 
     return (
         <>
-            <RpcTour onSeedDemo={seedTourDemo} onExit={clearTourDemo} />
             {header ?? <SiteHeader title={t("presence.title")} />}
             <div className="flex flex-1 flex-col">
                 <div className="@container/main flex flex-1 flex-col gap-4 px-4 py-4 md:gap-6 md:px-6 md:py-6">
