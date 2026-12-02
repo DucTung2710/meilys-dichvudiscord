@@ -10,7 +10,7 @@ const Config = z.object({
       })
     )
     .optional(),
-  mode: z.enum(['RICH_PRESENCE', 'META_QUEST', 'XBOX', 'PLAYSTATION', 'YOUTUBE', 'SPOTIFY']).optional(),
+  mode: z.enum(['RICH_PRESENCE', 'META_QUEST', 'XBOX', 'PLAYSTATION', 'YOUTUBE', 'SPOTIFY', 'SAMSUNG']).optional(),
   noPlatform: z.boolean().optional(),
   type: z
     .enum(['PLAYING', 'STREAMING', 'LISTENING', 'WATCHING', 'COMPETING'])

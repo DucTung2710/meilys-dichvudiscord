@@ -117,7 +117,7 @@ const PLATFORM_OPTIONS = [
     icon: <Monitor className="size-4 text-neutral-300" />,
   },
   {
-    value: "quest",
+    value: "meta_quest",
     label: "Meta Quest",
     icon: <MetaQuestIcon className="size-4 text-neutral-300" />,
   },
@@ -167,7 +167,7 @@ const QUICK_TEMPLATES = [
       details: "{hour:2}:{min:2} ✦ {en=date:1}",
       state: "code 12 tiếng 1 ngày",
       large_image: "https://i.pinimg.com/736x/a5/36/40/a53640f87ec9edef222e96677e929584.jpg",
-      platform: "quest",
+      platform: "meta_quest",
     },
   },
   {
@@ -249,7 +249,7 @@ export function RpcStudioModal({
   const [presetName, setPresetName] = React.useState("Meilys RPC")
   const [type, setType] = React.useState(0)
   const [isSpotify, setIsSpotify] = React.useState(false)
-  const [platform, setPlatform] = React.useState("quest")
+  const [platform, setPlatform] = React.useState("meta_quest")
   const [appName, setAppName] = React.useState("Meta Quest ∞")
   const [details, setDetails] = React.useState("iam the god")
   const [stateText, setStateText] = React.useState("god c++")

@@ -129,7 +129,9 @@ async function me() {
 async function accountState(id: number) {
   const slot = await slotFor(id)
   // "Running" in the UI is the RPC switch that the power button drives (see the power route).
-  const rpcOn = slot.tokenState === "active" && !(await slotFiles(slot).catch(() => null))?.disabled.config
+  // No saved scene means the runner has nothing to start, so don't report it as on.
+  const files = await slotFiles(slot).catch(() => null)
+  const rpcOn = slot.tokenState === "active" && Boolean(files && !files.disabled.config && scenesOf(files.files.config).length)
   const running = slot.active && rpcOn
   return {
     ...toAccount(slot, id - 1),
@@ -255,8 +257,8 @@ type SlotFiles = { files: { config: Json | null; status: Json | null }; disabled
 
 const RPC_TYPES: Record<number, string> = { 0: "PLAYING", 1: "STREAMING", 2: "LISTENING", 3: "WATCHING", 5: "COMPETING" }
 const RPC_TYPE_IDS: Record<string, number> = { PLAYING: 0, STREAMING: 1, LISTENING: 2, WATCHING: 3, COMPETING: 5 }
-const MODE_TO_PLATFORM: Record<string, string> = { META_QUEST: "meta_quest", PLAYSTATION: "ps5", XBOX: "xbox" }
-const PLATFORM_TO_MODE: Record<string, string> = { meta_quest: "META_QUEST", ps5: "PLAYSTATION", xbox: "XBOX" }
+const MODE_TO_PLATFORM: Record<string, string> = { META_QUEST: "meta_quest", PLAYSTATION: "ps5", XBOX: "xbox", SAMSUNG: "samsung" }
+const PLATFORM_TO_MODE: Record<string, string> = { meta_quest: "META_QUEST", quest: "META_QUEST", ps5: "PLAYSTATION", xbox: "XBOX", samsung: "SAMSUNG" }
 const RELOAD_STEPS = [5, 10, 20, 60, 120, 180, 300, 600, 3600]
 const snapReload = (seconds: unknown) => {
   const target = Number(seconds) || 20
@@ -284,12 +286,13 @@ function msOf(value: unknown) {
 
 function sceneToRich(scene: Scene) {
   const { setup, config } = scene
+  // The editors speak Discord's activity shape: button labels in `buttons`, their urls in `metadata.button_urls`.
   const buttons = [first(config["button-1"]), first(config["button-2"])]
     .filter((b): b is { name: string; url: string } => Boolean(b && typeof b === "object" && (b as Json).name && (b as Json).url))
-    .map((b) => ({ label: b.name, url: b.url }))
   const start = msOf(setup.startTimeStamp)
   const end = msOf(setup.endTimeStamp)
   const platform = MODE_TO_PLATFORM[String(setup.mode)]
+  const party = (setup.party as Json | undefined)?.size
   return {
     name: text(first(setup.name)) ?? "Meilys",
     type: RPC_TYPE_IDS[String(setup.type)] ?? 2,
@@ -301,8 +304,10 @@ function sceneToRich(scene: Scene) {
       large_image: text(first(config.bigimg)),
       large_text: text(first(config["text-3"])),
       small_image: text(first(config.smallimg)),
+      small_text: text(first(config["small-text"])),
     },
-    ...(buttons.length ? { buttons } : {}),
+    ...(Array.isArray(party) ? { party: { size: party } } : {}),
+    ...(buttons.length ? { buttons: buttons.map((b) => b.name), metadata: { button_urls: buttons.map((b) => b.url) } } : {}),
     ...(start || end ? { timestamps: { ...(start ? { start } : {}), ...(end ? { end } : {}) } } : {}),
   }
 }
@@ -311,10 +316,18 @@ function richToScene(data: Json, old: Scene | undefined, label: string | undefin
   const setup = old?.setup ?? { city: "", delay: 20, mode: "RICH_PRESENCE", timestamp: "{start}" }
   const config = old?.config ?? {}
   const assets = (data.assets ?? {}) as Json
-  const buttons = Array.isArray(data.buttons) ? (data.buttons as { label: string; url: string }[]) : []
+  // Accept Discord's shape (labels + metadata.button_urls) and the older {label,url} objects.
+  const urls = Array.isArray((data.metadata as Json | undefined)?.button_urls) ? ((data.metadata as Json).button_urls as unknown[]) : []
+  const buttons = (Array.isArray(data.buttons) ? (data.buttons as unknown[]) : [])
+    .map((b, i) => (typeof b === "string" ? { label: b, url: String(urls[i] ?? "") } : (b as { label: string; url: string })))
+    .filter((b) => text(b?.label) && /^https?:\/\//.test(String(b?.url ?? "")))
   const ts = (data.timestamps ?? {}) as Json
   const type = RPC_TYPES[Number(data.type)] ?? "LISTENING"
-  const mode = PLATFORM_TO_MODE[String(data.platform ?? "")] ?? "RICH_PRESENCE"
+  // Only platform modes are driven by the editor; keep modes it cannot express (SPOTIFY, YOUTUBE).
+  const oldMode = String(setup.mode ?? "RICH_PRESENCE")
+  const mode = PLATFORM_TO_MODE[String(data.platform ?? "")] ?? (oldMode in MODE_TO_PLATFORM ? "RICH_PRESENCE" : oldMode)
+  const size = ((data.party ?? {}) as Json).size
+  const party = Array.isArray(size) && Number(size[0]) > 0 && Number(size[1]) >= Number(size[0]) ? { size: [Number(size[0]), Number(size[1])] } : undefined
   return {
     setup: {
       ...setup,
@@ -325,12 +338,14 @@ function richToScene(data: Json, old: Scene | undefined, label: string | undefin
       streamURL: type === "STREAMING" ? text(data.url) : undefined,
       startTimeStamp: typeof ts.start === "number" ? ts.start : null,
       endTimeStamp: typeof ts.end === "number" ? ts.end : null,
+      party,
     },
     config: {
       ...config,
       "text-1": keepRest(config["text-1"], text(data.details)),
       "text-2": keepRest(config["text-2"], text(data.state)),
       "text-3": keepRest(config["text-3"], text(assets.large_text)),
+      "small-text": keepRest(config["small-text"], text(assets.small_text)),
       bigimg: keepRest(config.bigimg, text(assets.large_image)),
       smallimg: keepRest(config.smallimg, text(assets.small_image)),
       "button-1": keepRest(config["button-1"], buttons[0] && { name: buttons[0].label, url: buttons[0].url }),

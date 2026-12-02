@@ -4,7 +4,8 @@ const CUSTOM_NAME_TYPES = new Set(['WATCHING', 'COMPETING'])
 const MODE_PLATFORM: Record<string, string> = {
   META_QUEST: 'meta_quest',
   XBOX: 'xbox',
-  PLAYSTATION: 'ps5'
+  PLAYSTATION: 'ps5',
+  SAMSUNG: 'samsung'
 }
 
 // Modes that force a default activity type when the setup does not specify one.
