@@ -73,10 +73,15 @@ const iso = (ms: number | null | undefined) => (ms ? new Date(ms).toISOString() 
 
 // UI account ids are numbers; Meilys slots have string ids. Position + 1 is stable for one owner.
 let slotCache: MeilysSlot[] = []
+let ownerIdCache = ""
 async function loadSlots() {
   const billing = await call<MeilysBilling>("/api/billing")
   slotCache = billing.slots
+  ownerIdCache = billing.ownerId
   return billing
+}
+async function currentOwnerId() {
+  return ownerIdCache || (await loadSlots()).ownerId
 }
 async function slotFor(id: number) {
   if (!slotCache[id - 1]) await loadSlots()
@@ -182,7 +187,7 @@ async function createOrder(body: Json) {
   try {
     const created = await call<{ payment: MeilysPayment }>("/api/billing/plan-payment", {
       method: "POST",
-      body: { planId, requestId: crypto.randomUUID(), version: billing.planVersion },
+      body: { ownerId: billing.ownerId, planId, requestId: crypto.randomUUID(), version: billing.planVersion },
     })
     return toOrder({ ...created.payment, type: "plan" })
   } catch (error) {
@@ -236,7 +241,7 @@ async function buyWithBalance(body: Json) {
   const billing = await call<MeilysBilling>("/api/billing")
   const updated = await call<MeilysBilling>("/api/billing/buy", {
     method: "POST",
-    body: { planId, requestId: crypto.randomUUID(), version: billing.planVersion },
+    body: { ownerId: billing.ownerId, planId, requestId: crypto.randomUUID(), version: billing.planVersion },
   })
   slotCache = updated.slots
   return { balance: updated.balance }
@@ -744,7 +749,7 @@ async function route(path: string, method: string, body: Json, rawPath: string):
     const payment = payments.find((item) => item.createdAt === Number(order[1]))
     if (!payment) throw new ApiError("not_found", "Không tìm thấy giao dịch.", 404)
     if (!order[2]) return toOrder(payment)
-    await call("/api/billing/payment/cancel", { method: "POST", body: { id: payment.id } })
+    await call("/api/billing/payment/cancel", { method: "POST", body: { ownerId: await currentOwnerId(), id: payment.id } })
     return { id: payment.createdAt, status: "aborted" }
   }
   if (path === "/payment/redeem") throw new ApiError("not_supported", "Meilys dùng Link Gift thay cho License Key.", 501)
@@ -755,14 +760,17 @@ async function route(path: string, method: string, body: Json, rawPath: string):
   // ---- Wallet
   if (path === "/wallet") return wallet()
   if (path === "/wallet/deposit") {
-    const created = await call<{ payment: MeilysPayment }>("/api/billing/deposit", { method: "POST", body: { amount: body.amount } })
+    const created = await call<{ payment: MeilysPayment }>("/api/billing/deposit", {
+      method: "POST",
+      body: { ownerId: await currentOwnerId(), amount: body.amount },
+    })
     return toDeposit({ ...created.payment, type: "topup" })
   }
   if (path === "/wallet/card/fees") return (await call<{ fees: unknown[] }>("/api/billing/card2k/fees")).fees
   if (path === "/wallet/card") {
     const result = await call<{ payment: { status: string; invoice: string; amount: number; providerMessage?: string } }>("/api/billing/card2k", {
       method: "POST",
-      body: { telco: body.telco, amount: body.amount, serial: body.serial, code: body.code },
+      body: { ownerId: await currentOwnerId(), telco: body.telco, amount: body.amount, serial: body.serial, code: body.code },
     })
     return { status: result.payment.status, invoice: result.payment.invoice, amount: result.payment.amount, message: result.payment.providerMessage ?? null }
   }
@@ -784,7 +792,10 @@ async function route(path: string, method: string, body: Json, rawPath: string):
     const billing = await loadSlots()
     const index = billing.slots.findIndex((slot) => slot.tokenState === "none" && slot.active)
     if (index < 0) throw new ApiError("no_slot", "Không còn slot trống. Mua thêm gói hoặc gỡ một tài khoản.", 409)
-    const updated = await call<MeilysBilling>("/api/billing/bind", { method: "POST", body: { slotId: billing.slots[index].id, token: body.token } })
+    const updated = await call<MeilysBilling>("/api/billing/bind", {
+      method: "POST",
+      body: { ownerId: billing.ownerId, slotId: billing.slots[index].id, token: body.token },
+    })
     slotCache = updated.slots
     return toAccount(updated.slots[index], index)
   }
@@ -809,7 +820,7 @@ async function route(path: string, method: string, body: Json, rawPath: string):
     const id = Number(account[1]), action = account[2]
     if (!action && method === "DELETE") {
       const slot = await slotFor(id)
-      await call("/api/billing/unbind", { method: "POST", body: { slotId: slot.id } })
+      await call("/api/billing/unbind", { method: "POST", body: { ownerId: await currentOwnerId(), slotId: slot.id } })
       await loadSlots()
       return { ok: true }
     }
