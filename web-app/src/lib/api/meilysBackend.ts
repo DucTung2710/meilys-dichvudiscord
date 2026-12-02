@@ -255,6 +255,8 @@ type SlotFiles = { files: { config: Json | null; status: Json | null }; disabled
 
 const RPC_TYPES: Record<number, string> = { 0: "PLAYING", 1: "STREAMING", 2: "LISTENING", 3: "WATCHING", 5: "COMPETING" }
 const RPC_TYPE_IDS: Record<string, number> = { PLAYING: 0, STREAMING: 1, LISTENING: 2, WATCHING: 3, COMPETING: 5 }
+const MODE_TO_PLATFORM: Record<string, string> = { META_QUEST: "meta_quest", PLAYSTATION: "ps5", XBOX: "xbox" }
+const PLATFORM_TO_MODE: Record<string, string> = { meta_quest: "META_QUEST", ps5: "PLAYSTATION", xbox: "XBOX" }
 const RELOAD_STEPS = [5, 10, 20, 60, 120, 180, 300, 600, 3600]
 const snapReload = (seconds: unknown) => {
   const target = Number(seconds) || 20
@@ -287,9 +289,11 @@ function sceneToRich(scene: Scene) {
     .map((b) => ({ label: b.name, url: b.url }))
   const start = msOf(setup.startTimeStamp)
   const end = msOf(setup.endTimeStamp)
+  const platform = MODE_TO_PLATFORM[String(setup.mode)]
   return {
     name: text(first(setup.name)) ?? "Meilys",
     type: RPC_TYPE_IDS[String(setup.type)] ?? 2,
+    ...(platform ? { platform } : {}),
     ...(text(setup.streamURL) ? { url: setup.streamURL } : {}),
     details: text(first(config["text-1"])),
     state: text(first(config["text-2"])),
@@ -310,10 +314,12 @@ function richToScene(data: Json, old: Scene | undefined, label: string | undefin
   const buttons = Array.isArray(data.buttons) ? (data.buttons as { label: string; url: string }[]) : []
   const ts = (data.timestamps ?? {}) as Json
   const type = RPC_TYPES[Number(data.type)] ?? "LISTENING"
+  const mode = PLATFORM_TO_MODE[String(data.platform ?? "")] ?? "RICH_PRESENCE"
   return {
     setup: {
       ...setup,
       ...(label ? { label } : {}),
+      mode,
       type,
       name: keepRest(setup.name, text(data.name)),
       streamURL: type === "STREAMING" ? text(data.url) : undefined,
