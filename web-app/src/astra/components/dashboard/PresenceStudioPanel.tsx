@@ -95,8 +95,8 @@ function isPreviewSrc(url: string): boolean {
 }
 
 const STANDARD_EMOJIS: Array<{ glyph: string; name: string }> = [
-  { glyph: "✦", name: "astra star spark" },
-  { glyph: "✧", name: "twinkle cosmic" },
+  { glyph: "✨", name: "sparkles star spark" },
+  { glyph: "🌟", name: "glowing star twinkle cosmic" },
   { glyph: "🌙", name: "moon night crescent" },
   { glyph: "⚡", name: "lightning energy fast" },
   { glyph: "🔥", name: "fire flame lit" },

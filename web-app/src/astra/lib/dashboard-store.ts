@@ -167,7 +167,7 @@ export const DEFAULT_PRESENCE_CONFIG: PresenceConfig = {
   button2Url: "https://discord.gg/rennii",
   discordStatus: "online",
   onlineAsVr: false,
-  customStatusEmoji: "✦",
+  customStatusEmoji: "✨",
   customStatusText: "dichvudiscord.xyz · 24/7 Cloud RPC",
   statusRotatorEnabled: false,
   statusRotatorLines: [

@@ -136,11 +136,21 @@ function sceneToSlot(scene: Scene, index: number): RpcSlotItem {
   }
 }
 
+/** Same rule as the server's isUnicodeEmoji: exactly one grapheme that is an emoji. */
+export function isUnicodeEmoji(value: string): boolean {
+  const input = value.trim()
+  if (!input) return false
+  const segments = [...new Intl.Segmenter(undefined, { granularity: "grapheme" }).segment(input)]
+  return segments.length === 1 && /(?:\p{Extended_Pictographic}|\p{Regional_Indicator}|[0-9#*]\uFE0F?\u20E3)/u.test(input)
+}
+
 /** Custom emoji `<a:name:id>`, a bare unicode emoji, or nothing. */
 function emojiOf(raw: string) {
   const custom = /^<(a?):([\w~]{1,40}):(\d{17,20})>$/.exec(raw.trim())
   if (custom) return { emojiName: custom[2], emojiId: custom[3], emojiAnimated: custom[1] === "a" }
-  return raw.trim() ? { emojiName: raw.trim() } : {}
+  // Discord (and the server) only take one real emoji; a decorative glyph like ✦ would
+  // make the whole save fail, so it is dropped instead.
+  return isUnicodeEmoji(raw) ? { emojiName: raw.trim() } : {}
 }
 
 export type MeilysWrite = { config: Json | null; status: Json | null; rpcOn: boolean; statusOn: boolean }
