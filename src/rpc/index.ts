@@ -145,19 +145,9 @@ const client = new Client({
   }
 })
 
-{
-  const _scenes = getScenes(rawConfig as any)
-  const _hasMetaQuest = _scenes.some(s => s?.setup?.mode === 'META_QUEST') || (rawConfig as any).mode === 'META_QUEST'
-  if (_hasMetaQuest) {
-    // ponytail: Discord currently maps this fingerprint to VR; use headless sessions if OAuth support opens.
-    Object.assign(client.options.ws!.properties!, {
-      os: 'Android',
-      browser: 'Discord VR',
-      device: 'Meta Quest 3',
-      os_version: '12'
-    })
-  }
-}
+// META_QUEST no longer spoofs the login as a Quest headset: the half-Android, half-Windows
+// fingerprint (also sent as x-super-properties on every REST call) made Discord revoke the
+// token and log the user out. The "Meta Quest" badge comes from the activity platform instead.
 
 
 // Trạng thái trực tuyến mong muốn: giữ nguyên trạng thái account tự đặt (dnd/idle/invisible/online),
