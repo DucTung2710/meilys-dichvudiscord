@@ -17,17 +17,20 @@ import { AccountScopeLayout, GroupScopeLayout } from "@/components/scope-layout"
 import DashboardLayout from "@/components/DashboardLayout"
 
 const AccountOverviewPage = lazy(() => import("@/routes/account-overview"))
-const LandingPage = lazy(() => import("@/routes/landing"))
-const LoginPage = lazy(() => import("@/routes/login"))
 const OAuthCallbackPage = lazy(() => import("@/routes/oauth-callback"))
-const PricingPage = lazy(() => import("@/routes/pricing"))
 const WalletPage = lazy(() => import("@/routes/wallet"))
-const RegisterCallbackPage = lazy(() => import("@/routes/register-callback"))
 const PrivacyPage = lazy(() => import("@/routes/privacy"))
 const AssetsPage = lazy(() => import("@/routes/assets"))
 const RichPresencePage = lazy(() => import("@/routes/presence-rich"))
 const TemplatesPage = lazy(() => import("@/routes/presence-templates"))
-const SelectPage = lazy(() => import("@/routes/select"))
+// Public pages, the account picker and the main dashboard use the astra.lol UI.
+const AstraShell = lazy(() => import("@/astra/AstraShell"))
+const AstraLanding = lazy(() => import("@/astra/pages/landing"))
+const AstraLogin = lazy(() => import("@/astra/pages/login"))
+const AstraPricing = lazy(() => import("@/astra/pages/pricing"))
+const AstraSelect = lazy(() => import("@/astra/pages/select"))
+const AstraDashboard = lazy(() => import("@/astra/pages/dashboard"))
+const AstraRegisterCallback = lazy(() => import("@/astra/pages/register-callback"))
 const GroupPage = lazy(() => import("@/routes/group"))
 const VoiceCampingPage = lazy(() => import("@/routes/voice-camping"))
 const AutoQuestPage = lazy(() => import("@/routes/auto-quest"))
@@ -183,22 +186,14 @@ export function App() {
                     <CloudflareGate />
                     <Suspense fallback={<RouteFallback />}>
                     <Routes>
-                        <Route
-                            path="/"
-                            element={
-                                <RouteFade>
-                                    <LandingPage />
-                                </RouteFade>
-                            }
-                        />
-                        <Route
-                            path="/login"
-                            element={
-                                <RouteFade>
-                                    <LoginPage />
-                                </RouteFade>
-                            }
-                        />
+                        <Route element={<AstraShell />}>
+                            <Route path="/" element={<AstraLanding />} />
+                            <Route path="/login" element={<AstraLogin />} />
+                            <Route path="/pricing" element={<AstraPricing />} />
+                            <Route path="/select" element={<AstraSelect />} />
+                            <Route path="/dashboard" element={<AstraDashboard />} />
+                            <Route path="/register/callback" element={<AstraRegisterCallback />} />
+                        </Route>
                         <Route
                             path="/auth/callback"
                             element={
@@ -208,26 +203,10 @@ export function App() {
                             }
                         />
                         <Route
-                            path="/register/callback"
-                            element={
-                                <RouteFade>
-                                    <RegisterCallbackPage />
-                                </RouteFade>
-                            }
-                        />
-                        <Route
                             path="/terms"
                             element={
                                 <RouteFade>
                                     <TermsPage />
-                                </RouteFade>
-                            }
-                        />
-                        <Route
-                            path="/pricing"
-                            element={
-                                <RouteFade>
-                                    <PricingPage />
                                 </RouteFade>
                             }
                         />
@@ -251,14 +230,6 @@ export function App() {
                                 element={
                                     <RouteFade>
                                         <WalletPage />
-                                    </RouteFade>
-                                }
-                            />
-                            <Route
-                                path="/select"
-                                element={
-                                    <RouteFade>
-                                        <SelectPage />
                                     </RouteFade>
                                 }
                             />
@@ -321,10 +292,6 @@ export function App() {
                                 />
                             </Route>
                             {/* Legacy id-less paths → the picker. */}
-                            <Route
-                                path="/dashboard"
-                                element={<Navigate to="/select" replace />}
-                            />
                             <Route
                                 path="/presence/*"
                                 element={<Navigate to="/select" replace />}

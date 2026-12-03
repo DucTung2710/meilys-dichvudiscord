@@ -30,6 +30,7 @@
     "date-fns": "^4.4.0",
     "driver.js": "^1.8.0",
     "embla-carousel-react": "^8.6.0",
+    "framer-motion": "14.14.0",
     "geist": "^1.7.2",
     "i18next": "^26.3.4",
     "i18next-browser-languagedetector": "^8.2.1",

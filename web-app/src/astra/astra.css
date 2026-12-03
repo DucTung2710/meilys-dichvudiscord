@@ -1,0 +1,133 @@
+/* astra.lol look, loaded only by the astra pages (AstraShell). Plain CSS: no tokens shared with shadcn. */
+.astra-root { font-family: "Inter Variable", Inter, ui-sans-serif, system-ui, sans-serif; color-scheme: dark; }
+.astra-root :focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
+.mono-card {
+  background: rgba(12, 12, 16, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.mono-card-hover {
+  transition: border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mono-card-hover:hover {
+  border-color: rgba(255, 255, 255, 0.28);
+  background: rgba(18, 18, 22, 0.86);
+}
+
+@keyframes spotlight-breathe {
+  0% {
+    transform: translate3d(-50%, 0, 0) scaleX(0.96);
+    opacity: 0.72;
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0) scaleX(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes pricing-border-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes btn-shimmer {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+  }
+  100% {
+    transform: translateX(260%) skewX(-22deg);
+  }
+}
+
+.animate-spotlight {
+  animation: spotlight-breathe 9s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+.animate-marquee-left {
+  animation: marquee-left 34s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-right {
+  animation: marquee-right 38s linear infinite;
+  will-change: transform;
+}
+
+.marquee-group:hover .animate-marquee-left,
+.marquee-group:hover .animate-marquee-right {
+  animation-play-state: paused;
+}
+
+.animate-pricing-border {
+  animation: pricing-border-spin 6.5s linear infinite;
+  will-change: transform;
+}
+
+.group:hover .animate-btn-shimmer {
+  animation: btn-shimmer 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.astra-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+.astra-scrollbar::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.astra-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.astra-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.18);
+  border-radius: 9999px;
+}
+
+.astra-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(255, 255, 255, 0.34);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

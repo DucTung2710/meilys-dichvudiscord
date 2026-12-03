@@ -427,7 +427,7 @@ const giftUrl = (gift: Gift) => PUBLIC_ORIGIN + '/gift/' + gift.id + '/offer/' +
 const giftPublic = (gift: Gift) => ({ id: gift.id, url: giftUrl(gift), planId: gift.planId, planName: PLANS[gift.planId].name, durationDays: gift.durationDays, price: gift.price, status: gift.status, buyerUsername: gift.buyerUsername, claimedUsername: gift.claimedUsername, claimedAt: gift.claimedAt, createdAt: gift.createdAt })
 const giftFail = (res: ServerResponse, error: unknown) => { if(!(error instanceof FreePlanError))console.error('Gift request failed:', error instanceof Error ? error.message : String(error)); out(res, error instanceof FreePlanError ? error.status : 500, { error: error instanceof FreePlanError ? error.message : 'Không xử lý được yêu cầu quà tặng.' }) }
 // Where to land after Discord login: only our own gift and dashboard pages, never another host (open redirect).
-const safeNext = (value: string | null | undefined) => value && value.length < 200 && /^\/(gift\/|dashboard)/.test(value) && !/[\\\r\n]/.test(value) ? value : ''
+const safeNext = (value: string | null | undefined) => value && value.length < 200 && /^\/(gift\/|dashboard|select|pricing)/.test(value) && !/[\\\r\n]/.test(value) ? value : ''
 const htmlText = (value: string) => value.replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]!)
 function giftPage(gift: Gift | null, x: Session | undefined, path: string) {
   const plan = gift ? PLANS[gift.planId] : null, open = gift?.status === 'active'
